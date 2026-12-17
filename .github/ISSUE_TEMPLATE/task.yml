@@ -15,7 +15,7 @@ body:
     id: model_tier
     attributes:
       label: Модель
-      description: "Класс работы T1-T4. Пока режим claude-matrix, модель берётся из engineering-standards, раздел 14. С 80% лимита оркестратор переключает новые запуски на grok-4.7, поле здесь не меняют."
+      description: "Класс работы T1-T4. Поле не обещает Claude. С 2026-12-17 03:52 до отмены TwoAndEight новые и продолженные агенты идут на grok-4.7 xhigh 500k. После отмены модель берётся из engineering-standards, раздел 14."
       placeholder: T3
     validations:
       required: true
