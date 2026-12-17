@@ -20,5 +20,14 @@
 | [data/postgres.md](data/postgres.md) | таблицы |
 | [data/qdrant.md](data/qdrant.md) | индекс |
 | [config/env.md](config/env.md) | переменные окружения |
-| [acceptance/e2e.md](acceptance/e2e.md) | сквозные критерии |
+| [acceptance/](acceptance/) | критерии AC по сервисам и e2e |
+| [adr/](adr/) | решения с обоснованием |
+| [analyzer/prompts/](analyzer/prompts/) | промпты шагов |
+| [analyzer/skills/](analyzer/skills/) | встроенные скиллы анализатора |
 | [tracker.md](tracker.md) | метки и issues |
+| [../mocks/README.md](../mocks/README.md) | деревья llm-mock, llm-bridge, ci-emulator |
+| [../demo-services/README.md](../demo-services/README.md) | демо A, B, C |
+
+Спеки репозиториев: [specs/daas-core/](specs/daas-core/), [specs/daas-analyzer/](specs/daas-analyzer/), [specs/daas-frontend/](specs/daas-frontend/), [specs/daas-ci-runner/](specs/daas-ci-runner/), [specs/daas-mcp/](specs/daas-mcp/), [specs/llm-bridge/bot-guide.md](specs/llm-bridge/bot-guide.md), [specs/daas-infra/](specs/daas-infra/).
+
+До тега `spec-v1.0` исходники моков и демо не пишутся. Пути каталогов и деревья файлов уже зафиксированы, чтобы задача после тега не выбирала другое место.
