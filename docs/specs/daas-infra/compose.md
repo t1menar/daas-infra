@@ -73,4 +73,4 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 
 Профиль `test` монтирует каталог хоста `${DAAS_BRIDGE_HOST_DIR:-./.bridge}` в `/bridge` контейнера llm-bridge. В README сказано, что на MacBook это `~/Projects/daas/bridge`. Каталог `.bridge` в `.gitignore`.
 
-AC: AC-INFRA-001, AC-INFRA-002, AC-INFRA-003, AC-INFRA-004.
+AC: AC-INFRA-001, AC-INFRA-002, AC-INFRA-003, AC-INFRA-004, AC-INFRA-013, AC-INFRA-014.

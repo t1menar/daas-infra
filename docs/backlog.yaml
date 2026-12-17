@@ -182,6 +182,7 @@ tasks:
   ac_ids:
   - AC-INFRA-001
   - AC-INFRA-003
+  - AC-INFRA-013
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -295,6 +296,7 @@ tasks:
   - AC-INFRA-002
   - AC-INFRA-005
   - AC-INFRA-006
+  - AC-INFRA-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1394,6 +1396,7 @@ tasks:
   - docs/adr/0029-ci-emulator-in-infra.md
   ac_ids:
   - AC-INFRA-011
+  - AC-INFRA-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1755,6 +1758,7 @@ tasks:
   - AC-CORE-019
   - AC-CORE-020
   - AC-CORE-021
+  - AC-CORE-032
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1962,6 +1966,7 @@ tasks:
   - docs/specs/demo-services/service-a.md
   ac_ids:
   - AC-INFRA-012
+  - AC-INFRA-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1990,6 +1995,7 @@ tasks:
   - docs/specs/demo-services/service-b.md
   ac_ids:
   - AC-INFRA-012
+  - AC-INFRA-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -2018,6 +2024,7 @@ tasks:
   - docs/specs/demo-services/service-c.md
   ac_ids:
   - AC-INFRA-012
+  - AC-INFRA-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -2049,6 +2056,7 @@ tasks:
   ac_ids:
   - AC-INFRA-007
   - AC-INFRA-010
+  - AC-INFRA-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены

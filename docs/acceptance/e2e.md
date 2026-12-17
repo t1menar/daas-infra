@@ -28,9 +28,9 @@ Then заглушка исчезла, ребро ведёт на сервис
 
 ### AC-E2E-005
 
-Given документация checkout актуальна на sha1
-When эмулятор CI шлёт sha2 с правкой README в пределах порога diff
-Then после job раздел изменился и last documented sha равен sha2
+Given документация checkout актуальна на aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+When эмулятор CI шлёт bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb с правкой README, несжатый diff меньше 524288 байт и файлов меньше 80
+Then после job раздел изменился и last documented sha равен bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 
 ### AC-E2E-006
 

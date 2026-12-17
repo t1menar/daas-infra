@@ -52,7 +52,7 @@ Then код LLM_AUTH и модели FALLBACK в журнале нет
 
 Given triage вернул cosmetic
 When update завершился
-Then текст разделов тот же, last_documented_sha равен head, сообщений index.upsert нет
+Then текст разделов тот же, last_documented_sha равен head, в outbox нет строки с routing_key job.index
 
 ### AC-ANALYZER-010
 

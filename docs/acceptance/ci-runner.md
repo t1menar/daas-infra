@@ -2,9 +2,9 @@
 
 ### AC-CIRUNNER-001
 
-Given core отдаёт sha abc
+Given core отдаёт sha 0123456789abcdef0123456789abcdef01234567
 When запущена команда update на целевой ветке
-Then первый запрос runner - GET last-documented-sha
+Then первый запрос runner - GET last-documented-sha, и в его ответе этот sha
 
 ### AC-CIRUNNER-002
 

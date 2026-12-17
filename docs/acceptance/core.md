@@ -61,9 +61,9 @@ Then 413 DIFF_TOO_LARGE и job нет
 
 ### AC-CORE-010
 
-Given у сервиса last_documented_sha равен abc и ветка main уже резолвлена
+Given у сервиса last_documented_sha равен 0123456789abcdef0123456789abcdef01234567 и ветка main уже резолвлена
 When GET last-documented-sha
-Then 200 и sha равен abc
+Then 200, sha равен 0123456789abcdef0123456789abcdef01234567, documented_at не null
 Given ветка ещё пустая
 Then 409 SERVICE_NOT_READY
 
@@ -165,9 +165,12 @@ Then stub заменён, событие resolver.stub.replaced записано
 
 ### AC-CORE-026
 
-Given last_commit_at старше 90 дней
-When паспорт прочитан
-Then staleness=stale и причина no_commits
+Given last_commit_at ровно на 91 день раньше текущего времени, archived=false и staleness=fresh
+When reaper сделал один цикл
+Then staleness=stale, staleness_reason=no_commits, и GET passport возвращает эти два поля
+Given archived=true и archived_known=true, коммит моложе 90 дней
+When reaper сделал один цикл
+Then staleness=stale и staleness_reason=archived
 
 ### AC-CORE-027
 
@@ -197,4 +200,13 @@ Then в базе по-прежнему не больше одного update в 
 
 Given в тенанте 250 сервисов
 When GET списка с limit 100
-Then в ответе 100 элементов и курсор, полный граф отдельным запросом содержит все узлы этих сервисов
+Then в ответе 100 элементов и next_cursor равен id сотого, полный граф отдельным запросом содержит все узлы этих сервисов
+
+### AC-CORE-032
+
+Given job update в статусе batching и две строки job_commit
+When POST /api/v1/ops/jobs/{id}/cancel
+Then ответ 200, статус cancelled, строк job_commit этого job больше нет
+Given job в статусе running
+When POST cancel
+Then ответ 409 и код JOB_NOT_CANCELLABLE, статус остаётся running

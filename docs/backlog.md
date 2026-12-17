@@ -165,7 +165,7 @@ AC: нет отдельного AC, проверка из CI этапа
 
 Спека: [specs/daas-infra/compose.md](specs/daas-infra/compose.md)
 
-AC: AC-INFRA-001, AC-INFRA-003
+AC: AC-INFRA-001, AC-INFRA-003, AC-INFRA-013
 
 Зависит от волны: T-CI-000, T-MCP-000
 
@@ -205,7 +205,7 @@ AC: нет отдельного AC, проверка из CI этапа
 
 Спека: [specs/mocks/llm-mock.md](specs/mocks/llm-mock.md), [adr/0024-llm-provider-mock.md](adr/0024-llm-provider-mock.md)
 
-AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006
+AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006, AC-INFRA-014
 
 Зависит от волны: T-INFRA-001, T-CORE-001, T-AN-001, T-FE-001
 
@@ -592,7 +592,7 @@ POST /emulate/push пересылает тот же контракт в core. О
 
 Спека: [specs/mocks/ci-emulator.md](specs/mocks/ci-emulator.md), [adr/0029-ci-emulator-in-infra.md](adr/0029-ci-emulator-in-infra.md)
 
-AC: AC-INFRA-011
+AC: AC-INFRA-011, AC-INFRA-014
 
 Зависит от волны: T-CORE-015, T-AN-015, T-AN-016, T-CI-002
 
@@ -738,7 +738,7 @@ Retry, reanalyze, diagnose и cancel по допустимым статусам.
 
 Спека: [specs/daas-core/ops.md](specs/daas-core/ops.md)
 
-AC: AC-CORE-019, AC-CORE-020, AC-CORE-021
+AC: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-032
 
 Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-CORE-018
 
@@ -823,7 +823,7 @@ HTTP, gRPC-клиент billing и Postgres checkout. Объём задачи н
 
 Спека: [specs/demo-services/service-a.md](specs/demo-services/service-a.md)
 
-AC: AC-INFRA-012
+AC: AC-INFRA-012, AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 
@@ -833,7 +833,7 @@ HTTP резерва, топик stock.reserved и Postgres. Объём зада�
 
 Спека: [specs/demo-services/service-b.md](specs/demo-services/service-b.md)
 
-AC: AC-INFRA-012
+AC: AC-INFRA-012, AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 
@@ -843,7 +843,7 @@ gRPC Charge, потребитель топика и клиент незавед�
 
 Спека: [specs/demo-services/service-c.md](specs/demo-services/service-c.md)
 
-AC: AC-INFRA-012
+AC: AC-INFRA-012, AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 
@@ -853,7 +853,7 @@ Chat completions кладёт inbox и ждёт до дедлайна, embedding
 
 Спека: [specs/llm-bridge/overview.md](specs/llm-bridge/overview.md), [adr/0025-llm-bridge.md](adr/0025-llm-bridge.md)
 
-AC: AC-INFRA-007, AC-INFRA-010
+AC: AC-INFRA-007, AC-INFRA-010, AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 

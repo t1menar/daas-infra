@@ -73,3 +73,15 @@ Then core ответил 202 и эмулятор вернул этот же ст
 Given исходники A, B и C
 When их читает ревьюер по спеке демо
 Then в A есть HTTP, gRPC-клиент и Postgres, в B есть HTTP, топик и Postgres, в C есть gRPC-сервер, потребитель топика и клиент fraud-detector.internal
+
+### AC-INFRA-013
+
+Given compose.yaml базового профиля
+When читают deploy.resources.limits.memory
+Then postgres 512m, qdrant 1024m, rabbitmq 384m, nginx 64m, core 256m, analyzer 1024m, frontend 64m, mcp 256m
+
+### AC-INFRA-014
+
+Given compose.yaml с профилем test
+When читают deploy.resources.limits.memory сервисов профиля
+Then llm-mock 128m, llm-bridge 128m, ci-emulator 64m, demo-a 64m, demo-b 64m, demo-c 64m
