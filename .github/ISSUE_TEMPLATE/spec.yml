@@ -1,0 +1,25 @@
+---
+name: Спека
+description: Изменение комплекта docs
+title: "[spec] "
+labels: ["spec"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия спеки
+      placeholder: spec-v1.1
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Что меняется
+    validations:
+      required: true
+  - type: textarea
+    id: adr
+    attributes:
+      label: ADR и строка decisions-log
+    validations:
+      required: true

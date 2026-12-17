@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {
+      "slug": "overview",
+      "title": "Обзор",
+      "body_md": "Сервис checkout обновляет обзор заказа после правки описания.",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 12
+        }
+      ]
+    }
+  ]
+}

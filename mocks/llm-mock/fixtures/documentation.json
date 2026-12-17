@@ -1,0 +1,18 @@
+{
+  "sections": [
+    {
+      "slug": "overview",
+      "title": "Обзор",
+      "parent_slug": null,
+      "position": 0,
+      "body_md": "Сервис ведёт свою работу и хранит данные в своей базе. Текст написан по русски.",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 12
+        }
+      ]
+    }
+  ]
+}

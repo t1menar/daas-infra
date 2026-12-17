@@ -1,0 +1,18 @@
+---
+name: Вопрос
+description: Вопрос, который не закрыт спекой
+title: "[question] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: q
+    attributes:
+      label: Вопрос
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Файлы спеки
+    validations:
+      required: true

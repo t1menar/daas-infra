@@ -1,0 +1,12 @@
+{
+  "integrations": [],
+  "databases": [],
+  "brokers": [],
+  "fingerprints": [
+    {
+      "kind": "http_host",
+      "value": "fraud-detector.internal:8080"
+    }
+  ],
+  "key_env": []
+}

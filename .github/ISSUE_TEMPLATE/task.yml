@@ -1,0 +1,46 @@
+---
+name: Задача
+description: Одна задача бэклога
+title: "[T-XXX-000] "
+labels: ["task"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: TASK-ID
+      placeholder: T-CORE-001
+    validations:
+      required: true
+  - type: input
+    id: model_tier
+    attributes:
+      label: Модель
+      description: "Класс работы T1-T4. Поле не обещает Claude. С 2026-12-17 03:52 до отмены TwoAndEight новые и продолженные агенты идут на grok-4.7 xhigh 500k. После отмены модель берётся из engineering-standards, раздел 14."
+      placeholder: T3
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Спека и AC
+      description: "Ссылки на файлы и AC-ID"
+    validations:
+      required: true
+  - type: textarea
+    id: cycle
+    attributes:
+      label: Цикл
+      value: |
+        1. Документация контракта и README сервиса.
+        2. Реализация.
+        3. Тесты и зелёный CI.
+        4. Статус в описании PR и в docs/status/<TASK-ID>.md.
+        5. После мёрджа участник переносит статус в backlog и PROJECT_STATE.
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: Что не входит
+    validations:
+      required: true

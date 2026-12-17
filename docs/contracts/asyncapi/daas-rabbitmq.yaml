@@ -1,0 +1,403 @@
+asyncapi: 3.0.0
+info:
+  title: DaaS RabbitMQ
+  version: 1.0.0
+  description: |
+    Обмены и очереди DaaS. Публикует только диспетчер daas-core.
+    Повторы и DLQ описаны в описании сервера и в ADR-0005 и ADR-0028.
+defaultContentType: application/json
+servers:
+  rabbitmq:
+    host: rabbitmq:5672
+    protocol: amqp
+    description: |
+      Обмен daas.jobs, тип topic, durable.
+      Обмен daas.retry, тип topic, durable.
+      Обмен daas.dlx, тип topic, durable.
+      Очереди durable, prefetch см. ADR-0028.
+      Привязки daas.jobs: q.init job.init, q.update job.update, q.reanalyze job.reanalyze,
+      q.diagnose job.diagnose, q.index job.index, q.resolve job.resolve.
+      q.retry привязана к daas.retry ключом job.#, потребителя нет,
+      x-dead-letter-exchange daas.jobs.
+      q.dlq привязана к daas.dlx ключом dlq.job.
+      Повтор: обмен daas.retry, исходный routing key, expiration 10000, 30000, 120000 или 600000.
+      После 5-й неудачи обмен daas.dlx, routing key dlq.job.
+channels:
+  jobInit:
+    address: job.init
+    description: Команда начать или продолжить инициализацию.
+    messages:
+      initJob:
+        $ref: "#/components/messages/InitJob"
+  jobUpdate:
+    address: job.update
+    description: Команда обработать закрытый батч коммитов.
+    messages:
+      updateJob:
+        $ref: "#/components/messages/UpdateJob"
+  jobReanalyze:
+    address: job.reanalyze
+    description: Полный реанализ сервиса.
+    messages:
+      reanalyzeJob:
+        $ref: "#/components/messages/ReanalyzeJob"
+  jobDiagnose:
+    address: job.diagnose
+    description: Запуск агента-диагноста.
+    messages:
+      diagnoseJob:
+        $ref: "#/components/messages/DiagnoseJob"
+  jobIndex:
+    address: job.index
+    description: Переиндексация чанков.
+    messages:
+      indexJob:
+        $ref: "#/components/messages/IndexJob"
+  jobResolve:
+    address: job.resolve
+    description: Пересчитать цели интеграций сервиса и зависимых.
+    messages:
+      resolveJob:
+        $ref: "#/components/messages/ResolveJob"
+  jobRetry:
+    address: retry
+    description: |
+      Адрес канала не является routing key.
+      Публикация идёт в обмен daas.retry с исходным ключом job.init, job.update,
+      job.reanalyze, job.diagnose, job.index или job.resolve.
+      Тело равно исходной схеме. AMQP expiration одно из 10000, 30000, 120000, 600000.
+    messages:
+      retryEnvelope:
+        $ref: "#/components/messages/RetryEnvelope"
+  jobDlq:
+    address: dlq.job
+    description: Сообщение, исчерпавшее попытки.
+    messages:
+      dlqEnvelope:
+        $ref: "#/components/messages/DlqEnvelope"
+operations:
+  publishInit:
+    action: send
+    channel:
+      $ref: "#/channels/jobInit"
+    messages:
+      - $ref: "#/channels/jobInit/messages/initJob"
+  consumeInit:
+    action: receive
+    channel:
+      $ref: "#/channels/jobInit"
+    messages:
+      - $ref: "#/channels/jobInit/messages/initJob"
+  publishUpdate:
+    action: send
+    channel:
+      $ref: "#/channels/jobUpdate"
+    messages:
+      - $ref: "#/channels/jobUpdate/messages/updateJob"
+  consumeUpdate:
+    action: receive
+    channel:
+      $ref: "#/channels/jobUpdate"
+    messages:
+      - $ref: "#/channels/jobUpdate/messages/updateJob"
+  publishReanalyze:
+    action: send
+    channel:
+      $ref: "#/channels/jobReanalyze"
+    messages:
+      - $ref: "#/channels/jobReanalyze/messages/reanalyzeJob"
+  consumeReanalyze:
+    action: receive
+    channel:
+      $ref: "#/channels/jobReanalyze"
+    messages:
+      - $ref: "#/channels/jobReanalyze/messages/reanalyzeJob"
+  publishDiagnose:
+    action: send
+    channel:
+      $ref: "#/channels/jobDiagnose"
+    messages:
+      - $ref: "#/channels/jobDiagnose/messages/diagnoseJob"
+  consumeDiagnose:
+    action: receive
+    channel:
+      $ref: "#/channels/jobDiagnose"
+    messages:
+      - $ref: "#/channels/jobDiagnose/messages/diagnoseJob"
+  publishIndex:
+    action: send
+    channel:
+      $ref: "#/channels/jobIndex"
+    messages:
+      - $ref: "#/channels/jobIndex/messages/indexJob"
+  consumeIndex:
+    action: receive
+    channel:
+      $ref: "#/channels/jobIndex"
+    messages:
+      - $ref: "#/channels/jobIndex/messages/indexJob"
+  publishResolve:
+    action: send
+    channel:
+      $ref: "#/channels/jobResolve"
+    messages:
+      - $ref: "#/channels/jobResolve/messages/resolveJob"
+  consumeResolve:
+    action: receive
+    channel:
+      $ref: "#/channels/jobResolve"
+    messages:
+      - $ref: "#/channels/jobResolve/messages/resolveJob"
+  publishRetry:
+    action: send
+    channel:
+      $ref: "#/channels/jobRetry"
+    messages:
+      - $ref: "#/channels/jobRetry/messages/retryEnvelope"
+  publishDlq:
+    action: send
+    channel:
+      $ref: "#/channels/jobDlq"
+    messages:
+      - $ref: "#/channels/jobDlq/messages/dlqEnvelope"
+  consumeDlq:
+    action: receive
+    channel:
+      $ref: "#/channels/jobDlq"
+    messages:
+      - $ref: "#/channels/jobDlq/messages/dlqEnvelope"
+components:
+  messages:
+    InitJob:
+      name: InitJob
+      title: Init job
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/InitJob"
+    UpdateJob:
+      name: UpdateJob
+      title: Update job
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/UpdateJob"
+    ReanalyzeJob:
+      name: ReanalyzeJob
+      title: Reanalyze job
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/ReanalyzeJob"
+    DiagnoseJob:
+      name: DiagnoseJob
+      title: Diagnose job
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/DiagnoseJob"
+    IndexJob:
+      name: IndexJob
+      title: Index job
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/IndexJob"
+    ResolveJob:
+      name: ResolveJob
+      title: Resolve job
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/ResolveJob"
+    RetryEnvelope:
+      name: RetryEnvelope
+      title: Retry envelope
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/RetryEnvelope"
+    DlqEnvelope:
+      name: DlqEnvelope
+      title: DLQ envelope
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/DlqEnvelope"
+  schemas:
+    InitJob:
+      type: object
+      additionalProperties: false
+      required: [job_id, service_id, tenant_id, kind, attempt, trace_id]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        kind:
+          const: init
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
+        trace_id:
+          type: string
+    UpdateJob:
+      type: object
+      additionalProperties: false
+      required: [job_id, service_id, tenant_id, kind, attempt, base_sha, head_sha, commit_shas, force_full_reanalysis, trace_id]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        kind:
+          const: update
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
+        base_sha:
+          type: ["string", "null"]
+        head_sha:
+          type: string
+        commit_shas:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          maxItems: 20
+        force_full_reanalysis:
+          type: boolean
+        trace_id:
+          type: string
+    ReanalyzeJob:
+      type: object
+      additionalProperties: false
+      required: [job_id, service_id, tenant_id, kind, attempt, trace_id]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        kind:
+          const: reanalyze
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
+        trace_id:
+          type: string
+    DiagnoseJob:
+      type: object
+      additionalProperties: false
+      required: [job_id, service_id, tenant_id, kind, attempt, trace_id]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        kind:
+          const: diagnose
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
+        trace_id:
+          type: string
+    IndexChunk:
+      type: object
+      additionalProperties: false
+      required: [chunk_id, content_hash]
+      properties:
+        chunk_id:
+          type: string
+          format: uuid
+        content_hash:
+          type: string
+    IndexJob:
+      type: object
+      additionalProperties: false
+      required: [job_id, service_id, attempt, embedding_source, full_rebuild, upserts, deletes, trace_id]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
+        embedding_source:
+          type: string
+          enum: [bge_m3, det_v1]
+        full_rebuild:
+          type: boolean
+        upserts:
+          type: array
+          items:
+            $ref: "#/components/schemas/IndexChunk"
+        deletes:
+          type: array
+          items:
+            type: string
+            format: uuid
+        trace_id:
+          type: string
+    ResolveJob:
+      type: object
+      description: "service_id - сервис X. Job разрешает исходящие интеграции X и пересчитывает чужие заглушки, чей ключ совпадает с отпечатком, алиасом или ключом topic:T этого сервиса."
+      additionalProperties: false
+      required: [job_id, service_id, attempt, trace_id]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
+        trace_id:
+          type: string
+    RetryCommand:
+      description: Тело повтора. Отдельного конверта нет, это одна из команд.
+      oneOf:
+        - $ref: "#/components/schemas/InitJob"
+        - $ref: "#/components/schemas/UpdateJob"
+        - $ref: "#/components/schemas/ReanalyzeJob"
+        - $ref: "#/components/schemas/DiagnoseJob"
+        - $ref: "#/components/schemas/IndexJob"
+        - $ref: "#/components/schemas/ResolveJob"
+    RetryEnvelope:
+      $ref: "#/components/schemas/RetryCommand"
+    DlqEnvelope:
+      type: object
+      additionalProperties: false
+      required: [origin_routing_key, attempt, error_message, message]
+      properties:
+        origin_routing_key:
+          type: string
+          enum: [job.init, job.update, job.reanalyze, job.diagnose, job.index, job.resolve]
+        attempt:
+          type: integer
+        error_message:
+          type: string
+        message:
+          $ref: "#/components/schemas/RetryCommand"

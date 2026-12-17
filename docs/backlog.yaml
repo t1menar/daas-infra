@@ -1,0 +1,2433 @@
+# model_tier - класс работы T1, T2, T3 или T4, а не обещание всегда запускать Claude.
+# Текущий временный режим с 2026-12-17 03:52: новые и продолженные агенты T1-T4 на grok-4.7, reasoning_effort xhigh, context 500k.
+# Поле model_tier не меняют. После отмены режима TwoAndEight оно снова берёт матрицу Claude из docs/engineering-standards.md, раздел 14.
+# С 80% лимита, уже после отмены временного режима, новые запуски снова на grok-4.7 с теми же параметрами.
+# С 90% новые запуски не создаются.
+# Срока нет. Объём задач не сокращают ради скорости.
+# Одновременно не больше 4 агентов: это согласованность изменений, не экономия лимита.
+# Волна не стартует, пока предыдущая не влита. В волне не больше 4 задач.
+# depends_on соблюдается и внутри волны: T-CORE-018 ждёт T-AN-010, хотя обе в волне 8.
+# docs/backlog.md собирает scripts/render_backlog.py. Руками markdown не правят.
+tasks:
+- id: T-INFRA-000
+  title: CI проверок спеки daas-infra
+  repo: daas-infra
+  stage: S0
+  wave: 0
+  model_tier: T4
+  labels:
+  - task
+  - svc:infra
+  depends_on: []
+  spec_refs:
+  - docs/ci.md
+  ac_ids:
+  - AC-INFRA-004
+  - AC-INFRA-020
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-000.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Workflow docs.yml гоняет OpenAPI, AsyncAPI, JSON Schema, DDL, Mermaid, ссылки
+    и запрещённые символы. Объём задачи не урезать. model_tier это класс работы: фактическую
+    модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-000
+  title: CI daas-core
+  repo: daas-core
+  stage: S0
+  wave: 0
+  model_tier: T4
+  labels:
+  - task
+  - svc:core
+  depends_on: []
+  spec_refs:
+  - docs/ci.md
+  - docs/specs/daas-core/packages.md
+  ac_ids:
+  - AC-CORE-052
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-000.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Lint, unit, образ amd64 и arm64, spec.lock и сверка DDL с routes.txt. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-000
+  title: CI daas-analyzer
+  repo: daas-analyzer
+  stage: S0
+  wave: 0
+  model_tier: T4
+  labels:
+  - task
+  - svc:analyzer
+  depends_on: []
+  spec_refs:
+  - docs/ci.md
+  - docs/specs/daas-analyzer/packages.md
+  ac_ids:
+  - AC-ANALYZER-042
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-000.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Lint, unit, образ на две архитектуры, сверка промптов с тегом спеки. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-000
+  title: CI daas-frontend
+  repo: daas-frontend
+  stage: S0
+  wave: 0
+  model_tier: T4
+  labels:
+  - task
+  - svc:frontend
+  depends_on: []
+  spec_refs:
+  - docs/ci.md
+  - docs/specs/daas-frontend/overview.md
+  ac_ids:
+  - AC-FRONTEND-034
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-000.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Lint, unit, образ, пути клиента есть в OpenAPI закреплённого тега. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CI-000
+  title: CI daas-ci-runner
+  repo: daas-ci-runner
+  stage: S0
+  wave: 1
+  model_tier: T4
+  labels:
+  - task
+  - svc:ci-runner
+  depends_on:
+  - T-INFRA-000
+  - T-CORE-000
+  - T-AN-000
+  - T-FE-000
+  spec_refs:
+  - docs/ci.md
+  - docs/specs/daas-ci-runner/overview.md
+  ac_ids:
+  - AC-CIRUNNER-004
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CI-000.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Lint, unit, образ, testdata/update.json проходит схему UpdateRequest. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-MCP-000
+  title: CI daas-mcp
+  repo: daas-mcp
+  stage: S0
+  wave: 1
+  model_tier: T4
+  labels:
+  - task
+  - svc:mcp
+  depends_on:
+  - T-INFRA-000
+  - T-CORE-000
+  - T-AN-000
+  - T-FE-000
+  spec_refs:
+  - docs/ci.md
+  - docs/specs/daas-mcp/overview.md
+  ac_ids:
+  - AC-MCP-011
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-MCP-000.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Lint, unit, образ, схемы инструментов совпадают с docs/contracts/mcp на теге.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-001
+  title: Compose Postgres, Qdrant, RabbitMQ и Nginx
+  repo: daas-infra
+  stage: S1
+  wave: 2
+  model_tier: T4
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-CI-000
+  - T-MCP-000
+  spec_refs:
+  - docs/specs/daas-infra/compose.md
+  ac_ids:
+  - AC-INFRA-001
+  - AC-INFRA-003
+  - AC-INFRA-013
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Поднимается здоровый стек, /healthz отвечает, /api и /mcp маршрутизируются.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-001
+  title: Каркас core
+  repo: daas-core
+  stage: S1
+  wave: 2
+  model_tier: T4
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CI-000
+  - T-MCP-000
+  spec_refs:
+  - docs/specs/daas-core/overview.md
+  - docs/specs/daas-core/config.md
+  ac_ids:
+  - AC-CORE-053
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Модуль Go, slog, healthz и readyz, конфиг падает без обязательных env. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-001
+  title: Каркас analyzer
+  repo: daas-analyzer
+  stage: S1
+  wave: 2
+  model_tier: T4
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CI-000
+  - T-MCP-000
+  spec_refs:
+  - docs/specs/daas-analyzer/overview.md
+  - docs/specs/daas-analyzer/config.md
+  ac_ids:
+  - AC-ANALYZER-043
+  - AC-ANALYZER-033
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Пакет Python, structlog, healthz, отказ если нет schema_migrations. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-001
+  title: Каркас frontend
+  repo: daas-frontend
+  stage: S1
+  wave: 2
+  model_tier: T4
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-CI-000
+  - T-MCP-000
+  spec_refs:
+  - docs/specs/daas-frontend/overview.md
+  - docs/specs/daas-frontend/config.md
+  ac_ids:
+  - AC-FRONTEND-035
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Vite, React, strict TypeScript, пустой маршрут графа и клиент API. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-002
+  title: Профиль test и llm-mock
+  repo: daas-infra
+  stage: S1
+  wave: 3
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-INFRA-001
+  - T-CORE-001
+  - T-AN-001
+  - T-FE-001
+  spec_refs:
+  - docs/specs/mocks/llm-mock.md
+  - docs/adr/0024-llm-provider-mock.md
+  - docs/adr/0048-demo-file-urls.md
+  ac_ids:
+  - AC-INFRA-002
+  - AC-INFRA-005
+  - AC-INFRA-006
+  - AC-INFRA-014
+  - AC-INFRA-016
+  - AC-INFRA-018
+  - AC-INFRA-019
+  - AC-INFRA-021
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Мок отдаёт фикстуры по имени схемы, режимы ошибок и детерминированный вектор
+    1024. Объём задачи не урезать. model_tier это класс работы: фактическую модель
+    берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-002
+  title: Миграции PostgreSQL
+  repo: daas-core
+  stage: S1
+  wave: 3
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-INFRA-001
+  - T-CORE-001
+  - T-AN-001
+  - T-FE-001
+  spec_refs:
+  - docs/data/postgres-ddl.sql
+  - docs/adr/0016-golang-migrate.md
+  ac_ids:
+  - AC-CORE-054
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'golang-migrate применяет DDL спеки, тест сравнивает файлы после снятия BEGIN
+    и COMMIT. Объём задачи не урезать. model_tier это класс работы: фактическую модель
+    берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-010
+  title: Конверт ошибок
+  repo: daas-core
+  stage: S1
+  wave: 3
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-INFRA-001
+  - T-CORE-001
+  - T-AN-001
+  - T-FE-001
+  spec_refs:
+  - docs/specs/daas-core/errors.md
+  ac_ids:
+  - AC-CORE-028
+  - AC-CORE-044
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-010.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Любая ошибка HTTP имеет код, русское сообщение и details. Объём задачи не
+    урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
+    разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-003
+  title: Детерминированные эмбеддинги
+  repo: daas-analyzer
+  stage: S1
+  wave: 3
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-INFRA-001
+  - T-CORE-001
+  - T-AN-001
+  - T-FE-001
+  spec_refs:
+  - docs/data/qdrant.md
+  ac_ids:
+  - AC-ANALYZER-016
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-003.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Функция dense и sparse совпадает с моком и не ходит в сеть. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-004
+  title: API тенантов
+  repo: daas-core
+  stage: S1
+  wave: 4
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-INFRA-002
+  - T-CORE-002
+  - T-CORE-010
+  - T-AN-003
+  spec_refs:
+  - docs/specs/daas-core/catalog.md
+  ac_ids:
+  - AC-CORE-001
+  - AC-CORE-002
+  - AC-CORE-041
+  - AC-CORE-045
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-004.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Создание и список тенантов, конфликт имени, секрет не возвращается. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-003
+  title: Шифрование deploy-токена
+  repo: daas-core
+  stage: S1
+  wave: 4
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-INFRA-002
+  - T-CORE-002
+  - T-CORE-010
+  - T-AN-003
+  spec_refs:
+  - docs/specs/daas-core/crypto.md
+  - docs/adr/0014-deploy-token-encryption.md
+  - docs/adr/0046-git-credential-endpoint.md
+  ac_ids:
+  - AC-CORE-005
+  - AC-CORE-051
+  - AC-CORE-060
+  - AC-CORE-061
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-003.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'AES-256-GCM, префикс версии, AAD равен id тенанта. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-002
+  title: Клиент LLM, ретраи и fallback
+  repo: daas-analyzer
+  stage: S1
+  wave: 4
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-INFRA-002
+  - T-CORE-002
+  - T-CORE-010
+  - T-AN-003
+  spec_refs:
+  - docs/adr/0018-llm-retry-timeout-fallback.md
+  - docs/adr/0033-api-key-normalization.md
+  ac_ids:
+  - AC-ANALYZER-007
+  - AC-ANALYZER-008
+  - AC-ANALYZER-021
+  - AC-ANALYZER-023
+  - AC-ANALYZER-027
+  - AC-ANALYZER-030
+  - AC-ANALYZER-031
+  - AC-ANALYZER-034
+  - AC-ANALYZER-036
+  - AC-ANALYZER-052
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Три транспорта, затем FALLBACK, 401 без смены модели, ключ нормализуется.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-004
+  title: Git clone, ветка и archived
+  repo: daas-analyzer
+  stage: S1
+  wave: 4
+  model_tier: T3
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-INFRA-002
+  - T-CORE-002
+  - T-CORE-010
+  - T-AN-003
+  spec_refs:
+  - docs/adr/0019-target-branch.md
+  - docs/adr/0020-archived-and-last-commit.md
+  - docs/adr/0046-git-credential-endpoint.md
+  ac_ids:
+  - AC-ANALYZER-020
+  - AC-ANALYZER-024
+  - AC-ANALYZER-025
+  - AC-ANALYZER-026
+  - AC-ANALYZER-047
+  - AC-INFRA-022
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-004.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'ls-remote, default branch, API archived, daas-meta.json для file. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-005
+  title: Создание сервиса и job init
+  repo: daas-core
+  stage: S1
+  wave: 5
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-004
+  - T-CORE-003
+  - T-AN-002
+  - T-AN-004
+  spec_refs:
+  - docs/specs/daas-core/catalog.md
+  - docs/adr/0041-alias-tenant-scope.md
+  ac_ids:
+  - AC-CORE-003
+  - AC-CORE-004
+  - AC-CORE-031
+  - AC-CORE-036
+  - AC-CORE-042
+  - AC-CORE-043
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-005.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'POST сервиса пишет manual-поля, job queued и outbox job.init. Список по 100.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-011
+  title: Диспетчер outbox
+  repo: daas-core
+  stage: S1
+  wave: 5
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-004
+  - T-CORE-003
+  - T-AN-002
+  - T-AN-004
+  spec_refs:
+  - docs/adr/0010-outbox-ownership.md
+  ac_ids:
+  - AC-CORE-027
+  - AC-CORE-047
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-011.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Единственный публикатор читает pending и помечает published. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-005
+  title: Tree-sitter экстракторы
+  repo: daas-analyzer
+  stage: S1
+  wave: 5
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-004
+  - T-CORE-003
+  - T-AN-002
+  - T-AN-004
+  spec_refs:
+  - docs/adr/0008-tree-sitter-parsers.md
+  ac_ids:
+  - AC-ANALYZER-003
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-005.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Шесть языков отдают символы, прочие файлы идут как unparsed. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-006
+  title: Чекпоинты шагов
+  repo: daas-analyzer
+  stage: S1
+  wave: 5
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-004
+  - T-CORE-003
+  - T-AN-002
+  - T-AN-004
+  spec_refs:
+  - docs/specs/daas-analyzer/pipelines-init.md
+  ac_ids:
+  - AC-ANALYZER-001
+  - AC-ANALYZER-002
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-006.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Успешный шаг с тем же input_hash не вызывает модель. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-007
+  title: Шаг project_map
+  repo: daas-analyzer
+  stage: S1
+  wave: 6
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-005
+  - T-CORE-011
+  - T-AN-005
+  - T-AN-006
+  spec_refs:
+  - docs/analyzer/prompts/project-map.md
+  - docs/contracts/llm/project_map.schema.json
+  ac_ids:
+  - AC-ANALYZER-037
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-007.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Шаг пишет стек и описание, если описание было пустым. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-007
+  title: Чтение разделов
+  repo: daas-core
+  stage: S1
+  wave: 6
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-005
+  - T-CORE-011
+  - T-AN-005
+  - T-AN-006
+  spec_refs:
+  - docs/contracts/openapi/daas-core.yaml
+  ac_ids:
+  - AC-CORE-013
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-007.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Список, тело и версии раздела. Объём задачи не урезать. model_tier это класс
+    работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-006
+  title: Чтение паспорта
+  repo: daas-core
+  stage: S1
+  wave: 6
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-005
+  - T-CORE-011
+  - T-AN-005
+  - T-AN-006
+  spec_refs:
+  - docs/specs/daas-core/catalog.md
+  ac_ids:
+  - AC-CORE-012
+  - AC-CORE-040
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-006.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Паспорт собирает manual и auto без значений env. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-002
+  title: Селектор и форма тенанта
+  repo: daas-frontend
+  stage: S1
+  wave: 6
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-CORE-005
+  - T-CORE-011
+  - T-AN-005
+  - T-AN-006
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-001
+  - AC-FRONTEND-002
+  - AC-FRONTEND-024
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Селектор пишет localStorage, форма создаёт тенант. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-008
+  title: Шаг modules
+  repo: daas-analyzer
+  stage: S1
+  wave: 7
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-007
+  - T-CORE-007
+  - T-CORE-006
+  - T-FE-002
+  spec_refs:
+  - docs/analyzer/prompts/modules.md
+  ac_ids:
+  - AC-ANALYZER-038
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-008.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Чекпоинт modules сохраняет JSON каталогов. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-009
+  title: Шаг api
+  repo: daas-analyzer
+  stage: S1
+  wave: 7
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-007
+  - T-CORE-007
+  - T-CORE-006
+  - T-FE-002
+  spec_refs:
+  - docs/analyzer/prompts/api.md
+  ac_ids:
+  - AC-ANALYZER-003
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-009.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Операции и контракты пишутся в Postgres. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-008
+  title: Сборка графа
+  repo: daas-core
+  stage: S1
+  wave: 7
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-AN-007
+  - T-CORE-007
+  - T-CORE-006
+  - T-FE-002
+  spec_refs:
+  - docs/specs/daas-core/graph.md
+  - docs/adr/0030-confidence-ui-mapping.md
+  ac_ids:
+  - AC-CORE-014
+  - AC-CORE-015
+  - AC-CORE-049
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-008.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Одна линия на пару, бейдж, foreign и ui_state. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-003
+  title: Форма добавления сервиса
+  repo: daas-frontend
+  stage: S1
+  wave: 7
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-AN-007
+  - T-CORE-007
+  - T-CORE-006
+  - T-FE-002
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-003
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-003.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Форма шлёт ветку, ссылки и группы логов и открывает граф после 202. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-010
+  title: Шаг integrations
+  repo: daas-analyzer
+  stage: S1
+  wave: 8
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-008
+  - T-AN-009
+  - T-CORE-008
+  - T-FE-003
+  spec_refs:
+  - docs/analyzer/prompts/integrations.md
+  - docs/analyzer/skills/no-secrets.md
+  ac_ids:
+  - AC-ANALYZER-040
+  - AC-ANALYZER-046
+  - AC-ANALYZER-028
+  - AC-ANALYZER-041
+  - AC-CORE-062
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-010.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Интеграции, отпечатки и key_env без значений. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-011
+  title: Шаг documentation
+  repo: daas-analyzer
+  stage: S1
+  wave: 8
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-008
+  - T-AN-009
+  - T-CORE-008
+  - T-FE-003
+  spec_refs:
+  - docs/analyzer/prompts/documentation.md
+  ac_ids:
+  - AC-ANALYZER-004
+  - AC-ANALYZER-005
+  - AC-ANALYZER-006
+  - AC-ANALYZER-029
+  - AC-ANALYZER-035
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-011.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Русский текст, живые source_ref, потолок токенов. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-004
+  title: Холст графа ELK
+  repo: daas-frontend
+  stage: S1
+  wave: 8
+  model_tier: T2
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-AN-008
+  - T-AN-009
+  - T-CORE-008
+  - T-FE-003
+  spec_refs:
+  - docs/adr/0007-react-flow-elkjs.md
+  ac_ids:
+  - AC-FRONTEND-004
+  - AC-FRONTEND-005
+  - AC-FRONTEND-008
+  - AC-FRONTEND-030
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-004.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Ортогональная раскладка один раз, БД внутри сервиса, бейдж на ребре. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-005
+  title: Стили узлов и рёбер
+  repo: daas-frontend
+  stage: S4
+  wave: 14
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-AN-008
+  - T-AN-009
+  - T-CORE-008
+  - T-FE-003
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-006
+  - AC-FRONTEND-007
+  - AC-FRONTEND-013
+  - AC-FRONTEND-014
+  - AC-FRONTEND-022
+  - AC-FRONTEND-031
+  - AC-FRONTEND-033
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-005.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Заглушка, пунктир предполагаемой связи, чужой тенант, приглушённое устаревание.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-012
+  title: Шаг chunks и запись Qdrant
+  repo: daas-analyzer
+  stage: S1
+  wave: 9
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-010
+  - T-AN-011
+  - T-FE-004
+  - T-CORE-018
+  spec_refs:
+  - docs/analyzer/prompts/chunks.md
+  - docs/adr/0015-chunk-id-format.md
+  - docs/adr/0032-chunk-step-offsets.md
+  ac_ids:
+  - AC-ANALYZER-013
+  - AC-ANALYZER-032
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-012.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'План границ или детерминированная нарезка, upsert точек. Объём задачи не
+    урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
+    разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-013
+  title: Потребитель очереди init
+  repo: daas-analyzer
+  stage: S1
+  wave: 9
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-010
+  - T-AN-011
+  - T-FE-004
+  - T-CORE-018
+  spec_refs:
+  - docs/adr/0028-rabbit-ack-and-reaper.md
+  ac_ids:
+  - AC-ANALYZER-017
+  - AC-ANALYZER-018
+  - AC-ANALYZER-048
+  - AC-ANALYZER-050
+  - AC-ANALYZER-051
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-013.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Ack после чекпоинта, heartbeat, отмена job уважается. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-006
+  title: Панель документации
+  repo: daas-frontend
+  stage: S1
+  wave: 9
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-AN-010
+  - T-AN-011
+  - T-FE-004
+  - T-CORE-018
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-010
+  - AC-FRONTEND-011
+  - AC-FRONTEND-021
+  - AC-FRONTEND-029
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-006.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Таб документации рендерит markdown и не даёт его редактировать. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-008
+  title: Проверка Mermaid
+  repo: daas-frontend
+  stage: S1
+  wave: 9
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-AN-010
+  - T-AN-011
+  - T-FE-004
+  - T-CORE-018
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-012
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-008.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Битая диаграмма показывает ошибку и не роняет панель. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-013
+  title: CI-эндпоинты sha и приём обновления
+  repo: daas-core
+  stage: S2
+  wave: 10
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-AN-012
+  - T-AN-013
+  - T-FE-006
+  - T-FE-008
+  spec_refs:
+  - docs/specs/daas-core/batcher.md
+  ac_ids:
+  - AC-CORE-010
+  - AC-CORE-011
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-013.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'last-documented-sha и POST updates отвечают 202 сразу. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-014
+  title: Батчер окна
+  repo: daas-core
+  stage: S2
+  wave: 10
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-AN-012
+  - T-AN-013
+  - T-FE-006
+  - T-FE-008
+  spec_refs:
+  - docs/adr/0013-idempotency-and-batching.md
+  ac_ids:
+  - AC-CORE-006
+  - AC-CORE-007
+  - AC-CORE-008
+  - AC-CORE-030
+  - AC-CORE-063
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-014.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Окно 30 секунд, максимум 20 коммитов и 120 секунд, одно активное обновление.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CI-001
+  title: Каркас CLI runner
+  repo: daas-ci-runner
+  stage: S2
+  wave: 10
+  model_tier: T4
+  labels:
+  - task
+  - svc:ci-runner
+  depends_on:
+  - T-AN-012
+  - T-AN-013
+  - T-FE-006
+  - T-FE-008
+  spec_refs:
+  - docs/specs/daas-ci-runner/overview.md
+  - docs/specs/daas-ci-runner/config.md
+  ac_ids:
+  - AC-CIRUNNER-007
+  - AC-CIRUNNER-008
+  - AC-CIRUNNER-009
+  - AC-CIRUNNER-010
+  - AC-CIRUNNER-011
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CI-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Команда update читает env и пишет JSON-логи без секретов. Объём задачи не
+    урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
+    разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-014
+  title: Triage обновления
+  repo: daas-analyzer
+  stage: S2
+  wave: 10
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-AN-012
+  - T-AN-013
+  - T-FE-006
+  - T-FE-008
+  spec_refs:
+  - docs/analyzer/prompts/triage.md
+  ac_ids:
+  - AC-ANALYZER-009
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-014.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Класс cosmetic не переписывает разделы и двигает sha. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-015
+  title: Порог большого diff
+  repo: daas-core
+  stage: S2
+  wave: 11
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-013
+  - T-CORE-014
+  - T-CI-001
+  - T-AN-014
+  spec_refs:
+  - docs/adr/0021-diff-size-full-reanalysis.md
+  ac_ids:
+  - AC-CORE-009
+  - AC-CORE-056
+  - AC-CORE-057
+  - AC-CORE-058
+  - AC-CORE-059
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-015.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Свыше порога ставится полный реанализ, сверх жёсткого gzip ответ 413. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-015
+  title: Minimal-edit
+  repo: daas-analyzer
+  stage: S2
+  wave: 11
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-013
+  - T-CORE-014
+  - T-CI-001
+  - T-AN-014
+  spec_refs:
+  - docs/specs/daas-analyzer/pipelines-update.md
+  ac_ids:
+  - AC-ANALYZER-010
+  - AC-ANALYZER-011
+  - AC-ANALYZER-022
+  - AC-ANALYZER-049
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-015.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Точечная правка в одной транзакции с outbox, сбой оставляет прежний sha.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-016
+  title: Частичная переиндексация
+  repo: daas-analyzer
+  stage: S2
+  wave: 11
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-013
+  - T-CORE-014
+  - T-CI-001
+  - T-AN-014
+  spec_refs:
+  - docs/specs/daas-analyzer/indexing.md
+  ac_ids:
+  - AC-ANALYZER-012
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-016.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Меняются только чанки с новым content_hash. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CI-002
+  title: Команда отправки diff
+  repo: daas-ci-runner
+  stage: S2
+  wave: 11
+  model_tier: T3
+  labels:
+  - task
+  - svc:ci-runner
+  depends_on:
+  - T-CORE-013
+  - T-CORE-014
+  - T-CI-001
+  - T-AN-014
+  spec_refs:
+  - docs/specs/daas-ci-runner/overview.md
+  ac_ids:
+  - AC-CIRUNNER-001
+  - AC-CIRUNNER-002
+  - AC-CIRUNNER-003
+  - AC-CIRUNNER-005
+  - AC-CIRUNNER-006
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CI-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Runner спрашивает sha, шлёт gzip diff и пропускает нецелевую ветку. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CI-003
+  title: Примеры GitLab CI и GitHub Actions
+  repo: daas-ci-runner
+  stage: S2
+  wave: 12
+  model_tier: T4
+  labels:
+  - task
+  - svc:ci-runner
+  depends_on:
+  - T-CORE-015
+  - T-AN-015
+  - T-AN-016
+  - T-CI-002
+  spec_refs:
+  - docs/specs/daas-ci-runner/overview.md
+  ac_ids:
+  - AC-CIRUNNER-004
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CI-003.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Пример GitLab содержит allow_failure и правило целевой ветки. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-006
+  title: Эмулятор CI
+  repo: daas-infra
+  stage: S2
+  wave: 12
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-CORE-015
+  - T-AN-015
+  - T-AN-016
+  - T-CI-002
+  spec_refs:
+  - docs/specs/mocks/ci-emulator.md
+  - docs/adr/0029-ci-emulator-in-infra.md
+  ac_ids:
+  - AC-INFRA-011
+  - AC-INFRA-014
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-006.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'POST /emulate/push пересылает тот же контракт в core. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-017
+  title: Поток SSE
+  repo: daas-core
+  stage: S2
+  wave: 12
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-015
+  - T-AN-015
+  - T-AN-016
+  - T-CI-002
+  spec_refs:
+  - docs/specs/daas-core/sse.md
+  - docs/adr/0017-sse-event-stream.md
+  ac_ids:
+  - AC-CORE-017
+  - AC-CORE-018
+  - AC-CORE-046
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-017.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Кадры id event data, Last-Event-ID и 409 на протухший id. Объём задачи не
+    урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
+    разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-010
+  title: Клиент SSE на графе
+  repo: daas-frontend
+  stage: S2
+  wave: 12
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-CORE-015
+  - T-AN-015
+  - T-AN-016
+  - T-CI-002
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-020
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-010.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'job.succeeded перезапрашивает граф без перезагрузки страницы. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-016
+  title: Гибридный поиск
+  repo: daas-core
+  stage: S3
+  wave: 13
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CI-003
+  - T-INFRA-006
+  - T-CORE-017
+  - T-FE-010
+  spec_refs:
+  - docs/data/qdrant.md
+  - docs/adr/0011-hybrid-search-rrf.md
+  ac_ids:
+  - AC-CORE-016
+  - AC-CORE-038
+  - AC-CORE-050
+  - AC-CORE-039
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-016.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Точные поля Postgres впереди RRF dense и sparse. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-017
+  title: Переиндексация через алиас
+  repo: daas-analyzer
+  stage: S3
+  wave: 13
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CI-003
+  - T-INFRA-006
+  - T-CORE-017
+  - T-FE-010
+  spec_refs:
+  - docs/adr/0012-collection-aliases.md
+  - docs/adr/0026-bridge-embeddings.md
+  ac_ids:
+  - AC-ANALYZER-014
+  - AC-ANALYZER-015
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-017.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Новая коллекция, сверка count, запрет смешивать источники векторов. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-MCP-001
+  title: Сервер MCP Streamable HTTP
+  repo: daas-mcp
+  stage: S3
+  wave: 13
+  model_tier: T3
+  labels:
+  - task
+  - svc:mcp
+  depends_on:
+  - T-CI-003
+  - T-INFRA-006
+  - T-CORE-017
+  - T-FE-010
+  spec_refs:
+  - docs/specs/daas-mcp/overview.md
+  - docs/adr/0009-mcp-streamable-http.md
+  ac_ids:
+  - AC-MCP-001
+  - AC-MCP-009
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-MCP-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Семь инструментов, только чтение и POST search. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-MCP-002
+  title: Инструменты search_docs, get_service, get_section
+  repo: daas-mcp
+  stage: S3
+  wave: 13
+  model_tier: T3
+  labels:
+  - task
+  - svc:mcp
+  depends_on:
+  - T-CI-003
+  - T-INFRA-006
+  - T-CORE-017
+  - T-FE-010
+  spec_refs:
+  - docs/contracts/mcp-tools.md
+  ac_ids:
+  - AC-MCP-002
+  - AC-MCP-003
+  - AC-MCP-004
+  - AC-MCP-010
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-MCP-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Ответы совпадают с GET и POST core. Объём задачи не урезать. model_tier это
+    класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-MCP-003
+  title: Инструменты API, зависимостей, графа и impact
+  repo: daas-mcp
+  stage: S3
+  wave: 14
+  model_tier: T3
+  labels:
+  - task
+  - svc:mcp
+  depends_on:
+  - T-CORE-016
+  - T-AN-017
+  - T-MCP-001
+  - T-MCP-002
+  spec_refs:
+  - docs/contracts/mcp-tools.md
+  - docs/adr/0034-impact-analysis-bfs.md
+  ac_ids:
+  - AC-MCP-005
+  - AC-MCP-006
+  - AC-MCP-007
+  - AC-MCP-008
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-MCP-003.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'impact_analysis обходит граф не глубже заданного depth. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-012
+  title: Экран поиска
+  repo: daas-frontend
+  stage: S3
+  wave: 14
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-CORE-016
+  - T-AN-017
+  - T-MCP-001
+  - T-MCP-002
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-023
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-012.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Поиск выбранного тенанта показывает exact выше hybrid. Объём задачи не урезать.
+    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
+    engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-009
+  title: Список интеграций ребра
+  repo: daas-frontend
+  stage: S3
+  wave: 14
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-CORE-016
+  - T-AN-017
+  - T-MCP-001
+  - T-MCP-002
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-009
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-009.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Клик по линии открывает тип, направление, метод и уверенность. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-018
+  title: Резолвер отпечатков
+  repo: daas-core
+  stage: S1
+  wave: 8
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-008
+  - T-AN-010
+  spec_refs:
+  - docs/specs/daas-core/graph.md
+  - docs/adr/0041-alias-tenant-scope.md
+  - docs/specs/demo-services/alias-fixtures.md
+  - docs/adr/0052-resolve-job-scope.md
+  - docs/adr/0053-test-clock.md
+  ac_ids:
+  - AC-CORE-023
+  - AC-CORE-025
+  - AC-CORE-033
+  - AC-CORE-034
+  - AC-CORE-035
+  - AC-CORE-037
+  - AC-CORE-064
+  - AC-CORE-065
+  - AC-CORE-066
+  - AC-CORE-067
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-018.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Неизвестная цель становится заглушкой и заменяется после появления сервиса.
+    depends_on соблюдается внутри волны: задача ждёт T-AN-010, хотя обе в волне 8.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-019
+  title: Удаление сервиса в заглушку
+  repo: daas-core
+  stage: S4
+  wave: 15
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-MCP-003
+  - T-FE-012
+  - T-FE-009
+  - T-FE-005
+  spec_refs:
+  - docs/adr/0023-admin-mutations.md
+  ac_ids:
+  - AC-CORE-024
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-019.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'DELETE сервиса оставляет зависимым stub. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-020
+  title: Операции job в админке
+  repo: daas-core
+  stage: S4
+  wave: 15
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-MCP-003
+  - T-FE-012
+  - T-FE-009
+  - T-FE-005
+  spec_refs:
+  - docs/specs/daas-core/ops.md
+  ac_ids:
+  - AC-CORE-019
+  - AC-CORE-020
+  - AC-CORE-021
+  - AC-CORE-032
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-020.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Retry, reanalyze, diagnose и cancel по допустимым статусам. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-021
+  title: DLQ
+  repo: daas-core
+  stage: S4
+  wave: 15
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-MCP-003
+  - T-FE-012
+  - T-FE-009
+  - T-FE-005
+  spec_refs:
+  - docs/specs/daas-core/ops.md
+  ac_ids:
+  - AC-CORE-022
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-021.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Приём q.dlq, retry публикует снова, discard только меняет статус. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-022
+  title: Правка ручного паспорта и связка заглушки
+  repo: daas-core
+  stage: S4
+  wave: 15
+  model_tier: T3
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-MCP-003
+  - T-FE-012
+  - T-FE-009
+  - T-FE-005
+  spec_refs:
+  - docs/adr/0022-manual-passport-fields.md
+  ac_ids:
+  - AC-CORE-029
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-022.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'PATCH заменяет manual-массивы и не трогает auto. Link переназначает цель.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-021
+  title: Расчёт устаревания
+  repo: daas-analyzer
+  stage: S4
+  wave: 16
+  model_tier: T3
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-019
+  - T-CORE-020
+  - T-CORE-021
+  - T-CORE-022
+  spec_refs:
+  - docs/adr/0020-archived-and-last-commit.md
+  ac_ids:
+  - AC-ANALYZER-044
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-021.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'archived или коммит старше порога дней ставит staleness=stale. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-CORE-024
+  title: Reaper зависших job
+  repo: daas-core
+  stage: S4
+  wave: 16
+  model_tier: T2
+  labels:
+  - task
+  - svc:core
+  depends_on:
+  - T-CORE-019
+  - T-CORE-020
+  - T-CORE-021
+  - T-CORE-022
+  spec_refs:
+  - docs/adr/0028-rabbit-ack-and-reaper.md
+  ac_ids:
+  - AC-CORE-026
+  - AC-CORE-048
+  - AC-CORE-055
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-CORE-024.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Heartbeat старше 90 секунд возвращает job в очередь или закрывает пятую попытку.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-AN-019
+  title: Агент-диагност
+  repo: daas-analyzer
+  stage: S4
+  wave: 16
+  model_tier: T2
+  labels:
+  - task
+  - svc:analyzer
+  depends_on:
+  - T-CORE-019
+  - T-CORE-020
+  - T-CORE-021
+  - T-CORE-022
+  spec_refs:
+  - docs/specs/daas-analyzer/diagnose.md
+  - docs/analyzer/prompts/diagnose.md
+  ac_ids:
+  - AC-ANALYZER-019
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-AN-019.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'До 8 раундов инструментов, отчёт в diagnose_report, разделы не переписываются.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-011
+  title: Экраны админки
+  repo: daas-frontend
+  stage: S4
+  wave: 16
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-CORE-019
+  - T-CORE-020
+  - T-CORE-021
+  - T-CORE-022
+  spec_refs:
+  - docs/specs/daas-frontend/admin.md
+  ac_ids:
+  - AC-FRONTEND-016
+  - AC-FRONTEND-017
+  - AC-FRONTEND-018
+  - AC-FRONTEND-019
+  - AC-FRONTEND-025
+  - AC-FRONTEND-026
+  - AC-FRONTEND-027
+  - AC-FRONTEND-028
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-011.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Jobs, DLQ, заглушки, правка паспорта и тенанта без редактора markdown. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-007
+  title: Демо-сервис A checkout
+  repo: daas-infra
+  stage: S5
+  wave: 17
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-AN-021
+  - T-CORE-024
+  - T-AN-019
+  - T-FE-011
+  spec_refs:
+  - docs/specs/demo-services/service-a.md
+  ac_ids:
+  - AC-INFRA-014
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-007.md
+  - сверен docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'HTTP, gRPC-клиент billing и Postgres checkout. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-008
+  title: Демо-сервис B inventory
+  repo: daas-infra
+  stage: S5
+  wave: 17
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-AN-021
+  - T-CORE-024
+  - T-AN-019
+  - T-FE-011
+  spec_refs:
+  - docs/specs/demo-services/service-b.md
+  ac_ids:
+  - AC-INFRA-014
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-008.md
+  - сверен docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'HTTP резерва, топик stock.reserved и Postgres. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-009
+  title: Демо-сервис C billing
+  repo: daas-infra
+  stage: S5
+  wave: 17
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-AN-021
+  - T-CORE-024
+  - T-AN-019
+  - T-FE-011
+  spec_refs:
+  - docs/specs/demo-services/service-c.md
+  ac_ids:
+  - AC-INFRA-014
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-009.md
+  - сверен docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'gRPC Charge, потребитель топика и клиент незаведённого fraud-detector. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-004
+  title: llm-bridge очередь и ожидание
+  repo: daas-infra
+  stage: S5
+  wave: 17
+  model_tier: T2
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-AN-021
+  - T-CORE-024
+  - T-AN-019
+  - T-FE-011
+  spec_refs:
+  - docs/specs/llm-bridge/overview.md
+  - docs/adr/0025-llm-bridge.md
+  ac_ids:
+  - AC-INFRA-007
+  - AC-INFRA-010
+  - AC-INFRA-014
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-004.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Chat completions кладёт inbox и ждёт до дедлайна, embeddings считает сам.
+    Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
+    оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-INFRA-005
+  title: Ответ моста файлом и HTTP
+  repo: daas-infra
+  stage: S5
+  wave: 18
+  model_tier: T2
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-INFRA-007
+  - T-INFRA-008
+  - T-INFRA-009
+  - T-INFRA-004
+  spec_refs:
+  - docs/specs/llm-bridge/protocol.md
+  - docs/specs/llm-bridge/bot-guide.md
+  ac_ids:
+  - AC-INFRA-008
+  - AC-INFRA-009
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-INFRA-005.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Первый валидный ответ побеждает, плохая схема остаётся в inbox. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-E2E-001
+  title: Сквозной сценарий A B C
+  repo: daas-infra
+  stage: S5
+  wave: 18
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-INFRA-007
+  - T-INFRA-008
+  - T-INFRA-009
+  - T-INFRA-004
+  spec_refs:
+  - docs/acceptance/e2e.md
+  - docs/specs/demo-services/overview.md
+  ac_ids:
+  - AC-E2E-001
+  - AC-E2E-002
+  - AC-E2E-003
+  - AC-E2E-004
+  - AC-E2E-010
+  - AC-E2E-011
+  - AC-E2E-012
+  - AC-E2E-013
+  - AC-INFRA-012
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-E2E-001.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Граф демо, чужой тенант, заглушка и её замена. Объём задачи не урезать. model_tier
+    это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-E2E-002
+  title: Online Boutique
+  repo: daas-infra
+  stage: S5
+  wave: 18
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-INFRA-007
+  - T-INFRA-008
+  - T-INFRA-009
+  - T-INFRA-004
+  spec_refs:
+  - docs/specs/demo-services/online-boutique.md
+  ac_ids:
+  - AC-E2E-006
+  - AC-E2E-014
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-E2E-002.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Десять сервисов на закреплённом коммите и ожидаемые gRPC-рёбра. Объём задачи
+    не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-E2E-003
+  title: Обновление, поиск и MCP
+  repo: daas-infra
+  stage: S5
+  wave: 18
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-INFRA-007
+  - T-INFRA-008
+  - T-INFRA-009
+  - T-INFRA-004
+  spec_refs:
+  - docs/acceptance/e2e.md
+  ac_ids:
+  - AC-E2E-005
+  - AC-E2E-007
+  - AC-E2E-008
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-E2E-003.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Новый sha меняет раздел, поиск находит checkout, impact видит соседей. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-E2E-004
+  title: Дымовая нагрузка приёма обновлений
+  repo: daas-infra
+  stage: S5
+  wave: 19
+  model_tier: T3
+  labels:
+  - task
+  - svc:infra
+  depends_on:
+  - T-INFRA-005
+  - T-E2E-001
+  - T-E2E-002
+  - T-E2E-003
+  spec_refs:
+  - docs/acceptance/e2e.md
+  ac_ids:
+  - AC-E2E-009
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-E2E-004.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Десять сервисов svc-01..svc-10 принимают по 10 коммитов, в DLQ этих job пусто. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''
+- id: T-FE-007
+  title: Таб истории по sha
+  repo: daas-frontend
+  stage: S5
+  wave: 19
+  model_tier: T3
+  labels:
+  - task
+  - svc:frontend
+  depends_on:
+  - T-INFRA-005
+  - T-E2E-001
+  - T-E2E-002
+  - T-E2E-003
+  spec_refs:
+  - docs/specs/daas-frontend/screens.md
+  ac_ids:
+  - AC-FRONTEND-015
+  dod:
+  - CI репозитория зелёный
+  - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
+  - статус записан в PR и docs/status/T-FE-007.md
+  - этот PR не меняет backlog и PROJECT_STATE
+  body: 'Версии раздела группируются по sha, новая группа сверху. Объём задачи не
+    урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
+    разделу 14 engineering-standards.'
+  status: open
+  pr: ''
+  sha: ''

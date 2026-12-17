@@ -1,0 +1,58 @@
+name: docs
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: daas
+          POSTGRES_PASSWORD: change-me
+          POSTGRES_DB: daas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U daas -d daas"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install checkers
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install jsonschema pyyaml
+          npm install --no-save @redocly/cli@1 @asyncapi/cli@2 mermaid@11 jsdom@25
+      - name: OpenAPI
+        run: |
+          npx redocly lint docs/contracts/openapi/daas-core.yaml
+          npx redocly lint docs/contracts/openapi/llm-bridge.yaml
+      - name: AsyncAPI
+        run: npx asyncapi validate docs/contracts/asyncapi/daas-rabbitmq.yaml
+      - name: PostgreSQL DDL
+        env:
+          PGPASSWORD: change-me
+        run: |
+          psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -c "CREATE ROLE daas_migrator LOGIN; CREATE ROLE daas_core LOGIN; CREATE ROLE daas_analyzer LOGIN;"
+          psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -f docs/data/postgres-ddl.sql
+      - name: Docs, schemas, links, mermaid
+        run: python3 scripts/check_docs.py
+      - name: Backlog sync
+        run: python3 scripts/render_backlog.py --check
+      - name: Demo fixtures and git shas
+        run: |
+          python3 scripts/check_fixture_refs.py
+          work="$(mktemp -d)"
+          bash scripts/init-demo-repos.sh "$work"
+          diff -u docs/specs/demo-services/init-shas.txt "$work/init-shas.txt"

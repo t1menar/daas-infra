@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {
+      "slug": "overview",
+      "title": "Обзор",
+      "body_md": "Сервис ведёт свою работу и хранит данные в своей базе.",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 12
+        }
+      ]
+    }
+  ]
+}

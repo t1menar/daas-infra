@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {
+      "slug": "overview",
+      "title": "Обзор",
+      "body_md": "Сервис checkout создаёт заказ через POST /v1/orders.",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 12
+        }
+      ]
+    }
+  ]
+}

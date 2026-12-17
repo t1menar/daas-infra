@@ -1,0 +1,17 @@
+{
+  "name": "service",
+  "description_ru": "Сервис из демо стенда.",
+  "languages": [
+    "go"
+  ],
+  "stack": [
+    {
+      "name": "go",
+      "version": "1.23"
+    }
+  ],
+  "entrypoints": [
+    "README.md"
+  ],
+  "unparsed_files": []
+}

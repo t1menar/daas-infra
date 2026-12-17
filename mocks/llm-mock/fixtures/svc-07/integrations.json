@@ -1,0 +1,12 @@
+{
+  "integrations": [],
+  "databases": [],
+  "brokers": [],
+  "fingerprints": [
+    {
+      "kind": "http_host",
+      "value": "svc-07:8080"
+    }
+  ],
+  "key_env": []
+}

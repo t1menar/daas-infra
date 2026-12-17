@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.bridge/
+.demo-work/
+*.pem
+*.key
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store

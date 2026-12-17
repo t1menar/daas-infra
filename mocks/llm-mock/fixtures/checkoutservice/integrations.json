@@ -1,0 +1,85 @@
+{
+  "integrations": [
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Call",
+      "endpoint": "hipstershop.CartService",
+      "description_ru": "Вызов hipstershop.CartService.",
+      "fingerprint": "hipstershop.CartService",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    },
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Call",
+      "endpoint": "hipstershop.ProductCatalogService",
+      "description_ru": "Вызов hipstershop.ProductCatalogService.",
+      "fingerprint": "hipstershop.ProductCatalogService",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    },
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Call",
+      "endpoint": "hipstershop.CurrencyService",
+      "description_ru": "Вызов hipstershop.CurrencyService.",
+      "fingerprint": "hipstershop.CurrencyService",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    },
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Call",
+      "endpoint": "hipstershop.ShippingService",
+      "description_ru": "Вызов hipstershop.ShippingService.",
+      "fingerprint": "hipstershop.ShippingService",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    },
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Call",
+      "endpoint": "hipstershop.PaymentService",
+      "description_ru": "Вызов hipstershop.PaymentService.",
+      "fingerprint": "hipstershop.PaymentService",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    },
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Call",
+      "endpoint": "hipstershop.EmailService",
+      "description_ru": "Вызов hipstershop.EmailService.",
+      "fingerprint": "hipstershop.EmailService",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    }
+  ],
+  "databases": [],
+  "brokers": [],
+  "fingerprints": [
+    {
+      "kind": "grpc_service",
+      "value": "hipstershop.CheckoutService"
+    }
+  ],
+  "key_env": []
+}

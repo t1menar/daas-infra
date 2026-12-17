@@ -1,0 +1,11 @@
+{
+  "summary_ru": "Раздел обзора не упоминает новый маршрут.",
+  "findings": [
+    {
+      "severity": "warning",
+      "section_slug": "overview",
+      "message_ru": "В коде есть POST /v1/orders, в разделе его нет.",
+      "suggested_fix_ru": "Добавить маршрут в раздел обзора."
+    }
+  ]
+}

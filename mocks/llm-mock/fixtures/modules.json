@@ -1,0 +1,10 @@
+{
+  "modules": [
+    {
+      "name": "root",
+      "path": "README.md",
+      "summary_ru": "Корень сервиса.",
+      "depends_on": []
+    }
+  ]
+}
