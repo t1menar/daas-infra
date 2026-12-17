@@ -23,7 +23,7 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 | Роль | Сейчас |
 | --- | --- |
 | Аналитик | спека утверждена, дальше только отдельный тег |
-| Разработчик | S0 (волны 0-1) и волны 2-7 (S1) завершены; стартует волна 8 (S1): сначала T-AN-010 (#33) и T-FE-004 (#35), затем T-AN-011 (#34) и T-CORE-018 (#60) |
+| Разработчик | S0 (волны 0-1) и волны 2-8 (S1) завершены, закрыто 34 из 76 задач; стартует волна 9 (S1): сначала T-AN-012 (#37) и T-FE-006 (#39), затем T-AN-013 (#38) и T-FE-008 (#40) |
 | Тестировщик | не больше 2 агентов, проверяет AC после реализации |
 | Архитектор TwoAndEight | утвердил спеку, режим моделей grok-4.7-temporary |
 
@@ -115,9 +115,20 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 
 Шесть AC задач-владельцев в статусе `passed`: AC-ANALYZER-038, AC-ANALYZER-003, AC-CORE-014, AC-CORE-015, AC-CORE-049, AC-FRONTEND-003.
 
-Текущая активная волна: волна 8 этапа S1.
+Волна 8 этапа S1 завершена. Все 4 задачи смёржены, issues #33, #34, #35 и #60 закрыты. Закрыто 34 из 76 задач.
 
-- Старт: [#33](https://github.com/t1menar/daas-infra/issues/33) T-AN-010 и [#35](https://github.com/t1menar/daas-infra/issues/35) T-FE-004. Затем [#34](https://github.com/t1menar/daas-infra/issues/34) T-AN-011 и [#60](https://github.com/t1menar/daas-infra/issues/60) T-CORE-018. T-CORE-018 внутри волны ждёт T-AN-010.
+| Задача | Issue | PR | Коммит мёрджа |
+| --- | --- | --- | --- |
+| T-AN-010 | [#33](https://github.com/t1menar/daas-infra/issues/33) | https://github.com/t1menar/daas-analyzer/pull/11 | `3be8e584c0357b7c0a2cb612b009a81963a005f0` |
+| T-FE-004 | [#35](https://github.com/t1menar/daas-infra/issues/35) | https://github.com/t1menar/daas-frontend/pull/5 | `9233e7cdb991f7c8adc38497feb642fc7ca2b417` |
+| T-AN-011 | [#34](https://github.com/t1menar/daas-infra/issues/34) | https://github.com/t1menar/daas-analyzer/pull/12 | `e63b431dd30bf37273ce38218358970f1647d10f` |
+| T-CORE-018 | [#60](https://github.com/t1menar/daas-infra/issues/60) | https://github.com/t1menar/daas-core/pull/12 | `71cf2266c952869e666eed857f0444edf7f79a36` |
+
+Двадцать четыре AC задач-владельцев в статусе `passed`: AC-ANALYZER-040, AC-ANALYZER-046, AC-ANALYZER-028, AC-ANALYZER-041, AC-CORE-062, AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030, AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-006, AC-ANALYZER-029, AC-ANALYZER-035, AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065, AC-CORE-066, AC-CORE-067.
+
+Текущая активная волна: волна 9 этапа S1.
+
+- Старт: [#37](https://github.com/t1menar/daas-infra/issues/37) T-AN-012 и [#39](https://github.com/t1menar/daas-infra/issues/39) T-FE-006. Затем [#38](https://github.com/t1menar/daas-infra/issues/38) T-AN-013 и [#40](https://github.com/t1menar/daas-infra/issues/40) T-FE-008.
 
 ## Параллелизм
 

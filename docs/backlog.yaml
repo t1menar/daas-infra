@@ -1005,9 +1005,9 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Интеграции, отпечатки и key_env без значений. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/11"
+  sha: "3be8e584c0357b7c0a2cb612b009a81963a005f0"
   issue: 33
 - id: T-AN-011
   title: Шаг documentation
@@ -1040,9 +1040,9 @@ tasks:
   body: 'Русский текст, живые source_ref, потолок токенов. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/12"
+  sha: "e63b431dd30bf37273ce38218358970f1647d10f"
   issue: 34
 - id: T-FE-004
   title: Холст графа ELK
@@ -1074,9 +1074,9 @@ tasks:
   body: 'Ортогональная раскладка один раз, БД внутри сервиса, бейдж на ребре. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/5"
+  sha: "9233e7cdb991f7c8adc38497feb642fc7ca2b417"
   issue: 35
 - id: T-FE-005
   title: Стили узлов и рёбер
@@ -1916,9 +1916,9 @@ tasks:
     depends_on соблюдается внутри волны: задача ждёт T-AN-010, хотя обе в волне 8.
     Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
     оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/12"
+  sha: "71cf2266c952869e666eed857f0444edf7f79a36"
   issue: 60
 - id: T-CORE-019
   title: Удаление сервиса в заглушку
