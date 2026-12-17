@@ -293,3 +293,17 @@ When обработка ошибки закончилась
 Then job status=queued, attempt=2, outbox exchange=daas.retry
 Given код GIT_AUTH
 Then job status=failed, attempt не вырос, outbox routing_key=dlq.job и sse_event=job.failed
+
+### AC-ANALYZER-049
+
+Given у сервиса есть graph_node kind=database с label old db и интеграция kind=db на этот узел, а также узел checkout db
+When structural update повторяет шаг integrations и в ответе только БД checkout
+Then узел checkout db остаётся, узел old db удалён, у интеграции на old db target_node_id пустой, интеграция kind=db имени checkout указывает на узел checkout db
+
+### AC-ANALYZER-050
+
+Given воркер уже подтвердил сообщение, attempt равен 1, эмбеддинг вернул вектор длины 768
+When обработка ошибки закончилась
+Then job status=failed, error_code=EMBEDDING_DIM_MISMATCH, attempt остался 1, outbox routing_key=dlq.job
+Given исключение без кода из таблицы errors.md и attempt равен 1
+Then job status=queued, error_code=UNHANDLED, attempt равен 2, outbox exchange=daas.retry

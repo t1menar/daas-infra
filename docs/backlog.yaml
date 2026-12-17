@@ -959,6 +959,7 @@ tasks:
   - AC-ANALYZER-046
   - AC-ANALYZER-028
   - AC-ANALYZER-041
+  - AC-CORE-062
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1126,6 +1127,7 @@ tasks:
   - AC-ANALYZER-017
   - AC-ANALYZER-018
   - AC-ANALYZER-048
+  - AC-ANALYZER-050
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1385,6 +1387,7 @@ tasks:
   - AC-ANALYZER-010
   - AC-ANALYZER-011
   - AC-ANALYZER-022
+  - AC-ANALYZER-049
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1831,7 +1834,6 @@ tasks:
   - AC-CORE-034
   - AC-CORE-035
   - AC-CORE-037
-  - AC-CORE-062
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1839,6 +1841,7 @@ tasks:
   - статус записан в PR и docs/status/T-CORE-018.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Неизвестная цель становится заглушкой и заменяется после появления сервиса.
+    depends_on соблюдается внутри волны: задача ждёт T-AN-010, хотя обе в волне 8.
     Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
     оркестратор по разделу 14 engineering-standards.'
   status: open

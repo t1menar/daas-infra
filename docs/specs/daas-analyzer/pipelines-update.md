@@ -16,7 +16,7 @@
 | --- | --- |
 | `cosmetic` | разделы не менять, `last_documented_sha` всё равно становится `head_sha`, индексация не запускается |
 | `local` | minimal-edit только `affected_sections` |
-| `structural` | minimal-edit перечисленных разделов и повтор шага `integrations` |
+| `structural` | minimal-edit перечисленных разделов и повтор шага `integrations`, включая узлы `kind=database` |
 | `full_reanalysis` | пайплайн init |
 
 Пустой `affected_sections` при `local` или `structural` - ошибка схемы, контур `LLM_SCHEMA`.
@@ -37,8 +37,12 @@
 
 Успех - одна транзакция из [../../data/postgres.md](../../data/postgres.md): версии `source=update`, замена source_ref, новый sha, чанки только затронутых разделов, job `kind=index` и брокер `job.index`, SSE `doc.section.updated`. Разделы вне списка не читаются и не пишутся.
 
+## Узлы БД при повторном integrations
+
+`structural` повторяет шаг `integrations` и полное правило узлов из [pipelines-init.md](pipelines-init.md): узел сервиса остаётся, узлы БД создаются по ответу, лишние `kind=database` этого сервиса удаляются, `target_node_id` у `kind=db` указывает на узел оставшейся БД. Полный реанализ идёт тем же шагом init.
+
 ## Сбой
 
-Любой необработанный провал job ставит `failed`, не меняет `last_documented_sha`, публикует конверт в DLQ через отказ воркера (reaper или исчерпание попыток) и SSE `job.failed`. Текст для UI, который собирает фронтенд из паспорта: «актуальна на sha {last_documented_sha}». Если sha ещё null, фраза «документация ещё не построена».
+Сбой не меняет `last_documented_sha`. Класс берётся из [errors.md](errors.md). Временная ошибка возвращает job в `queued` и не пишет DLQ. Постоянная и пятая временная ставят `failed`, outbox `daas.dlx` и SSE `job.failed`. Текст для UI, который собирает фронтенд из паспорта: «актуальна на sha {last_documented_sha}». Если sha ещё null, фраза «документация ещё не построена».
 
-AC: AC-ANALYZER-009, AC-ANALYZER-010, AC-ANALYZER-011, AC-ANALYZER-012, AC-ANALYZER-022.
+AC: AC-ANALYZER-009, AC-ANALYZER-010, AC-ANALYZER-011, AC-ANALYZER-012, AC-ANALYZER-022, AC-ANALYZER-049.

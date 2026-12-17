@@ -344,9 +344,9 @@ Then первый элемент match_type=hybrid и score посчитан RRF
 
 ### AC-CORE-051
 
-Given токен зашифрован ключом версии 1, в env задан предыдущий ключ как текущий после ротации записей нет
-When core читает ciphertext старой версии
-Then расшифровка идёт предыдущим ключом, ответ наружу ciphertext не содержит
+Given ciphertext записан текущим ключом, deploy_token_key_version=1, DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS тоже задан
+When GET /internal/tenants/{id}/git-credential
+Then token расшифрован текущим ключом, предыдущий ключ не вызывался, ciphertext не переписан, колонка осталась 1
 
 ### AC-CORE-052
 
@@ -413,10 +413,10 @@ Then 404
 
 ### AC-CORE-061
 
-Given ciphertext записан ключом, который теперь лежит в DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS, и deploy_token_key_version=0
-When GET git-credential
-Then token расшифрован, в базе ciphertext переписан и deploy_token_key_version=1
-Given version=1 и текущий ключ
+Given оператор переложил прежний текущий ключ в DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS и поставил новый текущий, колонка deploy_token_key_version осталась 1, ciphertext ещё на прежнем ключе
+When GET /internal/tenants/{id}/git-credential
+Then текущий ключ ciphertext не открыл, token расшифрован предыдущим ключом, в той же транзакции ciphertext переписан новым текущим ключом и deploy_token_key_version=1
+Given version=1 и текущий ключ открывает ciphertext
 Then предыдущий ключ не используется
 
 ### AC-CORE-062

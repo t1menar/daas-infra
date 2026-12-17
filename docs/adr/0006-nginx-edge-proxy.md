@@ -13,10 +13,11 @@
 
 Крайний прокси - Nginx 1.27, официальный образ `nginx:1.27-alpine`. Маршруты статические, файл `deploy/nginx.conf` в `daas-infra`.
 
-- `/` - frontend
+- `/` - frontend на порту 8080
 - `/api/` - core
 - `/mcp/` - MCP
 - `/bridge/` - llm-bridge, location включается конфигом профиля test
+- `location /internal/ { return 404; }` раньше `location /`
 - `/healthz` на самом Nginx отвечает 200 `ok`
 
 Traefik не используется.

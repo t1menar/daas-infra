@@ -11,7 +11,7 @@
 5. Дата коммита и archived: [../../adr/0020-archived-and-last-commit.md](../../adr/0020-archived-and-last-commit.md).
 6. `staleness` по `DAAS_STALE_AFTER_DAYS`.
 
-Ошибка clone: шаг не начинается, job `failed`, код `GIT_CLONE`. Sha документации не меняется, потому что его ещё нет.
+Ошибка clone классифицируется по [errors.md](errors.md), шаг дальше не идёт. Таймаут и обрыв соединения временные. `GIT_AUTH`, `GIT_BRANCH_NOT_FOUND` и `GIT_CLONE` после исчерпания deepen постоянные. Sha документации не меняется.
 
 ## Шаги
 
@@ -37,7 +37,7 @@
 - `project_map` обновляет description, если оно было пустым, и stack (delete auto stack отсутствует: stack переписывается целиком, он всегда auto);
 - `modules` не имеют отдельной таблицы: JSON чекпоинта достаточен, в паспорт не дублируется;
 - `api` пишет `api_operation` и сырой текст контракта в `api_contract`, если файл распарсился;
-- `integrations` пишет fingerprints, databases, brokers, key_env auto и integrations. `confidence` берётся из `confidence_hint`. В той же транзакции analyzer создаёт `graph_node` `kind=service` для этого сервиса, если его ещё нет, и по одному `kind=database` на каждую БД: `owner_service_id` равен сервису, `label` равен `{name} db`, `tenant_id` равен тенанту сервиса. Для интеграции `kind=db` `target_node_id` указывает на этот узел БД, `target_service_id` пустой. Резолвер затем применяет [ADR-0030](../../adr/0030-confidence-ui-mapping.md) к целям-сервисам и не поднимает `low` до `high` только из-за того, что цель нашлась;
+- `integrations` пишет fingerprints, databases, brokers, key_env auto и integrations. `confidence` берётся из `confidence_hint`. В той же транзакции analyzer создаёт `graph_node` `kind=service` для этого сервиса, если его ещё нет, и по одному `kind=database` на каждую БД: `owner_service_id` равен сервису, `label` равен `{name} db`, `tenant_id` равен тенанту сервиса. Узел `kind=database` этого сервиса, чьего имени нет в ответе, удаляется. Перед удалением интеграции с его `target_node_id` получают `target_node_id` NULL. Для интеграции `kind=db` `target_node_id` указывает на узел этой БД, `target_service_id` пустой. То же правило действует при повторном шаге из update. Резолвер затем применяет [ADR-0030](../../adr/0030-confidence-ui-mapping.md) к целям-сервисам и не поднимает `low` до `high` только из-за того, что цель нашлась;
 - `documentation` пишет разделы и версии `source=init`, проверяет кириллицу и файлы, см. [errors.md](errors.md). Синтаксис Mermaid анализатор не отклоняет: блок сохраняется как есть, ошибку парсера показывает UI;
 - `chunks` режет текст по [../../adr/0032-chunk-step-offsets.md](../../adr/0032-chunk-step-offsets.md), пишет `doc_chunk`, job `kind=index` и брокерную строку `job.index`.
 

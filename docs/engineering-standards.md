@@ -99,6 +99,8 @@ domain-модель не импортирует транспорт и драйв
 - `HEALTHCHECK` бьёт в `/healthz` этого процесса;
 - базовый runtime: Go `alpine:3.20`, Python `python:3.12-slim`.
 
+Исключение `daas-frontend`: базовый runtime `nginx:1.27-alpine`. Процесс слушает 8080 от `USER daas` с uid 10001. Порт 80 от root не используется: официальный nginx на 80 стартует от root. `HEALTHCHECK` бьёт в `http://127.0.0.1:8080/healthz`. Крайний Nginx проксирует `/` на `frontend:8080`.
+
 Версии tree-sitter в `daas-analyzer/requirements.lock` фиксированы и не плавают:
 
 | Пакет | Версия |

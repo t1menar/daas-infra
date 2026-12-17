@@ -16,7 +16,7 @@ Use case лежат в `internal/identity` и `internal/catalog`. Контрак
 Вход: тело `ServiceCreate`.
 
 1. Проверить, что тенант жив.
-2. `repo_url` обязан быть `https://` без пробелов или `file:///demo/...` без `..`. `repo_path` не содержит `..`.
+2. `repo_url` обязан быть `https://` без пробелов или `file:///demo/...`. Подстрока `..` запрещена и в pattern OpenAPI, и отдельной проверкой core: ответ `400 VALIDATION_ERROR`, как CHECK `repo_url !~ '\.\.'`. `repo_path` не содержит `..`.
 3. В этом тенанте алиас не совпадает с именем или алиасом другого сервиса. Иначе `409 CONFLICT`, `details.field=aliases`. Тот же алиас в другом тенанте допустим. В `service_alias` пишется `tenant_id` сервиса.
 4. Пустой `target_branch` сохраняется пустым, `target_branch_source=default`. Непустой сохраняется как есть, source `explicit`.
 5. В одной транзакции: сервис, manual-строки ссылок, логов и env, job `init` со статусом `queued`, брокерная строка `job.init` и отдельная SSE-строка `job.queued`. Форма строк: [../../contracts/events.md](../../contracts/events.md).

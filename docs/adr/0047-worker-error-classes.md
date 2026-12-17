@@ -11,7 +11,7 @@ ADR-0028 подтверждает сообщение до конца шага. �
 
 ## Решение
 
-Таблица классов в [../specs/daas-analyzer/errors.md](../specs/daas-analyzer/errors.md). Временная ошибка при attempt меньше 5 возвращает job в `queued`, увеличивает attempt и пишет outbox `daas.retry`. Постоянная и пятая временная ставят `failed` и `daas.dlx`. Отмена ничего не публикует.
+Таблица классов в [../specs/daas-analyzer/errors.md](../specs/daas-analyzer/errors.md) покрывает все коды анализатора. Временные: обрыв git, `LLM_TRANSPORT`, `EMBEDDING_FAILED` и исключение без кода (`UNHANDLED`). Постоянные: ошибки доступа и схемы, потолок токенов, неверная размерность или источник эмбеддинга, сверка индекса, пропавший `source_ref`. Временная ошибка при attempt меньше 5 возвращает job в `queued`, увеличивает attempt и пишет outbox `daas.retry`. Постоянная и пятая временная ставят `failed` и `daas.dlx`. Отмена ничего не публикует. Пайплайны init и update не ставят `failed` в обход этой таблицы.
 
 `daas_analyzer` имеет `GRANT UPDATE (attempt)` на `job` вместе с остальными полями статуса.
 

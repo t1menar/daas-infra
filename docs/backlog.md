@@ -2,7 +2,7 @@
 
 Поле **Модель** - это `model_tier`, класс работы. С 2026-12-17 03:52 и до отдельной отмены TwoAndEight новые и продолженные агенты T1-T4 запускаются на `grok-4.7` с параметрами `{"reasoning_effort":"xhigh","context":"500k"}`. Поле в таблице при этом не меняют: после отмены оно снова выбирает матрицу Claude из [engineering-standards.md](engineering-standards.md), раздел 14. С 90% недельного лимита новые запуски не делаются, если оркестратор записал эту долю.
 
-Срока нет. Список ниже полный, его не сокращают ради скорости. Одновременно не больше 4 агентов, чтобы изменения оставались согласованными. Волна ждёт, пока предыдущая влита.
+Срока нет. Список ниже полный, его не сокращают ради скорости. Одновременно не больше 4 агентов, чтобы изменения оставались согласованными. Волна ждёт, пока предыдущая влита. `depends_on` соблюдается и внутри волны: задача не стартует, пока не влиты задачи из её списка, даже если номер волны тот же. Так `T-CORE-018` в волне 8 ждёт `T-AN-010`. Списки AC и «Зависит от» ниже совпадают с [backlog.yaml](backlog.yaml).
 
 Статус, PR и sha сюда пишет Разработчик после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
 
@@ -227,7 +227,7 @@ AC: AC-CORE-054
 
 Спека: [specs/daas-core/errors.md](specs/daas-core/errors.md)
 
-AC: AC-CORE-028
+AC: AC-CORE-028, AC-CORE-044
 
 Зависит от волны: T-INFRA-001, T-CORE-001, T-AN-001, T-FE-001
 
@@ -247,7 +247,7 @@ AC: AC-ANALYZER-016
 
 Спека: [specs/daas-core/catalog.md](specs/daas-core/catalog.md)
 
-AC: AC-CORE-001, AC-CORE-002
+AC: AC-CORE-001, AC-CORE-002, AC-CORE-041, AC-CORE-045
 
 Зависит от волны: T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003
 
@@ -267,7 +267,7 @@ AC: AC-CORE-005, AC-CORE-051, AC-CORE-060, AC-CORE-061
 
 Спека: [adr/0018-llm-retry-timeout-fallback.md](adr/0018-llm-retry-timeout-fallback.md), [adr/0033-api-key-normalization.md](adr/0033-api-key-normalization.md)
 
-AC: AC-ANALYZER-007, AC-ANALYZER-008, AC-ANALYZER-021
+AC: AC-ANALYZER-007, AC-ANALYZER-008, AC-ANALYZER-021, AC-ANALYZER-023, AC-ANALYZER-027, AC-ANALYZER-030, AC-ANALYZER-031, AC-ANALYZER-034, AC-ANALYZER-036
 
 Зависит от волны: T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003
 
@@ -287,7 +287,7 @@ POST сервиса пишет manual-поля, job queued и outbox job.init. �
 
 Спека: [specs/daas-core/catalog.md](specs/daas-core/catalog.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md)
 
-AC: AC-CORE-003, AC-CORE-004, AC-CORE-031, AC-CORE-036
+AC: AC-CORE-003, AC-CORE-004, AC-CORE-031, AC-CORE-036, AC-CORE-042, AC-CORE-043
 
 Зависит от волны: T-CORE-004, T-CORE-003, T-AN-002, T-AN-004
 
@@ -297,7 +297,7 @@ AC: AC-CORE-003, AC-CORE-004, AC-CORE-031, AC-CORE-036
 
 Спека: [adr/0010-outbox-ownership.md](adr/0010-outbox-ownership.md)
 
-AC: AC-CORE-027
+AC: AC-CORE-027, AC-CORE-047
 
 Зависит от волны: T-CORE-004, T-CORE-003, T-AN-002, T-AN-004
 
@@ -347,7 +347,7 @@ AC: AC-CORE-013
 
 Спека: [specs/daas-core/catalog.md](specs/daas-core/catalog.md)
 
-AC: AC-CORE-012
+AC: AC-CORE-012, AC-CORE-040
 
 Зависит от волны: T-CORE-005, T-CORE-011, T-AN-005, T-AN-006
 
@@ -357,7 +357,7 @@ AC: AC-CORE-012
 
 Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
 
-AC: AC-FRONTEND-001, AC-FRONTEND-002
+AC: AC-FRONTEND-001, AC-FRONTEND-002, AC-FRONTEND-024
 
 Зависит от волны: T-CORE-005, T-CORE-011, T-AN-005, T-AN-006
 
@@ -387,7 +387,7 @@ AC: AC-ANALYZER-003
 
 Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0030-confidence-ui-mapping.md](adr/0030-confidence-ui-mapping.md)
 
-AC: AC-CORE-014, AC-CORE-015
+AC: AC-CORE-014, AC-CORE-015, AC-CORE-049
 
 Зависит от волны: T-AN-007, T-CORE-007, T-CORE-006, T-FE-002
 
@@ -407,7 +407,7 @@ AC: AC-FRONTEND-003
 
 Спека: [analyzer/prompts/integrations.md](analyzer/prompts/integrations.md), [analyzer/skills/no-secrets.md](analyzer/skills/no-secrets.md)
 
-AC: AC-ANALYZER-040, AC-ANALYZER-046, AC-ANALYZER-028, AC-ANALYZER-041
+AC: AC-ANALYZER-040, AC-ANALYZER-046, AC-ANALYZER-028, AC-ANALYZER-041, AC-CORE-062
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
@@ -417,7 +417,7 @@ AC: AC-ANALYZER-040, AC-ANALYZER-046, AC-ANALYZER-028, AC-ANALYZER-041
 
 Спека: [analyzer/prompts/documentation.md](analyzer/prompts/documentation.md)
 
-AC: AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-006
+AC: AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-006, AC-ANALYZER-029, AC-ANALYZER-035
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
@@ -427,7 +427,7 @@ AC: AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-006
 
 Спека: [adr/0007-react-flow-elkjs.md](adr/0007-react-flow-elkjs.md)
 
-AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008
+AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
@@ -437,7 +437,7 @@ AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008
 
 Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
 
-AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONTEND-022
+AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONTEND-022, AC-FRONTEND-031, AC-FRONTEND-033
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
@@ -447,7 +447,7 @@ AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONT
 
 Спека: [analyzer/prompts/chunks.md](analyzer/prompts/chunks.md), [adr/0015-chunk-id-format.md](adr/0015-chunk-id-format.md), [adr/0032-chunk-step-offsets.md](adr/0032-chunk-step-offsets.md)
 
-AC: AC-ANALYZER-013
+AC: AC-ANALYZER-013, AC-ANALYZER-032
 
 Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
@@ -457,7 +457,7 @@ Ack после чекпоинта, heartbeat, отмена job уважаетс�
 
 Спека: [adr/0028-rabbit-ack-and-reaper.md](adr/0028-rabbit-ack-and-reaper.md)
 
-AC: AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048
+AC: AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048, AC-ANALYZER-050
 
 Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
@@ -467,7 +467,7 @@ AC: AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048
 
 Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
 
-AC: AC-FRONTEND-010, AC-FRONTEND-011, AC-FRONTEND-021
+AC: AC-FRONTEND-010, AC-FRONTEND-011, AC-FRONTEND-021, AC-FRONTEND-029
 
 Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
@@ -544,7 +544,7 @@ AC: AC-ANALYZER-009
 
 Спека: [adr/0021-diff-size-full-reanalysis.md](adr/0021-diff-size-full-reanalysis.md)
 
-AC: AC-CORE-009
+AC: AC-CORE-009, AC-CORE-056, AC-CORE-057, AC-CORE-058, AC-CORE-059
 
 Зависит от волны: T-CORE-013, T-CORE-014, T-CI-001, T-AN-014
 
@@ -554,7 +554,7 @@ AC: AC-CORE-009
 
 Спека: [specs/daas-analyzer/pipelines-update.md](specs/daas-analyzer/pipelines-update.md)
 
-AC: AC-ANALYZER-010, AC-ANALYZER-011, AC-ANALYZER-022
+AC: AC-ANALYZER-010, AC-ANALYZER-011, AC-ANALYZER-022, AC-ANALYZER-049
 
 Зависит от волны: T-CORE-013, T-CORE-014, T-CI-001, T-AN-014
 
@@ -604,7 +604,7 @@ AC: AC-INFRA-011, AC-INFRA-014
 
 Спека: [specs/daas-core/sse.md](specs/daas-core/sse.md), [adr/0017-sse-event-stream.md](adr/0017-sse-event-stream.md)
 
-AC: AC-CORE-017, AC-CORE-018
+AC: AC-CORE-017, AC-CORE-018, AC-CORE-046
 
 Зависит от волны: T-CORE-015, T-AN-015, T-AN-016, T-CI-002
 
@@ -637,7 +637,7 @@ AC: AC-FRONTEND-020
 
 Спека: [data/qdrant.md](data/qdrant.md), [adr/0011-hybrid-search-rrf.md](adr/0011-hybrid-search-rrf.md)
 
-AC: AC-CORE-016
+AC: AC-CORE-016, AC-CORE-038, AC-CORE-050
 
 Зависит от волны: T-CI-003, T-INFRA-006, T-CORE-017, T-FE-010
 
@@ -667,7 +667,7 @@ AC: AC-MCP-001, AC-MCP-009
 
 Спека: [contracts/mcp-tools.md](contracts/mcp-tools.md)
 
-AC: AC-MCP-002, AC-MCP-003, AC-MCP-004
+AC: AC-MCP-002, AC-MCP-003, AC-MCP-004, AC-MCP-010
 
 Зависит от волны: T-CI-003, T-INFRA-006, T-CORE-017, T-FE-010
 
@@ -707,7 +707,7 @@ AC: AC-FRONTEND-009
 
 Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
 
-AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-062
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037
 
 Зависит от волны: T-CORE-008, T-AN-010
 
@@ -800,7 +800,7 @@ Jobs, DLQ, заглушки, правка паспорта и тенанта б�
 
 Спека: [specs/daas-frontend/admin.md](specs/daas-frontend/admin.md)
 
-AC: AC-FRONTEND-016, AC-FRONTEND-017, AC-FRONTEND-018, AC-FRONTEND-019
+AC: AC-FRONTEND-016, AC-FRONTEND-017, AC-FRONTEND-018, AC-FRONTEND-019, AC-FRONTEND-025, AC-FRONTEND-026, AC-FRONTEND-027, AC-FRONTEND-028
 
 Зависит от волны: T-CORE-019, T-CORE-020, T-CORE-021, T-CORE-022
 
@@ -875,7 +875,7 @@ AC: AC-INFRA-008, AC-INFRA-009
 
 Спека: [acceptance/e2e.md](acceptance/e2e.md), [specs/demo-services/overview.md](specs/demo-services/overview.md)
 
-AC: AC-E2E-001, AC-E2E-002, AC-E2E-003, AC-E2E-004
+AC: AC-E2E-001, AC-E2E-002, AC-E2E-003, AC-E2E-004, AC-E2E-010, AC-E2E-011, AC-E2E-012, AC-E2E-013
 
 Зависит от волны: T-INFRA-007, T-INFRA-008, T-INFRA-009, T-INFRA-004
 
@@ -885,7 +885,7 @@ AC: AC-E2E-001, AC-E2E-002, AC-E2E-003, AC-E2E-004
 
 Спека: [specs/demo-services/online-boutique.md](specs/demo-services/online-boutique.md)
 
-AC: AC-E2E-006
+AC: AC-E2E-006, AC-E2E-014
 
 Зависит от волны: T-INFRA-007, T-INFRA-008, T-INFRA-009, T-INFRA-004
 
