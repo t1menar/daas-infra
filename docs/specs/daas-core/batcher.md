@@ -25,6 +25,18 @@
 7. Если `force_full_reanalysis=false`, записать в `diff_gzip` байты gzip после base64-декода, без распаковки. Иначе оставить `diff_gzip` пустым. Поле `committed_at` валидируется как дата и в базу не пишется: дату коммита ставит analyzer из git.
 8. Ответ 202, `status=batching`, если это не replay.
 
+Пример первого POST и ответа:
+
+```json
+{"sha": "0123456789abcdef0123456789abcdef01234567", "branch": "main", "files": [{"path": "README.md", "status": "modified"}], "diff_gzip_base64": "H4sIAAAAAAACA8tIzcnJBwCGphA2BQAAAA=="}
+```
+
+```json
+{"job_id": "00000000-0000-4000-8000-0000000000b1", "status": "batching", "idempotent_replay": false, "force_full_reanalysis": false}
+```
+
+Поле `diff_gzip_base64` в примере - gzip байт `hello` с mtime 0, не секрет. Схема: `UpdateRequest` и `UpdateAccepted` в [OpenAPI](../../contracts/openapi/daas-core.yaml).
+
 ## Закрытие окна
 
 Цикл раз в 1 с:

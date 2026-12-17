@@ -29,4 +29,4 @@ daas-mcp/
 
 Покрытие 80% lines `daas_mcp`. Тесты поднимают фейковый HTTP core.
 
-AC: AC-MCP-001 .. AC-MCP-009.
+AC: AC-MCP-001, AC-MCP-002, AC-MCP-003, AC-MCP-004, AC-MCP-005, AC-MCP-006, AC-MCP-007, AC-MCP-008, AC-MCP-009.

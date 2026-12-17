@@ -9,10 +9,12 @@
   ],
   "properties": {
     "service_id": {
-      "type": "string"
+      "type": "string",
+      "format": "uuid"
     },
     "slug": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
     }
   }
 }

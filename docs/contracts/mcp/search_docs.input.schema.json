@@ -13,10 +13,12 @@
       "maxLength": 500
     },
     "tenant_id": {
-      "type": "string"
+      "type": "string",
+      "format": "uuid"
     },
     "service_id": {
-      "type": "string"
+      "type": "string",
+      "format": "uuid"
     },
     "limit": {
       "type": "integer",

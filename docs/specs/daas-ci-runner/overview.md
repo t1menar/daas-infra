@@ -59,4 +59,4 @@ docs:
 
 `allow_failure: true` в GitLab означает, что ненулевой код runner не роняет пайплайн. Сам бинарь при недоступном core всё равно выходит с кодом 4.
 
-AC: AC-CIRUNNER-001 .. AC-CIRUNNER-006.
+AC: AC-CIRUNNER-001, AC-CIRUNNER-002, AC-CIRUNNER-003, AC-CIRUNNER-004, AC-CIRUNNER-005, AC-CIRUNNER-006.
