@@ -1,0 +1,3078 @@
+# Матрица AC тега spec-v1.0. Нормативный файл для scripts/check_traceability.py.
+# Статус planned: кода тестов ещё нет. Читать удобнее docs/testing/traceability.md.
+spec_tag: spec-v1.0
+spec_commit: 95d3278ab1b2dfa1509241699e6b233b986696ac
+ac_count: 207
+policy:
+  llm_bridge:
+  - AC-ANALYZER-017
+  - AC-INFRA-007
+  - AC-INFRA-008
+  - AC-INFRA-009
+  - AC-INFRA-010
+  llm_real:
+  - AC-E2E-014
+items:
+- ac_id: AC-CORE-001
+  summary: 'Создание тенанта shop: ответ 201, в теле id и deploy_token_set=false, повтор того же имени даёт 409 CONFLICT'
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-004
+    issue: 17
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-001-01
+  test_path: tests/integration/core/test_ac_core_001.py
+  data: организация default без тенантов, имя shop
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-002
+  summary: GET /api/v1/tenants отдаёт shop и payments и не содержит ciphertext
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-004
+    issue: 17
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-002-01
+  test_path: tests/integration/core/test_ac_core_002.py
+  data: два тенанта shop и payments, в базе есть ciphertext
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-003
+  summary: POST сервиса checkout возвращает 202, job в queued, в outbox есть событие job.init
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-005
+    issue: 21
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-003-01
+  test_path: tests/integration/core/test_ac_core_003.py
+  data: тенант shop, repo_url https://github.com/example/checkout
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-004
+  summary: Без target_branch ветка пустая и source=default; с main source=explicit
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-005
+    issue: 21
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-004-01
+  test_path: tests/integration/core/test_ac_core_004.py
+  data: два POST сервиса, одно тело без ветки и одно с main
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-005
+  summary: Deploy-токен пишется ciphertext с префиксом v1:, GET тенанта не показывает sample-token
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-003
+    issue: 18
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-005-01
+  test_path: tests/integration/core/test_ac_core_005.py
+  data: deploy_token sample-token
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-006
+  summary: Повторный POST того же sha возвращает тот же job_id и idempotent_replay=true
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-014
+    issue: 42
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-006-01
+  test_path: tests/integration/core/test_ac_core_006.py
+  data: sha уже лежит в job_commit
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-007
+  summary: Два sha с паузой меньше 30 с склеиваются в один update, head_sha равен второму
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-014
+    issue: 42
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-007-01
+  test_path: tests/integration/core/test_ac_core_007.py
+  data: один сервис, два POST updates
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-008
+  summary: Новый sha при running update создаёт второй job в batching и не кладёт второй job.update в очередь
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-014
+    issue: 42
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-008-01
+  test_path: tests/integration/core/test_ac_core_008.py
+  data: один update уже running
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-009
+  summary: 'Пороги diff: 524288 байт без полного реанализа, 524289 с ним, gzip 1048576 принят, 1048577 даёт 413 DIFF_TOO_LARGE'
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-015
+    issue: 45
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-009-01
+  test_path: tests/integration/core/test_ac_core_009.py
+  data: четыре тела updates на границе байт и gzip
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-010
+  summary: GET last-documented-sha отдаёт сохранённый sha; пустая ветка даёт 409 SERVICE_NOT_READY
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-013
+    issue: 41
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-010-01
+  test_path: tests/integration/core/test_ac_core_010.py
+  data: sha 0123456789abcdef0123456789abcdef01234567, ветка main
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-011
+  summary: '100 POST updates за 60 с при остановленном analyzer: каждый ответ 202, p95 меньше 200 мс'
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-013
+    issue: 41
+    repo: daas-core
+  level: load
+  harness: k6
+  test_id: T-CORE-011-01
+  test_path: tests/load/core/ac-core-011.js
+  data: сервис готов, ветка main, analyzer остановлен
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-012
+  summary: Паспорт отдаёт manual- и auto-ссылку, у manual source=manual, значений env нет
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-006
+    issue: 27
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-012-01
+  test_path: tests/integration/core/test_ac_core_012.py
+  data: сервис с обоими типами ссылок
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-013
+  summary: GET раздела overview отдаёт текущее тело, список версий идёт от новой к старой
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-007
+    issue: 26
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-013-01
+  test_path: tests/integration/core/test_ac_core_013.py
+  data: раздел overview и две версии
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-014
+  summary: HTTP и gRPC в обе стороны дают одну линию bidirectional, бейджи равны числу интеграций
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-008
+    issue: 31
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-014-01
+  test_path: tests/integration/core/test_ac_core_014.py
+  data: пара сервисов с интеграциями в обе стороны
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-015
+  summary: Узел billing чужого тенанта входит в граф shop с foreign=true
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-008
+    issue: 31
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-015-01
+  test_path: tests/integration/core/test_ac_core_015.py
+  data: query tenant_id=shop, узел billing в payments
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-016
+  summary: Поиск checkout возвращает первым exact и service_name checkout
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-016
+    issue: 53
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-016-01
+  test_path: tests/integration/core/test_ac_core_016.py
+  data: алиас checkout и чанк с другим текстом
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-017
+  summary: SSE отдаёт text/event-stream, no-cache, X-Accel-Buffering no, retry 3000, кадр job.started и heartbeat без id не
+    позже 16 с
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-017
+    issue: 51
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-017-01
+  test_path: tests/integration/core/test_ac_core_017.py
+  data: строка outbox sse-события job.started
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-018
+  summary: Протухший Last-Event-ID даёт 409 EVENT_ID_EXPIRED и JSON, не поток
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-017
+    issue: 51
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-018-01
+  test_path: tests/integration/core/test_ac_core_018.py
+  data: Last-Event-ID меньше минимального сохранённого sse id
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-019
+  summary: Retry failed job при attempt 4 ставит queued и attempt 5; при attempt 5 и у succeeded ответ 409 JOB_NOT_RETRYABLE
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-020
+    issue: 62
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-019-01
+  test_path: tests/integration/core/test_ac_core_019.py
+  data: 'три job: failed/4, failed/5, succeeded'
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-020
+  summary: Первый reanalyze возвращает 202, повтор при активном job даёт 409 CONFLICT
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-020
+    issue: 62
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-020-01
+  test_path: tests/integration/core/test_ac_core_020.py
+  data: сервис без активного reanalyze, затем с ним
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-021
+  summary: Первый diagnose возвращает 202, повтор при активном job даёт 409 CONFLICT
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-020
+    issue: 62
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-021-01
+  test_path: tests/integration/core/test_ac_core_021.py
+  data: сервис без активного diagnose, затем с ним
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-022
+  summary: DLQ retry возвращает сообщение в daas.jobs, discard ничего не публикует, повторный discard даёт 409
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-021
+    issue: 63
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-022-01
+  test_path: tests/integration/core/test_ac_core_022.py
+  data: две открытые строки DLQ
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-023
+  summary: Связь одной заглушки меняет только её интеграцию и удаляет только её
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-023-01
+  test_path: tests/integration/core/test_ac_core_023.py
+  data: два stub, у каждого одна интеграция, и сервис-цель
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-024
+  summary: Удаление сервиса B даёт 404, у A цель становится заглушкой «не инициализирован»
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-019
+    issue: 61
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-024-01
+  test_path: tests/integration/core/test_ac_core_024.py
+  data: сервис B, на который ссылается A
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-025
+  summary: job.resolve заменяет заглушку с отпечатком нового сервиса и пишет resolver.stub.replaced
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-025-01
+  test_path: tests/integration/core/test_ac_core_025.py
+  data: stub с отпечатком, который появляется у сервиса после init
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-026
+  summary: В профиле test 91 день без коммитов даёт stale/no_commits, archived даёт stale/archived; вне test DAAS_CLOCK_NOW
+    не читается
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-024
+    issue: 66
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-026-01
+  test_path: tests/integration/core/test_ac_core_026.py
+  data: DAAS_PROFILE=test и отдельный прогон без профиля test
+  llm_mode: none
+  status: planned
+  notes: Ветка «профиль не равен test» идёт на testcontainers без профиля test.
+- ac_id: AC-CORE-027
+  summary: Диспетчер публикует одну строку outbox в RabbitMQ и ставит state=published
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-011
+    issue: 22
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-027-01
+  test_path: tests/integration/core/test_ac_core_027.py
+  data: outbox, вставленный analyzer в той же транзакции
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-028
+  summary: POST тенанта без имени даёт 400 VALIDATION_ERROR и details.field=name
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-010
+    issue: 15
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-028-01
+  test_path: tests/integration/core/test_ac_core_028.py
+  data: тело без поля name
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-029
+  summary: Роль daas_analyzer не стирает manual-ссылку, UPDATE manual получает SQLSTATE 42501
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-022
+    issue: 64
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-029-01
+  test_path: tests/integration/core/test_ac_core_029.py
+  data: manual-ссылка и роль daas_analyzer
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-030
+  summary: В базе не больше одного update в queued, running или waiting_llm
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-014
+    issue: 42
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-030-01
+  test_path: tests/integration/core/test_ac_core_030.py
+  data: один update уже running
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-031
+  summary: Страницы списка по 100 элементов не пересекаются, next_cursor равен id сотого
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-005
+    issue: 21
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-031-01
+  test_path: tests/integration/core/test_ac_core_031.py
+  data: тенант с 250 сервисами с возрастающими id
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-032
+  summary: Cancel job в batching удаляет его job_commit; cancel running даёт 409 JOB_NOT_CANCELLABLE
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-020
+    issue: 62
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-032-01
+  test_path: tests/integration/core/test_ac_core_032.py
+  data: job update в batching с двумя job_commit и отдельный running
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-033
+  summary: 'Свой алиас pay-api побеждает одноимённый чужой: цель checkout, не billing, узла ambiguous нет'
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-033-01
+  test_path: tests/integration/core/test_ac_core_033.py
+  data: alias-fixtures.md, shop/checkout и payments/billing с алиасом pay-api
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-034
+  summary: Алиас ledger в двух чужих тенантах даёт заглушку ambiguous, кандидаты billing и reporter, confidence не high
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-034-01
+  test_path: tests/integration/core/test_ac_core_034.py
+  data: shop без алиаса ledger, payments/billing и audit/reporter
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-035
+  summary: Единственный чужой алиас fraud-api ведёт на billing без ambiguous
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-035-01
+  test_path: tests/integration/core/test_ac_core_035.py
+  data: алиас fraud-api только у payments/billing
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-036
+  summary: Повтор алиаса pay-api в том же тенанте даёт 409 CONFLICT, в другом тенанте алиас разрешён
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-005
+    issue: 21
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-036-01
+  test_path: tests/integration/core/test_ac_core_036.py
+  data: shop/checkout уже с pay-api, новый сервис в shop и в ops
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-037
+  summary: Один http_host в двух чужих тенантах даёт ambiguous; совпадение в своём тенанте снимает ambiguous
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-037-01
+  test_path: tests/integration/core/test_ac_core_037.py
+  data: fingerprint http_host=shared:8080
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-038
+  summary: Поиск stack=go и префикса селектора payments- возвращает только подходящий сервис, пустой результат даёт 200
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-016
+    issue: 53
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-038-01
+  test_path: tests/integration/core/test_ac_core_038.py
+  data: два сервиса на stack Go, селектор только у одного
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-039
+  summary: 'k6 50 VU 5 минут на каталоге 2000 сервисов: p95 списка, паспорта и search меньше 500 мс, графа меньше 2000 мс,
+    не-2xx меньше 1%'
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-016
+    issue: 53
+    repo: daas-core
+  level: load
+  harness: k6
+  test_id: T-CORE-039-01
+  test_path: tests/load/core/ac-core-039.js
+  data: daas-core/tests/load/seed.sql, seed 2000, 10 тенантов, 4000 рёбер
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-040
+  summary: PATCH заменяет manual-группы логов целиком, auto-группа остаётся, target_branch_source становится explicit
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-006
+    issue: 27
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-040-01
+  test_path: tests/integration/core/test_ac_core_040.py
+  data: manual- и auto-группа, непустой target_branch
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-041
+  summary: clear_deploy_token снимает токен, DELETE тенанта даёт 204 и следующий GET 404
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-004
+    issue: 17
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-041-01
+  test_path: tests/integration/core/test_ac_core_041.py
+  data: тенант с deploy_token_set=true
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-042
+  summary: repo_url со схемой http, путь с .. и URL с /../ отклоняются 400 VALIDATION_ERROR
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-005
+    issue: 21
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-042-01
+  test_path: tests/integration/core/test_ac_core_042.py
+  data: repo_url http://example.com/a, repo_path ../x, URL с /../
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-043
+  summary: Повторный DELETE уже удалённого сервиса даёт 404 SERVICE_NOT_FOUND
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-005
+    issue: 21
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-043-01
+  test_path: tests/integration/core/test_ac_core_043.py
+  data: сервис уже удалён
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-044
+  summary: 'Недоступный Postgres: GET /readyz возвращает 503 NOT_READY'
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-010
+    issue: 15
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-044-01
+  test_path: tests/integration/core/test_ac_core_044.py
+  data: остановленный Postgres
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-045
+  summary: Любой ответ core, включая 404, содержит заголовок X-Trace-Id в формате UUID
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-004
+    issue: 17
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-045-01
+  test_path: tests/integration/core/test_ac_core_045.py
+  data: запрос заведомо отсутствующего ресурса и успешный ответ
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-046
+  summary: Поток SSE фильтруется по tenant_id; SweepPublishedOnce удаляет событие старше retention и не ждёт час
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-017
+    issue: 51
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-046-01
+  test_path: tests/integration/core/test_ac_core_046.py
+  data: события двух тенантов и строка старше DAAS_SSE_RETENTION_HOURS
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-047
+  summary: Повторная доставка в q.dlq не создаёт вторую строку dlq_message, только consumer_inbox с тем же sha256
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-011
+    issue: 22
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-047-01
+  test_path: tests/integration/core/test_ac_core_047.py
+  data: один и тот же payload дважды
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-048
+  summary: Heartbeat старше 90 с при attempt 5 переводит job в failed с кодом JOB_STALE и routing_key dlq.job
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-024
+    issue: 66
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-048-01
+  test_path: tests/integration/core/test_ac_core_048.py
+  data: job running, heartbeat старше 90 с, attempt 5
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-049
+  summary: Impact глубины 3 по цепочке A-B-C-D возвращает B, C и D с distance 1, 2 и 3
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-008
+    issue: 31
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-049-01
+  test_path: tests/integration/core/test_ac_core_049.py
+  data: сервисы A, B, C, D и рёбра A-B, B-C, C-D
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-050
+  summary: При отсутствии exact первый элемент поиска имеет match_type=hybrid и score по RRF с k=60
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-016
+    issue: 53
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-050-01
+  test_path: tests/integration/core/test_ac_core_050.py
+  data: точка в Qdrant, exact-совпадения нет
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-051
+  summary: Git-credential расшифровывает текущим ключом и не переписывает ciphertext, пока ключ подходит
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-003
+    issue: 18
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-051-01
+  test_path: tests/integration/core/test_ac_core_051.py
+  data: ciphertext текущим ключом, deploy_token_key_version=1, задан и предыдущий ключ
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-052
+  summary: В workflow CI daas-core есть lint, unit с порогом 80 процентов и сборка linux/amd64 и linux/arm64
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-000
+    issue: 4
+    repo: daas-core
+  level: contract
+  harness: static
+  test_id: T-CORE-052-01
+  test_path: tests/contract/core/test_ac_core_052.py
+  data: репозиторий daas-core, файл workflow
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-053
+  summary: Старт без DAAS_DATABASE_URL завершается кодом 1 и логом CONFIG_INVALID; с URL /healthz отдаёт 200
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-001
+    issue: 10
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-053-01
+  test_path: tests/integration/core/test_ac_core_053.py
+  data: процесс core, два прогона
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-054
+  summary: Текст миграции 000001_init.up.sql совпадает с postgres-ddl.sql без строк BEGIN и COMMIT
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-002
+    issue: 14
+    repo: daas-core
+  level: contract
+  harness: static
+  test_id: T-CORE-054-01
+  test_path: tests/contract/core/test_ac_core_054.py
+  data: migrations/000001_init.up.sql и docs/data/postgres-ddl.sql
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-055
+  summary: Heartbeat старше 90 с при attempt 1 снова ставит job в queued, attempt 2, outbox на exchange daas.retry
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-024
+    issue: 66
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-055-01
+  test_path: tests/integration/core/test_ac_core_055.py
+  data: job с протухшим heartbeat и attempt 1
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-056
+  summary: 20-й коммит в той же транзакции переводит batching в queued, 21-й открывает новый job
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-015
+    issue: 45
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-056-01
+  test_path: tests/integration/core/test_ac_core_056.py
+  data: 19 коммитов в одном batching, затем ещё два sha
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-057
+  summary: Поток коммитов дольше 120 с закрывает batching даже без тишины, если коммитов меньше 20
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-015
+    issue: 45
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-057-01
+  test_path: tests/integration/core/test_ac_core_057.py
+  data: коммиты каждую секунду, created_at первого старше 120 с
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-058
+  summary: POST updates с веткой develop при target_branch main даёт 409 BRANCH_MISMATCH и не создаёт job_commit
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-015
+    issue: 45
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-058-01
+  test_path: tests/integration/core/test_ac_core_058.py
+  data: сервис с target_branch main
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-059
+  summary: 81 файл в updates включает полный реанализ; повтор того же sha после успеха идемпотентен
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-015
+    issue: 45
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-059-01
+  test_path: tests/integration/core/test_ac_core_059.py
+  data: 81 файл ниже порога байт, затем повтор sha
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-060
+  summary: Внутренний git-credential отдаёт исходный токен и не пишет его в лог; через Nginx путь отвечает 404
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-003
+    issue: 18
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-060-01
+  test_path: tests/integration/core/test_ac_core_060.py
+  data: тенант с deploy-токеном, вызов с analyzer и снаружи на порту 8080
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-061
+  summary: Ротация переписывает ciphertext новым ключом в той же транзакции; ключ, который не открывает токен, даёт 500 TOKEN_DECRYPT_FAILED
+    и не меняет колонки
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-003
+    issue: 18
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-061-01
+  test_path: tests/integration/core/test_ac_core_061.py
+  data: прежний ключ в DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS, version остаётся 1
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-062
+  summary: Шаг с одной БД checkout создаёт узел database с label checkout db и ребро kind=db без target_service_id
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-AN-010
+    issue: 33
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-062-01
+  test_path: tests/integration/core/test_ac_core_062.py
+  data: ответ integrations с одной базой имени checkout
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-063
+  summary: Второй POST того же окна заменяет diff_gzip и статус файла; превышение порога файлов обнуляет diff_gzip
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-014
+    issue: 42
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-063-01
+  test_path: tests/integration/core/test_ac_core_063.py
+  data: batching job с README.md modified, второй gzip со status deleted
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-064
+  summary: Ребро брокера идёт от producer inventory к consumer billing; два consumer дают два ребра без ambiguous
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-064-01
+  test_path: tests/integration/core/test_ac_core_064.py
+  data: broker direction out и in, fingerprint stock.reserved
+  llm_mode: none
+  status: planned
+  notes: В файле приёмки этот заголовок стоит ниже AC-CORE-065. Смысл критерия от порядка заголовков не зависит.
+- ac_id: AC-CORE-065
+  summary: Если inventory инициализирован раньше billing, ResolveJob billing снимает заглушку topic:stock.reserved и не дублирует
+    ребро
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-065-01
+  test_path: tests/integration/core/test_ac_core_065.py
+  data: init inventory раньше billing, stub topic:stock.reserved
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-066
+  summary: Если billing инициализирован раньше inventory, ResolveJob inventory строит одно ребро producer к consumer
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-066-01
+  test_path: tests/integration/core/test_ac_core_066.py
+  data: consumer stock.reserved protocol rabbitmq уже есть, заглушки ещё нет
+  llm_mode: none
+  status: planned
+- ac_id: AC-CORE-067
+  summary: Второй consumer того же топика добавляет второе ребро и не дублирует ребро на первого
+  source: docs/acceptance/core.md
+  tasks:
+  - id: T-CORE-018
+    issue: 60
+    repo: daas-core
+  level: integration
+  harness: testcontainers
+  test_id: T-CORE-067-01
+  test_path: tests/integration/core/test_ac_core_067.py
+  data: producer inventory и consumer billing уже связаны, заглушка снята
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-001
+  summary: Повтор init после падения на шаге api не вызывает LLM для project_map и modules
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-006
+    issue: 24
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-001-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_001.py
+  data: init упал после успешного шага modules, то же сообщение снова
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-002
+  summary: Повтор шага modules с тем же input_hash не обращается к клиенту LLM
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-006
+    issue: 24
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-002-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_002.py
+  data: job_step modules уже succeeded
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-003
+  summary: Go-маршрут получает code_path из tree-sitter, файл example.rs уходит в LLM как unparsed
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-005
+    issue: 23
+    repo: daas-analyzer
+  - id: T-AN-009
+    issue: 30
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-003-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_003.py
+  data: репозиторий на Go и файл example.rs
+  llm_mode: mock
+  status: planned
+  notes: Критерий общий для задач tree-sitter и шага api. Статус passed ставится, когда тест зелёный целиком.
+- ac_id: AC-ANALYZER-004
+  summary: Доля кириллицы 0.2 при 20 буквах даёт RUSSIAN_RATIO; 19 букв проверку пропускают; доля 0.5 пишет раздел
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-011
+    issue: 34
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-004-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_004.py
+  data: 'три ответа documentation: 20 букв и 0.2, 19 букв и 0.2, 20 букв и 0.5'
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-005
+  summary: Ссылка на файл, которого нет в клоне, даёт SOURCE_REF_MISSING и откатывает транзакцию документации
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-011
+    issue: 34
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-005-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_005.py
+  data: source_ref на missing.go
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-006
+  summary: 'На миллионе токенов следующий вызов не стартует: TOKEN_BUDGET_EXCEEDED, последний успешный шаг сохранён'
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-011
+    issue: 34
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-006-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_006.py
+  data: сумма токенов шагов 1000000
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-007
+  summary: Четыре ответа 429 роли ANALYSIS и затем валидный FALLBACK завершают шаг, в журнале 4 и 1 вызов
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-007-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_007.py
+  data: 'скрипт мока: 4 раза 429 на project_map, затем FALLBACK'
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-008
+  summary: Ответ 401 даёт LLM_AUTH и не вызывает роль FALLBACK
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-008-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_008.py
+  data: скрипт мока, роль ANALYSIS, ошибка 401
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-009
+  summary: Triage cosmetic не меняет текст разделов, сдвигает last_documented_sha и не пишет job.index
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-014
+    issue: 44
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-009-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_009.py
+  data: ответ triage class cosmetic
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-010
+  summary: force_full_reanalysis пропускает triage и выполняет шесть шагов init
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-015
+    issue: 46
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-010-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_010.py
+  data: job update с force_full_reanalysis=true
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-011
+  summary: Успешный minimal-edit пишет новую версию раздела, index и sse в одной транзакции и не трогает соседний раздел
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-015
+    issue: 46
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-011-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_011.py
+  data: local-правка одного раздела, прошедшая валидацию
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-012
+  summary: Индексатор обновляет в Qdrant только чанк с новым content_hash
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-016
+    issue: 47
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-012-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_012.py
+  data: два чанка, изменился один
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-013
+  summary: UUID чанка стабилен для service_id, section_id и ordinal и не зависит от текста
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-012
+    issue: 37
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-013-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_013.py
+  data: один и тот же ключ, два расчёта
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-014
+  summary: Совпавший count переключает алиас docs_active; расхождение оставляет старый алиас и даёт INDEX_COUNT_MISMATCH
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-017
+    issue: 54
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-014-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_014.py
+  data: полная переиндексация, две сверки count
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-015
+  summary: Запись вектора bge_m3 в коллекцию с другим источником даёт EMBEDDING_SOURCE_MISMATCH и не добавляет точек
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-017
+    issue: 54
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-015-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_015.py
+  data: алиас смотрит на коллекцию det_v1
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-016
+  summary: Deterministic-вектор фразы checkout у мока и analyzer совпадает поэлементно, длина 1024
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-003
+    issue: 16
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-016-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_016.py
+  data: текст checkout, режим deterministic
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-017
+  summary: В режиме bridge сообщение RabbitMQ уже подтверждено, когда job в waiting_llm, а шаг ещё не succeeded
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-013
+    issue: 38
+    repo: daas-analyzer
+  level: e2e-api
+  harness: compose
+  test_id: T-ANALYZER-017-01
+  test_path: tests/e2e/api/analyzer/test_ac_analyzer_017.py
+  data: DAAS_LLM_PROVIDER=bridge
+  llm_mode: bridge
+  status: planned
+- ac_id: AC-ANALYZER-018
+  summary: 'Отдельный прогон reaper не делается: поведение закрывает AC-CORE-055, analyzer не содержит reaper и не пишет heartbeat
+    вне running и waiting_llm'
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-013
+    issue: 38
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-018-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_018.py
+  data: код analyzer, пара к тесту AC-CORE-055
+  llm_mode: none
+  status: planned
+  notes: Исполняемый повтор reaper описан в AC-CORE-055. Этот тест проверяет только отсутствие своего reaper у analyzer.
+- ac_id: AC-ANALYZER-019
+  summary: Диагност сохраняет diagnose_report из примера и не меняет body_md разделов
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-019
+    issue: 67
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-019-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_019.py
+  data: JSON примера docs/contracts/llm/examples/diagnostic.json
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-020
+  summary: archived=true берётся только с фикстурного GitHub URL; ответ 403 не роняет init; file:// читает daas-meta.json
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-004
+    issue: 20
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-020-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_020.py
+  data: example/archived-demo, локальный DAAS_GITHUB_API_URL, демо file://
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-021
+  summary: Ключ с пробелами и лишним Bearer уходит в заголовок одним Bearer sample-key
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-021-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_021.py
+  data: env со значением Bearer sample-key и пробелами по краям
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-022
+  summary: Постоянная ошибка схемы на minimal-edit не сдвигает sha, не растит attempt и кладёт конверт в DLQ
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-015
+    issue: 46
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-022-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_022.py
+  data: triage уже прошёл, minimal-edit получает LLM_SCHEMA
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-023
+  summary: Отсутствующий каталог file:///demo/missing завершает job кодом GIT_CLONE, attempt не растёт
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-023-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_023.py
+  data: repo_url file:///demo/missing
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-024
+  summary: Отсутствие целевой ветки в ls-remote даёт GIT_BRANCH_NOT_FOUND и не пишет last_commit_at
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-004
+    issue: 20
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-024-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_024.py
+  data: ls-remote без нужной ветки
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-025
+  summary: Git со stderr Authentication failed и кодом 128 даёт GIT_AUTH, attempt не растёт
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-004
+    issue: 20
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-025-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_025.py
+  data: testdata/git-reject-auth в PATH
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-026
+  summary: Пустая ветка со source=default берёт main из HEAD и не меняет source
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-004
+    issue: 20
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-026-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_026.py
+  data: target_branch пустой, ls-remote HEAD указывает на main
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-027
+  summary: Оценка ceil(символы/4) выше потолка шага даёт STEP_TOKEN_CEILING, предыдущий успешный шаг остаётся
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-027-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_027.py
+  data: потолок project_map 80000, 320004 символа без usage
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-028
+  summary: Triage structural вызывает шаг integrations и minimal-edit перечисленных разделов
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-010
+    issue: 33
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-028-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_028.py
+  data: ответ triage class=structural
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-029
+  summary: Невалидный end_line и body_md длиннее 20000 не коммитятся; длина 20000 при верных строках коммитится
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-011
+    issue: 34
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-029-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_029.py
+  data: три ответа minimal-edit
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-030
+  summary: Три ответа embeddings 500 без режима deterministic дают EMBEDDING_FAILED
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-030-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_030.py
+  data: embeddings три раза отвечают 500
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-031
+  summary: Вектор из 1023 чисел даёт EMBEDDING_DIM_MISMATCH, точка не пишется
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-031-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_031.py
+  data: ответ embeddings длины 1023
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-032
+  summary: Смена алиаса коллекции в середине full_rebuild даёт INDEX_ALIAS_MOVED
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-012
+    issue: 37
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-032-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_032.py
+  data: алиас сменился во время сверки
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-033
+  summary: Старт без таблицы schema_migrations завершается ненулевым кодом и логом MIGRATIONS_MISSING
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-001
+    issue: 11
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-033-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_033.py
+  data: пустая база без schema_migrations
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-034
+  summary: Без usage 40 символов записываются как 10 токенов и usage_estimated=true
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-034-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_034.py
+  data: промпт и ответ вместе 40 символов
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-035
+  summary: Реанализ удаляет раздел, которого нет в новом наборе, вместе с его чанками
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-011
+    issue: 34
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-035-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_035.py
+  data: набор разделов без прежнего slug old, source=reanalyze
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-036
+  summary: При лимите двух одновременных вызовов третий не уходит в мок, и это не ответ 429 наружу
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-036-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_036.py
+  data: DAAS_LLM_MAX_CONCURRENCY=2, мок считает параллельные запросы
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-037
+  summary: Пустые description и stack заполняются из успешного ответа project_map
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-007
+    issue: 25
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-037-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_037.py
+  data: пустой паспорт и ответ project_map
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-038
+  summary: После рестарта шаг modules с тем же input_hash снова не вызывает LLM
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-008
+    issue: 29
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-038-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_038.py
+  data: сохранённый JSON modules по схеме
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-040
+  summary: Успешный шаг integrations записывает строку http и её fingerprint
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-010
+    issue: 33
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-040-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_040.py
+  data: ответ integrations с одним http
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-041
+  summary: Блок mermaid с синтаксической ошибкой сохраняется в body_md, job из-за mermaid не падает
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-010
+    issue: 33
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-041-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_041.py
+  data: раздел documentation с битым блоком mermaid
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-042
+  summary: В workflow CI analyzer есть lint, unit с порогом 80 процентов и образ linux/amd64 и linux/arm64
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-000
+    issue: 5
+    repo: daas-analyzer
+  level: contract
+  harness: static
+  test_id: T-ANALYZER-042-01
+  test_path: tests/contract/analyzer/test_ac_analyzer_042.py
+  data: репозиторий daas-analyzer, файл workflow
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-043
+  summary: Старт без DAAS_ANALYZER_DATABASE_URL завершается кодом 1 и логом CONFIG_INVALID
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-001
+    issue: 11
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-043-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_043.py
+  data: процесс analyzer без переменной
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-044
+  summary: 'В профиле test часы на 91 день позже коммита: analyzer сам ставит stale и no_commits ещё до reaper'
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-021
+    issue: 65
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-044-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_044.py
+  data: DAAS_PROFILE=test, DAAS_CLOCK_NOW на 91 день позже last_commit_at
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-046
+  summary: Фикстура inventory записывает топик stock.reserved как kind=broker и broker_protocol=rabbitmq
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-010
+    issue: 33
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-046-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_046.py
+  data: mocks/llm-mock/fixtures/inventory/integrations.json
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-047
+  summary: GIT_ASKPASS печатает токен core, ключа шифрования в окружении нет; без токена clone идёт без кредов
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-004
+    issue: 20
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-047-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_047.py
+  data: внутренний GET core с token sample-token и вариант token null
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-048
+  summary: Обрыв git по таймауту при attempt 1 возвращает job в очередь через daas.retry; GIT_AUTH сразу падает в DLQ
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-013
+    issue: 38
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-048-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_048.py
+  data: сообщение уже ack, attempt 1
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-049
+  summary: Повтор integrations удаляет узел old db, оставляет checkout db и перевязывает ребро базы
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-015
+    issue: 46
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-049-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_049.py
+  data: graph_node old db и checkout db, ответ только с БД checkout
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-050
+  summary: Вектор длины 768 после ack даёт failed EMBEDDING_DIM_MISMATCH без роста attempt; исключение без кода уходит в retry
+    UNHANDLED
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-013
+    issue: 38
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-050-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_050.py
+  data: эмбеддинг длины 768 и отдельное исключение, attempt 1
+  llm_mode: mock
+  status: planned
+- ac_id: AC-ANALYZER-051
+  summary: Ответ core 500 TOKEN_DECRYPT_FAILED не начинает clone и не берёт env-токен; ответ 404 сразу failed
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-013
+    issue: 38
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-051-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_051.py
+  data: тенант с токеном, DAAS_GIT_DEPLOY_TOKEN тоже задан
+  llm_mode: none
+  status: planned
+- ac_id: AC-ANALYZER-052
+  summary: Четыре невалидных ответа ANALYSIS и четыре FALLBACK роняют шаг кодом LLM_SCHEMA
+  source: docs/acceptance/analyzer.md
+  tasks:
+  - id: T-AN-002
+    issue: 19
+    repo: daas-analyzer
+  level: integration
+  harness: testcontainers
+  test_id: T-ANALYZER-052-01
+  test_path: tests/integration/analyzer/test_ac_analyzer_052.py
+  data: скрипт мока, 4 плюс 4 элемента schema_fail одной схемы
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-001
+  summary: Селектор тенанта показывает оба имени и пишет выбранный id в localStorage daas.tenantId
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-002
+    issue: 28
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-001-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-001.spec.ts
+  data: API с двумя тенантами
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-002
+  summary: Форма тенанта шлёт POST /api/v1/tenants и после успеха не оставляет пароль токена в DOM
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-002
+    issue: 28
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-002-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-002.spec.ts
+  data: форма создания тенанта
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-003
+  summary: Форма сервиса шлёт target_branch, links и log_groups, пустая ветка уходит пустой строкой
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-003
+    issue: 32
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-003-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-003.spec.ts
+  data: форма сервиса с веткой, ссылкой и группой логов
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-004
+  summary: Граф на 20 узлов вызывает ELK один раз; фикстура 500 узлов укладывается в пороги отрисовки и long task
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-004
+    issue: 35
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-004-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-004.spec.ts
+  data: ответ графа на 20 узлов и daas-frontend/src/graph/fixtures/graph-500.json, viewport 1280 на 720
+  llm_mode: mock
+  status: planned
+  extra_tests:
+  - test_id: T-FRONTEND-004-02
+    level: e2e-ui
+    harness: process
+    test_path: tests/e2e/ui/frontend/ac-frontend-004-layout.ts
+    summary: Раскладка ELK фикстуры 500 узлов и 700 рёбер быстрее 3000 мс без браузера
+  notes: Второй файл измеряет раскладку 500 узлов без браузера. Оба файла обязательны для passed.
+- ac_id: AC-FRONTEND-005
+  summary: Узел базы целиком лежит внутри bounding box своего сервиса
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-004
+    issue: 35
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-005-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-005.spec.ts
+  data: узел database с parent_id сервиса, Playwright boundingBox
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-006
+  summary: Заглушка рисуется пунктирной рамкой и текстом «не инициализирован»
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-006-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-006.spec.ts
+  data: узел kind stub
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-007
+  summary: Ребро assumed пунктирное с текстом «требует проверки», confirmed сплошное
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-007-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-007.spec.ts
+  data: два ребра, ui_state assumed и confirmed
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-008
+  summary: На линии ребра видны счётчики HTTP и gRPC
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-004
+    issue: 35
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-008-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-008.spec.ts
+  data: badge http=7 и grpc=3
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-009
+  summary: Клик по ребру показывает тип, синхронность, направление, метод, эндпоинт, описание, уверенность и ссылки
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-009
+    issue: 59
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-009-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-009.spec.ts
+  data: ребро с заполненными полями интеграции
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-010
+  summary: Панель сервиса содержит табы Обзор, Документация, API, Интеграции, Данные, Ссылки и История
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-006
+    issue: 39
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-010-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-010.spec.ts
+  data: клик по узлу сервиса
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-011
+  summary: Markdown показывает заголовок-якорь, таблицу, callout NOTE и блок кода
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-006
+    issue: 39
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-011-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-011.spec.ts
+  data: раздел с заголовком, таблицей, цитатой NOTE и кодом
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-012
+  summary: 'Битый mermaid не роняет панель: видны исходный блок, текст ошибки parse и абзац после него'
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-008
+    issue: 40
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-012-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-012.spec.ts
+  data: раздел с ошибочным блоком mermaid и абзацем следом
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-013
+  summary: Чужой узел billing получает класс foreign-tenant и имя своего тенанта
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-013-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-013.spec.ts
+  data: выбран shop, узел billing из payments
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-014
+  summary: Узел stale имеет opacity 0.45 и предупреждение на графе и в панели
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-014-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-014.spec.ts
+  data: узел stale=true
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-015
+  summary: История раздела группируется по sha, новая группа сверху
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-007
+    issue: 78
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-015-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-015.spec.ts
+  data: две версии раздела с разными sha
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-016
+  summary: У карточки failed есть кнопка retry, у succeeded её нет
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-016-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-016.spec.ts
+  data: job failed и job succeeded
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-017
+  summary: Кнопка discard открытой строки DLQ шлёт POST discard
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-017-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-017.spec.ts
+  data: открытая строка DLQ в админке
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-018
+  summary: Связывание заглушки шлёт POST /api/v1/ops/stubs/{id}/link с service_id
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-018-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-018.spec.ts
+  data: список заглушек и выбранный сервис
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-019
+  summary: Сохранение manual-ссылок шлёт PATCH с links и без body_md
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-019-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-019.spec.ts
+  data: форма правки сервиса
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-020
+  summary: SSE job.succeeded, graph.changed или resolver.stub.replaced повторяет GET graph не позже 2 с без полной перезагрузки
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-010
+    issue: 52
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-020-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-020.spec.ts
+  data: открытый граф и три вида событий
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-021
+  summary: Вне админки на экране документации нет поля редактирования markdown
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-006
+    issue: 39
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-021-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-021.spec.ts
+  data: экран графа
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-022
+  summary: Неоднозначная заглушка показывает текст «неоднозначно» и обоих кандидатов и не выбирает цель ребра
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-022-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-022.spec.ts
+  data: stub ambiguous, кандидаты billing/payments и reporter/audit
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-023
+  summary: На экране поиска exact стоит выше hybrid, клик по строке открывает сервис на графе
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-012
+    issue: 58
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-023-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-023.spec.ts
+  data: выдача с exact и hybrid
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-024
+  summary: Ошибка 409 CONFLICT показывается текстом error.message под полем имени
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-002
+    issue: 28
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-024-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-024.spec.ts
+  data: ответ API 409 на имя тенанта
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-025
+  summary: Экран тенанта шлёт PATCH с новым токеном, PATCH с clear_deploy_token и DELETE
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-025-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-025.spec.ts
+  data: маршрут /admin/tenants/:id
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-026
+  summary: Первый клик удаления сервиса не шлёт DELETE, второй клик не позже 5 с шлёт
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-026-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-026.spec.ts
+  data: карточка сервиса в админке
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-027
+  summary: У batching виден cancel и скрыт retry, у running cancel скрыт, у failed видны retry, reanalyze и diagnose
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-027-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-027.spec.ts
+  data: три карточки job
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-028
+  summary: После job.failed виден прежний sha либо текст «документация ещё не построена», если sha ещё null
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-011
+    issue: 68
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-028-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-028.spec.ts
+  data: SSE job.failed, sha 0123456789abcdef0123456789abcdef01234567 и вариант null
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-029
+  summary: Ответ 409 EVENT_ID_EXPIRED заново запрашивает граф и открывает EventSource без протухшего Last-Event-ID
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-006
+    issue: 39
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-029-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-029.spec.ts
+  data: протухший Last-Event-ID
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-030
+  summary: У ребра bidirectional на линии две стрелки
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-004
+    issue: 35
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-030-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-030.spec.ts
+  data: ребро bidirectional=true
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-031
+  summary: Ссылка с source=manual показывает бейдж «вручную»
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-031-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-031.spec.ts
+  data: таб Ссылки
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-033
+  summary: 'Клик по ссылке #overview прокручивает к якорю этого slug'
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-005
+    issue: 36
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-033-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-033.spec.ts
+  data: 'markdown со ссылкой #overview'
+  llm_mode: mock
+  status: planned
+- ac_id: AC-FRONTEND-034
+  summary: В workflow CI frontend есть lint, unit и образ linux/amd64 и linux/arm64
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-000
+    issue: 6
+    repo: daas-frontend
+  level: contract
+  harness: static
+  test_id: T-FRONTEND-034-01
+  test_path: tests/contract/frontend/test_ac_frontend_034.py
+  data: репозиторий daas-frontend, файл workflow
+  llm_mode: none
+  status: planned
+- ac_id: AC-FRONTEND-035
+  summary: Маршрут / отвечает 200 и не пишет необработанное исключение на пустом графе
+  source: docs/acceptance/frontend.md
+  tasks:
+  - id: T-FE-001
+    issue: 12
+    repo: daas-frontend
+  level: e2e-ui
+  harness: compose
+  test_id: T-FRONTEND-035-01
+  test_path: tests/e2e/ui/frontend/ac-frontend-035.spec.ts
+  data: собранный каркас, пустой граф
+  llm_mode: mock
+  status: planned
+- ac_id: AC-CIRUNNER-001
+  summary: Команда update на ветке main сначала читает сервис, затем last-documented-sha и ожидает заданный sha
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-002
+    issue: 48
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-001-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_001.py
+  data: 'ответ core: ветка main и sha 0123456789abcdef0123456789abcdef01234567'
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-002
+  summary: Тело update содержит status=modified и непустой diff_gzip_base64, core отвечает 202
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-002
+    issue: 48
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-002-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_002.py
+  data: diff одного изменённого файла
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-003
+  summary: Текущая ветка develop при цели main не выполняет POST и завершается кодом 0
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-002
+    issue: 48
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-003-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_003.py
+  data: git-ветка develop, target_branch main
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-004
+  summary: В examples/gitlab-ci.yml у job docs стоят allow_failure true и правило только на DAAS_TARGET_BRANCH
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-000
+    issue: 7
+    repo: daas-ci-runner
+  - id: T-CI-003
+    issue: 49
+    repo: daas-ci-runner
+  level: contract
+  harness: static
+  test_id: T-CIRUNNER-004-01
+  test_path: tests/contract/ci-runner/test_ac_ci_runner_004.py
+  data: файл examples/gitlab-ci.yml
+  llm_mode: none
+  status: planned
+  notes: Тот же AC указан у каркаса CI и у задачи примеров pipeline.
+- ac_id: AC-CIRUNNER-005
+  summary: Если core не слушает порт, команда update завершается кодом 4
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-002
+    issue: 48
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-005-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_005.py
+  data: закрытый порт core
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-006
+  summary: Посторонний токен из окружения не попадает в stdout, заголовок Authorization не логируется
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-002
+    issue: 48
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-006-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_006.py
+  data: токен только в окружении процесса
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-007
+  summary: Несовпадение DAAS_TARGET_BRANCH и ветки сервиса даёт код 2, лог BRANCH_MISMATCH и не выполняет POST
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-001
+    issue: 43
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-007-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_007.py
+  data: DAAS_TARGET_BRANCH=develop, сервис на main
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-008
+  summary: Ответ last-documented-sha 409 SERVICE_NOT_READY даёт код выхода 3
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-001
+    issue: 43
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-008-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_008.py
+  data: core отвечает 409 SERVICE_NOT_READY
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-009
+  summary: Пока documented sha ещё null, поля diff_gzip_base64 в теле нет
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-001
+    issue: 43
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-009-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_009.py
+  data: ответ last-documented-sha с пустым sha
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-010
+  summary: Статусы git A, M, D и R становятся added, modified, deleted и renamed
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-001
+    issue: 43
+    repo: daas-ci-runner
+  level: integration
+  harness: process
+  test_id: T-CIRUNNER-010-01
+  test_path: tests/integration/ci-runner/test_ac_ci_runner_010.py
+  data: git diff --name-status с четырьмя статусами
+  llm_mode: none
+  status: planned
+- ac_id: AC-CIRUNNER-011
+  summary: В examples/github-actions.yml есть daas-ci-runner update и push в ветку из vars.DAAS_TARGET_BRANCH
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-001
+    issue: 43
+    repo: daas-ci-runner
+  level: contract
+  harness: static
+  test_id: T-CIRUNNER-011-01
+  test_path: tests/contract/ci-runner/test_ac_ci_runner_011.py
+  data: файл examples/github-actions.yml
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-001
+  summary: Клиент без заголовка Authorization открывает Streamable HTTP /mcp и получает ровно семь инструментов
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-001
+    issue: 55
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-001-01
+  test_path: tests/integration/mcp/test_ac_mcp_001.py
+  data: процесс MCP, официальный SDK
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-002
+  summary: search_docs возвращает match_type exact и тот же service_id, что отдал core
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-002
+    issue: 56
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-002-01
+  test_path: tests/integration/mcp/test_ac_mcp_002.py
+  data: ответ core search с exact-попаданием
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-003
+  summary: get_service совпадает с GET паспорта
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-002
+    issue: 56
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-003-01
+  test_path: tests/integration/mcp/test_ac_mcp_003.py
+  data: паспорт сервиса в core
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-004
+  summary: get_section отдаёт тот же body_md, что GET раздела overview
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-002
+    issue: 56
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-004-01
+  test_path: tests/integration/mcp/test_ac_mcp_004.py
+  data: раздел overview
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-005
+  summary: Число элементов get_api совпадает с GET api-operations
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-003
+    issue: 57
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-005-01
+  test_path: tests/integration/mcp/test_ac_mcp_005.py
+  data: список операций сервиса
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-006
+  summary: get_dependencies совпадает с GET integrations
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-003
+    issue: 57
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-006-01
+  test_path: tests/integration/mcp/test_ac_mcp_006.py
+  data: интеграции сервиса
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-007
+  summary: get_graph совпадает по nodes и edges с GET graph
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-003
+    issue: 57
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-007-01
+  test_path: tests/integration/mcp/test_ac_mcp_007.py
+  data: граф core
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-008
+  summary: impact_analysis checkout с depth 3 содержит inventory и billing, distance не больше 3, truncated=false
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-003
+    issue: 57
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-008-01
+  test_path: tests/integration/mcp/test_ac_mcp_008.py
+  data: цепочка checkout, inventory, billing
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-009
+  summary: За один вызов инструмента клиент MCP использует только GET и один POST на /api/v1/search
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-001
+    issue: 55
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-009-01
+  test_path: tests/integration/mcp/test_ac_mcp_009.py
+  data: журнал HTTP-клиента MCP
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-010
+  summary: Impact центра с depth 1 на сиде из 201 соседа возвращает truncated=true и не больше 200 узлов
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-002
+    issue: 56
+    repo: daas-mcp
+  level: integration
+  harness: compose
+  test_id: T-MCP-010-01
+  test_path: tests/integration/mcp/test_ac_mcp_010.py
+  data: scripts/seed_mcp_star.sql, тенант star, сервис center, n-001..n-201
+  llm_mode: none
+  status: planned
+- ac_id: AC-MCP-011
+  summary: В workflow CI mcp есть lint, unit с порогом 80 процентов и образ linux/amd64 и linux/arm64
+  source: docs/acceptance/mcp.md
+  tasks:
+  - id: T-MCP-000
+    issue: 8
+    repo: daas-mcp
+  level: contract
+  harness: static
+  test_id: T-MCP-011-01
+  test_path: tests/contract/mcp/test_ac_mcp_011.py
+  data: репозиторий daas-mcp, файл workflow
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-001
+  summary: Базовый compose на arm64 не позже 120 с поднимает healthy postgres, qdrant, rabbitmq и nginx, GET /healthz nginx
+    равен 200
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-001
+    issue: 9
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-INFRA-001-01
+  test_path: tests/e2e/api/infra/test_ac_infra_001.py
+  data: чистый Docker arm64, compose без профиля
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-002
+  summary: Профиль test поднимает llm-mock, llm-bridge, ci-emulator и процессы демо A, B и C
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-INFRA-002-01
+  test_path: tests/e2e/api/infra/test_ac_infra_002.py
+  data: compose --profile test, проект daas
+  llm_mode: mock
+  status: planned
+- ac_id: AC-INFRA-003
+  summary: Nginx отправляет /api/healthz, /mcp/healthz и /bridge/healthz в свои сервисы, а / отдаёт фронтенд
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-001
+    issue: 9
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-INFRA-003-01
+  test_path: tests/e2e/api/infra/test_ac_infra_003.py
+  data: профиль test, запросы через nginx
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-004
+  summary: В дереве нет файла .env кроме .env.example, в примере только пустой ключ и плейсхолдер change-me
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-000
+    issue: 3
+    repo: daas-infra
+  level: contract
+  harness: static
+  test_id: T-INFRA-004-01
+  test_path: tests/contract/infra/test_ac_infra_004.py
+  data: рабочее дерево репозитория и .env.example
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-005
+  summary: Ответ мока на схему project_map проходит JSON Schema, эмбеддинг фразы checkout имеет длину 1024
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-005-01
+  test_path: tests/integration/infra/test_ac_infra_005.py
+  data: фикстура project_map, POST /v1/chat/completions и /v1/embeddings
+  llm_mode: mock
+  status: planned
+- ac_id: AC-INFRA-006
+  summary: Заголовок X-Daas-Mock-Error со значениями 429, 500, timeout и invalid_json действует на один запрос, следующий
+    снова отдаёт фикстуру
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-006-01
+  test_path: tests/integration/infra/test_ac_infra_006.py
+  data: один процесс llm-mock
+  llm_mode: mock
+  status: planned
+- ac_id: AC-INFRA-007
+  summary: Bridge кладёт в inbox один json запроса с id, ролью, моделью, messages и deadline
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-004
+    issue: 72
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-007-01
+  test_path: tests/integration/infra/test_ac_infra_007.py
+  data: analyzer-совместимый POST /v1/chat/completions
+  llm_mode: bridge
+  status: planned
+- ac_id: AC-INFRA-008
+  summary: Первый источник завершает chat кодом 200, повтор того же content получает idempotent_replay=true
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-005
+    issue: 73
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-008-01
+  test_path: tests/integration/infra/test_ac_infra_008.py
+  data: файл ответа и повторный HTTP
+  llm_mode: bridge
+  status: planned
+- ac_id: AC-INFRA-009
+  summary: Ответ не по схеме project_map даёт 422 BRIDGE_SCHEMA, файл запроса остаётся в inbox
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-005
+    issue: 73
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-009-01
+  test_path: tests/integration/infra/test_ac_infra_009.py
+  data: POST /bridge/answer/{id} с чужой схемой
+  llm_mode: bridge
+  status: planned
+- ac_id: AC-INFRA-010
+  summary: Просроченный deadline уносит запрос в archive/expired, клиент получает 504, поздний answer получает 409
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-004
+    issue: 72
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-010-01
+  test_path: tests/integration/infra/test_ac_infra_010.py
+  data: deadline в прошлом
+  llm_mode: bridge
+  status: planned
+- ac_id: AC-INFRA-011
+  summary: POST /emulate/push с валидным телом возвращает тот 202, который ответил core
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-006
+    issue: 50
+    repo: daas-infra
+  level: integration
+  harness: compose
+  test_id: T-INFRA-011-01
+  test_path: tests/integration/infra/test_ac_infra_011.py
+  data: core принимает updates, тело эмулятора
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-012
+  summary: В исходниках демо находятся вызов inventory, метод billing.Billing/Charge, топик stock.reserved и хост fraud-detector
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: contract
+  harness: static
+  test_id: T-INFRA-012-01
+  test_path: tests/contract/infra/test_ac_infra_012.py
+  data: rg по каталогу demo-services, четыре строки из AC
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-013
+  summary: 'Лимиты памяти базового compose совпадают с таблицей: postgres 512m, qdrant 1024m, rabbitmq 384m, nginx 64m, core
+    256m, analyzer 1024m, frontend 64m, mcp 256m'
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-001
+    issue: 9
+    repo: daas-infra
+  level: contract
+  harness: static
+  test_id: T-INFRA-013-01
+  test_path: tests/contract/infra/test_ac_infra_013.py
+  data: compose.yaml без профиля, ключ deploy.resources.limits.memory
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-014
+  summary: 'Лимиты памяти профиля test: llm-mock и llm-bridge по 128m, ci-emulator, demo-a, demo-b и demo-c по 64m'
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  - id: T-INFRA-006
+    issue: 50
+    repo: daas-infra
+  - id: T-INFRA-007
+    issue: 69
+    repo: daas-infra
+  - id: T-INFRA-008
+    issue: 70
+    repo: daas-infra
+  - id: T-INFRA-009
+    issue: 71
+    repo: daas-infra
+  - id: T-INFRA-004
+    issue: 72
+    repo: daas-infra
+  level: contract
+  harness: static
+  test_id: T-INFRA-014-01
+  test_path: tests/contract/infra/test_ac_infra_014.py
+  data: compose.yaml, сервисы профиля test
+  llm_mode: none
+  status: planned
+  notes: Общий критерий лимитов памяти профиля test. Отдельный функциональный AC у задач демо A, B и C в бэклоге не указан.
+- ac_id: AC-INFRA-016
+  summary: Заголовок X-Daas-Fixture-Key=checkout для схемы integrations берёт файл ключа, а не общий fixtures/integrations.json
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-016-01
+  test_path: tests/integration/infra/test_ac_infra_016.py
+  data: mocks/llm-mock/fixtures/checkout/integrations.json и общий файл схемы
+  llm_mode: mock
+  status: planned
+- ac_id: AC-INFRA-018
+  summary: file:///demo/a-checkout принимается с 202, file:///tmp/secret отклоняется с 400, healthz демо A, B и C отвечает
+    ok
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-INFRA-018-01
+  test_path: tests/e2e/api/infra/test_ac_infra_018.py
+  data: профиль test, смонтированный /demo, сеть daas
+  llm_mode: mock
+  status: planned
+- ac_id: AC-INFRA-019
+  summary: init-demo-repos.sh создаёт коммиты демо, fraud-detector, десяти boutique и svc-01..svc-10 с sha из init-shas.txt
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-019-01
+  test_path: tests/integration/infra/test_ac_infra_019.py
+  data: demo-services без .git, docs/specs/demo-services/init-shas.txt
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-020
+  summary: 'check_fixture_refs.py завершается кодом 0: пути существуют, end_line не больше файла, JSON проходит схему'
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-000
+    issue: 3
+    repo: daas-infra
+  level: contract
+  harness: static
+  test_id: T-INFRA-020-01
+  test_path: tests/contract/infra/test_ac_infra_020.py
+  data: mocks/llm-mock/fixtures и скрипт scripts/check_fixture_refs.py
+  llm_mode: none
+  status: planned
+- ac_id: AC-INFRA-021
+  summary: Один элемент скрипта schema_fail срабатывает один раз, DELETE очищает очередь, коды 401 и 403 действуют на один
+    запрос
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-INFRA-002
+    issue: 13
+    repo: daas-infra
+  level: integration
+  harness: process
+  test_id: T-INFRA-021-01
+  test_path: tests/integration/infra/test_ac_infra_021.py
+  data: POST /__mock/script и заголовок X-Daas-Mock-Error
+  llm_mode: mock
+  status: planned
+- ac_id: AC-INFRA-022
+  summary: Образ analyzer с safe.directory клонирует file:///demo/a-checkout с чужим uid без ошибки dubious ownership
+  source: docs/acceptance/infra.md
+  tasks:
+  - id: T-AN-004
+    issue: 20
+    repo: daas-analyzer
+  level: integration
+  harness: compose
+  test_id: T-INFRA-022-01
+  test_path: tests/integration/infra/test_ac_infra_022.py
+  data: образ analyzer, каталог /demo с чужим uid
+  llm_mode: none
+  status: planned
+- ac_id: AC-E2E-001
+  summary: Init демо A, B и C укладывается в пределы и строит рёбра http, grpc и broker rabbitmq плюс узлы БД при любом порядке
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-001-01
+  test_path: tests/e2e/api/test_ac_e2e_001.py
+  data: file:///demo/a-checkout, b-inventory, c-billing, пустой Postgres, лимит 60 с на job и 180 с на сценарий
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-002
+  summary: В браузере у узла billing класс foreign-tenant и бейдж тенанта payments
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-ui
+  harness: compose
+  test_id: T-E2E-002-01
+  test_path: tests/e2e/ui/ac-e2e-002.spec.ts
+  data: тенант shop выбран, Playwright
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-003
+  summary: Пока сервиса fraud-detector нет, у billing видна пунктирная заглушка «не инициализирован»
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-ui
+  harness: compose
+  test_id: T-E2E-003-01
+  test_path: tests/e2e/ui/ac-e2e-003.spec.ts
+  data: billing уже succeeded, Playwright
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-004
+  summary: Регистрация fraud-detector заменяет заглушку не позже 10 с после SSE job.succeeded
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-004-01
+  test_path: tests/e2e/api/test_ac_e2e_004.py
+  data: отпечаток http_host=fraud-detector.internal:8080, repo_url file:///demo/fraud-detector, тенант payments
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-005
+  summary: Коммит B через эмулятор обновляет раздел overview и last documented sha
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-003
+    issue: 76
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-005-01
+  test_path: tests/e2e/api/test_ac_e2e_005.py
+  data: file:///demo/a-checkout, фикстуры checkout triage local и minimal_edit, diff меньше порога
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-006
+  summary: Десять сервисов Boutique дают ожидаемые gRPC-рёбра и узел redis db за 10 минут при любом порядке init
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-002
+    issue: 75
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-006-01
+  test_path: tests/e2e/api/test_ac_e2e_006.py
+  data: file:///demo/boutique/{имя}, пин 5b608cb1dfe317d05e4f1bb8c99b7618452fde87, ключ фикстуры равен имени
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-007
+  summary: Поиск «checkout» даёт exact первым, поиск «заказ» находит checkout среди первых пяти как hybrid
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-003
+    issue: 76
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-007-01
+  test_path: tests/e2e/api/test_ac_e2e_007.py
+  data: документация checkout со словом заказ, тенант shop
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-008
+  summary: MCP impact_analysis для checkout с depth 3 возвращает inventory и billing
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-003
+    issue: 76
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-008-01
+  test_path: tests/e2e/api/test_ac_e2e_008.py
+  data: граф демо A, B и C
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-009
+  summary: 100 реальных коммитов svc-01..svc-10 за 60 с принимаются с p95 меньше 200 мс, через 180 с DLQ этих job пуст
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-004
+    issue: 77
+    repo: daas-infra
+  level: load
+  harness: compose
+  test_id: T-E2E-009-01
+  test_path: tests/load/e2e/test_ac_e2e_009.py
+  data: file:///demo/load/svc-01 .. svc-10, фикстуры мока по именам, init уже succeeded
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-010
+  summary: Скрипт 4+4 schema_fail роняет init в LLM_SCHEMA и DLQ; после очистки скрипта retry из админки доводит сервис до
+    succeeded
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-010-01
+  test_path: tests/e2e/api/test_ac_e2e_010.py
+  data: repo a-checkout, ключ svc-schema-fail, mocks/llm-mock/fixtures/svc-schema-fail/documentation.json, лимиты 90 с и 60
+    с
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-011
+  summary: 'Коммит с archived=true делает узел checkout stale: opacity 0.45 и текст про неактуальную документацию'
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-ui
+  harness: compose
+  test_id: T-E2E-011-01
+  test_path: tests/e2e/ui/ac-e2e-011.spec.ts
+  data: свежий init-demo-repos.sh, правка daas-meta.json только в .demo-work/a-checkout, Playwright
+  llm_mode: mock
+  status: planned
+  notes: На часах профиля test коммит 2026-12-01 свежий. Stale в этом сценарии только из-за archived.
+- ac_id: AC-E2E-012
+  summary: Три коммита одного сервиса с паузой меньше 10 с склеиваются в один update с head_sha третьего коммита
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: e2e-api
+  harness: compose
+  test_id: T-E2E-012-01
+  test_path: tests/e2e/api/test_ac_e2e_012.py
+  data: checkout уже инициализирован, окно закрывается не позже 30 с тишины
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-013
+  summary: Документация A, B и C на mock проходит порог кириллицы, имеет overview и паспорт, kind интеграций совпадают со
+    спеками сервисов
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-001
+    issue: 74
+    repo: daas-infra
+  level: docs-quality
+  harness: compose
+  test_id: T-E2E-013-01
+  test_path: tests/docs-quality/e2e/test_ac_e2e_013.py
+  data: init checkout, inventory и billing, режим mock
+  llm_mode: mock
+  status: planned
+- ac_id: AC-E2E-014
+  summary: 'Прогон real вне обязательного CI: checkout succeeded, бюджет токенов, кириллица, паспорт и интеграции http, grpc
+    и db'
+  source: docs/acceptance/e2e.md
+  tasks:
+  - id: T-E2E-002
+    issue: 75
+    repo: daas-infra
+  level: docs-quality
+  harness: compose
+  test_id: T-E2E-014-01
+  test_path: tests/docs-quality/e2e/test_ac_e2e_014.py
+  data: DAAS_LLM_PROVIDER=real, один сервис checkout, метка запуска real-llm
+  llm_mode: real
+  status: planned
+  notes: Вне обязательного CI, метка запуска real-llm. Ключ только из окружения DAAS_LLM_API_KEY.
+coverage:
+  modules:
+    CORE: 67
+    ANALYZER: 50
+    FRONTEND: 34
+    CIRUNNER: 11
+    MCP: 11
+    INFRA: 20
+    E2E: 14
+  levels:
+    contract: 12
+    integration: 141
+    e2e-api: 13
+    e2e-ui: 36
+    load: 3
+    docs-quality: 2
+  llm_modes:
+    none: 114
+    mock: 87
+    bridge: 5
+    real: 1
+  harnesses:
+    static: 12
+    testcontainers: 111
+    process: 18
+    compose: 64
+    k6: 2
+  by_module_level:
+    CORE:
+      contract: 2
+      integration: 63
+      e2e-api: 0
+      e2e-ui: 0
+      load: 2
+      docs-quality: 0
+    ANALYZER:
+      contract: 1
+      integration: 48
+      e2e-api: 1
+      e2e-ui: 0
+      load: 0
+      docs-quality: 0
+    FRONTEND:
+      contract: 1
+      integration: 0
+      e2e-api: 0
+      e2e-ui: 33
+      load: 0
+      docs-quality: 0
+    CIRUNNER:
+      contract: 2
+      integration: 9
+      e2e-api: 0
+      e2e-ui: 0
+      load: 0
+      docs-quality: 0
+    MCP:
+      contract: 1
+      integration: 10
+      e2e-api: 0
+      e2e-ui: 0
+      load: 0
+      docs-quality: 0
+    INFRA:
+      contract: 5
+      integration: 11
+      e2e-api: 4
+      e2e-ui: 0
+      load: 0
+      docs-quality: 0
+    E2E:
+      contract: 0
+      integration: 0
+      e2e-api: 8
+      e2e-ui: 3
+      load: 1
+      docs-quality: 2
+  by_module_llm:
+    CORE:
+      none: 67
+      mock: 0
+      bridge: 0
+      real: 0
+    ANALYZER:
+      none: 14
+      mock: 35
+      bridge: 1
+      real: 0
+    FRONTEND:
+      none: 1
+      mock: 33
+      bridge: 0
+      real: 0
+    CIRUNNER:
+      none: 11
+      mock: 0
+      bridge: 0
+      real: 0
+    MCP:
+      none: 11
+      mock: 0
+      bridge: 0
+      real: 0
+    INFRA:
+      none: 10
+      mock: 6
+      bridge: 4
+      real: 0
+    E2E:
+      none: 0
+      mock: 13
+      bridge: 0
+      real: 1

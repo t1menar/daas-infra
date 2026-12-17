@@ -22,6 +22,8 @@
 | [data/qdrant.md](data/qdrant.md) | индекс |
 | [config/env.md](config/env.md) | переменные окружения |
 | [acceptance/](acceptance/) | критерии AC по сервисам и e2e |
+| [testing/test-plan.md](testing/test-plan.md) | план приёмки тега spec-v1.0 |
+| [testing/traceability.md](testing/traceability.md) | матрица AC, задача, тест |
 | [adr/](adr/) | решения с обоснованием |
 | [analyzer/prompts/](analyzer/prompts/) | промпты шагов |
 | [analyzer/skills/](analyzer/skills/) | встроенные скиллы анализатора |

@@ -34,6 +34,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install jsonschema pyyaml
           npm install --no-save @redocly/cli@1 @asyncapi/cli@2 mermaid@11 jsdom@25
+      - name: Traceability spec-v1.0
+        run: |
+          git fetch --depth 1 origin tag spec-v1.0
+          python3 scripts/check_traceability.py
       - name: OpenAPI
         run: |
           npx redocly lint docs/contracts/openapi/daas-core.yaml
