@@ -57,7 +57,6 @@ Workflow `.github/workflows/docs.yml`:
 
 - локального тега `spec-v1.1` нет, `docs/acceptance` сверены с рабочим деревом;
 - тег есть, а поля `spec_commit` в матрице нет: `docs/acceptance` всё равно сверены с тегом;
-- AC из `BACKLOG_DEFERRED` (сейчас `AC-CIRUNNER-012`) нет в `backlog.yaml`. Константу убрать, когда Разработчик добавит этот AC в `T-CI-000`.
 
 Ошибки `check_traceability.py`, код выхода 1:
 
@@ -66,7 +65,8 @@ Workflow `.github/workflows/docs.yml`:
 - `docs/acceptance` расходится с тегом;
 - число AC не 208 или состав модулей не совпал: CORE 67, ANALYZER 50, FRONTEND 34, CIRUNNER 12, MCP 11, INFRA 20, E2E 14. Строки «изъят» без заголовка `###` в число не входят;
 - идентификатор есть только в приёмке или только в матрице;
-- задача бэклога не совпала со строкой матрицы, кроме предупреждения `BACKLOG_DEFERRED`;
+- задача бэклога не совпала со строкой матрицы;
+- идентификатор есть в приёмке и нет в backlog.yaml;
 - `traceability.md` разошёлся с yaml;
 - `spec_tag` не `spec-v1.1`.
 

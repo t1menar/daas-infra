@@ -2194,9 +2194,6 @@ items:
   summary: В examples/gitlab-ci.yml у job docs стоят allow_failure true и правило только на DAAS_TARGET_BRANCH
   source: docs/acceptance/ci-runner.md
   tasks:
-  - id: T-CI-000
-    issue: 7
-    repo: daas-ci-runner
   - id: T-CI-003
     issue: 49
     repo: daas-ci-runner
@@ -2207,7 +2204,7 @@ items:
   data: файл examples/gitlab-ci.yml
   llm_mode: none
   status: planned
-  notes: Тот же AC указан у каркаса CI и у задачи примеров pipeline.
+  notes: Владелец AC - T-CI-003.
 - ac_id: AC-CIRUNNER-005
   summary: Если core не слушает порт, команда update завершается кодом 4
   source: docs/acceptance/ci-runner.md
@@ -2320,7 +2317,7 @@ items:
   data: репозиторий daas-ci-runner, каталог .github/workflows
   llm_mode: none
   status: planned
-  notes: Владелец AC - T-CI-000. Пока критерия нет в backlog.yaml, расхождение с бэклогом предупреждает и не роняет проверку.
+  notes: Владелец AC - T-CI-000.
 - ac_id: AC-MCP-001
   summary: Клиент без заголовка Authorization открывает Streamable HTTP /mcp и получает ровно семь инструментов
   source: docs/acceptance/mcp.md

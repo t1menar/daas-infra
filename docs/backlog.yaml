@@ -32,10 +32,10 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Workflow docs.yml гоняет OpenAPI, AsyncAPI, JSON Schema, DDL, Mermaid, ссылки
     и запрещённые символы. Объём задачи не урезать. model_tier это класс работы: фактическую
-    модель берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+    модель берёт оркестратор     по разделу 14 engineering-standards.'
+  status: done
+  pr: "https://github.com/t1menar/daas-infra/pull/83"
+  sha: "9cc0d6d5a5448a6459ab454415a7ff5785116f25"
   issue: 3
 - id: T-CORE-000
   title: CI daas-core
@@ -61,9 +61,9 @@ tasks:
   body: 'Lint, unit, образ amd64 и arm64, spec.lock и сверка DDL с routes.txt. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/1"
+  sha: "20aa4d3f6cf539291d9219296449666234c7910b"
   issue: 4
 - id: T-AN-000
   title: CI daas-analyzer
@@ -89,9 +89,9 @@ tasks:
   body: 'Lint, unit, образ на две архитектуры, сверка промптов с тегом спеки. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/1"
+  sha: "f8fc26fcbfaa8d75095723a9bfa2efb81478dfe2"
   issue: 5
 - id: T-FE-000
   title: CI daas-frontend
@@ -117,9 +117,9 @@ tasks:
   body: 'Lint, unit, образ, пути клиента есть в OpenAPI закреплённого тега. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/1"
+  sha: "3ef424cbed10942c4334c7b7a3c9c6f302cec76f"
   issue: 6
 - id: T-CI-000
   title: CI daas-ci-runner
@@ -139,7 +139,7 @@ tasks:
   - docs/ci.md
   - docs/specs/daas-ci-runner/overview.md
   ac_ids:
-  - AC-CIRUNNER-004
+  - AC-CIRUNNER-012
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -149,9 +149,9 @@ tasks:
   body: 'Lint, unit, образ, testdata/update.json проходит схему UpdateRequest. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-ci-runner/pull/1"
+  sha: "a26441d57b5ded32145c9118a8f2769c59d31dcc"
   issue: 7
 - id: T-MCP-000
   title: CI daas-mcp
@@ -181,9 +181,9 @@ tasks:
   body: 'Lint, unit, образ, схемы инструментов совпадают с docs/contracts/mcp на теге.
     Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
     оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-mcp/pull/1"
+  sha: "d816ec52c8917716376fa0840757e7e18e2b8944"
   issue: 8
 - id: T-INFRA-001
   title: Compose Postgres, Qdrant, RabbitMQ и Nginx
@@ -212,9 +212,9 @@ tasks:
   body: 'Поднимается здоровый стек, /healthz отвечает, /api и /mcp маршрутизируются.
     Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
     оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-infra/pull/87"
+  sha: "3d84355f735bb8e47cf2e0d44eaccb0b86e23939"
   issue: 9
 - id: T-CORE-001
   title: Каркас core
@@ -242,9 +242,9 @@ tasks:
   body: 'Модуль Go, slog, healthz и readyz, конфиг падает без обязательных env. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/2"
+  sha: "95a9aa581a95ff3e3528d59a38dff783fa8d9282"
   issue: 10
 - id: T-AN-001
   title: Каркас analyzer
@@ -273,9 +273,9 @@ tasks:
   body: 'Пакет Python, structlog, healthz, отказ если нет schema_migrations. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/2"
+  sha: "51079519f556ada1ddbe46b1e6d93b4c52fc435f"
   issue: 11
 - id: T-FE-001
   title: Каркас frontend
@@ -303,9 +303,9 @@ tasks:
   body: 'Vite, React, strict TypeScript, пустой маршрут графа и клиент API. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/2"
+  sha: "45b4c3f5a1dd8652800e056f63b0838b4e68957f"
   issue: 12
 - id: T-INFRA-002
   title: Профиль test и llm-mock
