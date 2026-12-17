@@ -11,7 +11,9 @@
 
 ## Решение
 
-`repo_url` бывает `https://` без пробелов или `file:///demo/...` без `..`. Другие file URL запрещены. Compose монтирует `./.demo-work` в `/demo` analyzer.
+`repo_url` бывает `https://` без пробелов или `file:///demo/...` без `..`. Другие file URL запрещены.
+
+Источник и рабочая копия названы по-разному. Источник это каталог `demo-services/` в репозитории: в нём нет `.git`, compose его не монтирует. Рабочая копия это `./.demo-work`. Её создаёт `scripts/init-demo-repos.sh`, и только её compose монтирует в `/demo` analyzer.
 
 `demo-a`, `demo-b`, `demo-c` - отдельные процессы профиля test со своим `/healthz`. Они не заменяют git-клон.
 

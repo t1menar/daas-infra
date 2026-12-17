@@ -18,6 +18,7 @@ KEY_DIR = {
     "inventory": "demo-services/b-inventory",
     "billing": "demo-services/c-billing",
     "fraud-detector": "demo-services/fraud-detector",
+    "svc-schema-fail": "demo-services/a-checkout",
 }
 for name in (
     "frontend",
@@ -90,14 +91,6 @@ def expected_edges(docs: dict[str, dict]) -> set[tuple[str, str, str]]:
         name: {(item["kind"], item["value"]) for item in doc.get("fingerprints", [])}
         for name, doc in docs.items()
     }
-    consumers = {
-        name: {
-            item["fingerprint"]
-            for item in doc.get("integrations", [])
-            if item.get("kind") == "broker" and item.get("role") == "consumer"
-        }
-        for name, doc in docs.items()
-    }
     edges: set[tuple[str, str, str]] = set()
     for source, doc in docs.items():
         for item in doc.get("integrations", []):
@@ -118,9 +111,21 @@ def expected_edges(docs: dict[str, dict]) -> set[tuple[str, str, str]]:
                     edges.add((source, hits[0], kind))
             elif kind == "broker" and item.get("role") == "producer":
                 topic = item.get("fingerprint")
-                hits = [name for name, topics in consumers.items() if name != source and topic in topics]
-                if len(hits) == 1:
-                    edges.add((source, hits[0], "broker"))
+                proto = item.get("broker_protocol")
+                hits = []
+                for name, other in docs.items():
+                    if name == source:
+                        continue
+                    for row in other.get("integrations", []):
+                        if (
+                            row.get("kind") == "broker"
+                            and row.get("role") == "consumer"
+                            and row.get("fingerprint") == topic
+                            and row.get("broker_protocol") == proto
+                        ):
+                            hits.append(name)
+                for name in hits:
+                    edges.add((source, name, "broker"))
     return edges
 
 
@@ -152,6 +157,9 @@ def check_graph(errors: list[str]) -> None:
     databases = {item.get("name") for item in docs["cartservice"].get("databases", [])}
     if "redis" not in databases:
         errors.append("cartservice: нет database redis")
+    billing_db = {item.get("name") for item in docs["billing"].get("databases", [])}
+    if "billing_db" not in billing_db:
+        errors.append("billing: нет database billing_db")
 
 
 def main() -> int:

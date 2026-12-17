@@ -1835,6 +1835,8 @@ tasks:
   - docs/specs/daas-core/graph.md
   - docs/adr/0041-alias-tenant-scope.md
   - docs/specs/demo-services/alias-fixtures.md
+  - docs/adr/0052-resolve-job-scope.md
+  - docs/adr/0053-test-clock.md
   ac_ids:
   - AC-CORE-023
   - AC-CORE-025
@@ -1844,6 +1846,8 @@ tasks:
   - AC-CORE-037
   - AC-CORE-064
   - AC-CORE-065
+  - AC-CORE-066
+  - AC-CORE-067
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены

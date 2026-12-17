@@ -25,9 +25,27 @@
       "code_path": "internal/client/fraud.go",
       "code_start": 1,
       "code_end": 12
+    },
+    {
+      "kind": "db",
+      "sync_mode": "sync",
+      "method": "query",
+      "endpoint": "billing_db",
+      "description_ru": "Хранит платёж.",
+      "fingerprint": "billing_db",
+      "confidence_hint": "high",
+      "code_path": "internal/store/db.go",
+      "code_start": 1,
+      "code_end": 12
     }
   ],
-  "databases": [],
+  "databases": [
+    {
+      "engine": "postgresql",
+      "name": "billing_db",
+      "description_ru": "Платежи."
+    }
+  ],
   "brokers": [
     {
       "kind": "topic",
@@ -39,6 +57,10 @@
     {
       "kind": "grpc_service",
       "value": "billing.Billing"
+    },
+    {
+      "kind": "db",
+      "value": "billing_db"
     }
   ],
   "key_env": []

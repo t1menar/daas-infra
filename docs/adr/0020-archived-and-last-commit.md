@@ -33,7 +33,7 @@
 
 Если файл подменил дату, `git log` для `last_commit_at` не используется.
 
-Порог: `DAAS_STALE_AFTER_DAYS`, по умолчанию 90. Значение пишется в колонки, GET его не вычисляет.
+Порог: `DAAS_STALE_AFTER_DAYS`, по умолчанию 90. Сравнение идёт с системными часами. В профиле test момент задаёт `DAAS_CLOCK_NOW`, порог не меняется ([0053-test-clock.md](0053-test-clock.md)). Значение пишется в колонки, GET его не вычисляет. Дизайн тот же: нет коммитов в целевую ветку дольше порога. Возраст не считается от момента анализа.
 
 - `archived=true` и `archived_known=true`: `staleness=stale`, `staleness_reason=archived`, даже если коммит свежий.
 - Иначе, если `last_commit_at` задан и старше порога: `staleness=stale`, `staleness_reason=no_commits`.

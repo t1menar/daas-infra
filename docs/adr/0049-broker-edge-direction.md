@@ -11,7 +11,7 @@
 
 ## Решение
 
-У интеграции `kind=broker` есть роль. В ответе LLM это `role=producer|consumer`. В базе это `direction=out|in`. Ребро строит только producer. Цель - другой сервис с consumer-интеграцией того же топика. Свой отпечаток топика направление не задаёт.
+У интеграции `kind=broker` есть роль. В ответе LLM это `role=producer|consumer`. В базе это `direction=out|in`. Ребро строит producer, от него к каждому consumer того же топика и протокола. Несколько consumer это fan-out, не ambiguous. Правило записано в [0052-resolve-job-scope.md](0052-resolve-job-scope.md). Свой отпечаток топика направление не задаёт.
 
 ## Альтернативы
 

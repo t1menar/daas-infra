@@ -360,7 +360,7 @@ components:
           type: string
     ResolveJob:
       type: object
-      description: "service_id - сервис, чьё появление пересчитывает свои интеграции, чужие stub по его отпечаткам и чужие producer его топиков."
+      description: "service_id - сервис X. Job разрешает исходящие интеграции X и пересчитывает чужие заглушки, чей ключ совпадает с отпечатком, алиасом или ключом topic:T этого сервиса."
       additionalProperties: false
       required: [job_id, service_id, attempt, trace_id]
       properties:

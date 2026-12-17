@@ -57,7 +57,9 @@
 | `DAAS_UPDATE_DIFF_MAX_FILES` | int | `80` | core | порог числа файлов |
 | `DAAS_UPDATE_DIFF_MAX_UNCOMPRESSED_BYTES` | int | `5242880` | core | жёсткий предел распаковки |
 | `DAAS_UPDATE_DIFF_MAX_COMPRESSED_BYTES` | int | `1048576` | core | жёсткий предел тела gzip |
-| `DAAS_STALE_AFTER_DAYS` | int | `90`, в профиле test `36500` | core, analyzer | порог устаревания по дате коммита. Reaper core и подготовка git analyzer читают одно значение. В test дата 2026-12-01 остаётся fresh и не помечает демо stale |
+| `DAAS_STALE_AFTER_DAYS` | int | `90` | core, analyzer | порог устаревания по дате коммита. Reaper core и подготовка git analyzer читают одно значение. Профиль test порог не меняет |
+| `DAAS_PROFILE` | string | пусто | core, analyzer | значение `test` разрешает подмену часов. В других профилях переменная часов игнорируется |
+| `DAAS_CLOCK_NOW` | string | пусто | core, analyzer | момент RFC3339 для сравнения `last_commit_at` с порогом. Читается только при `DAAS_PROFILE=test`. Профиль test задаёт `2026-12-02T00:00:00Z`, поэтому коммит `2026-12-01` свежий |
 | `DAAS_GIT_DEPLOY_TOKEN` | string | пусто | analyzer | общий токен, если у тенанта своего нет |
 | `DAAS_GIT_HTTP_TIMEOUT_SEC` | int | `60` | analyzer | таймаут ls-remote и HTTP API провайдера |
 | `DAAS_GITHUB_API_URL` | url | `https://api.github.com` | analyzer | база GitHub API. Тест подставляет локальный фикстурный сервер |

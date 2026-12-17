@@ -35,6 +35,6 @@
 
 ## Устаревание
 
-Правило колонок: [ADR-0020](../../adr/0020-archived-and-last-commit.md). Analyzer пишет их при подготовке git. Тот же расчёт повторяет reaper в каждом своём цикле и ставит `graph_node.stale` узла сервиса равным (`staleness=stale`). GET паспорта порог не вычисляет.
+Правило колонок: [ADR-0020](../../adr/0020-archived-and-last-commit.md). Analyzer пишет их при подготовке git. Тот же расчёт повторяет reaper в каждом своём цикле и ставит `graph_node.stale` узла сервиса равным (`staleness=stale`). Момент сравнения: системные часы, а при `DAAS_PROFILE=test` значение `DAAS_CLOCK_NOW` ([ADR-0053](../../adr/0053-test-clock.md)). GET паспорта порог не вычисляет.
 
 AC: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-022, AC-CORE-026, AC-CORE-027, AC-CORE-032.

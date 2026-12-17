@@ -44,7 +44,7 @@
 
 Интеграция `kind=db` резолвером не меняется: analyzer уже поставил `target_node_id` на узел database.
 
-Интеграция `kind=broker` ищет цель не по своему отпечатку. `direction=out` это producer, `direction=in` это consumer. Ребро создаёт только producer. Цель - другой живой сервис с активной интеграцией того же `fingerprint`, `kind=broker` и `direction=in`. Один такой сервис даёт ребро producer к нему. Ноль даёт stub `topic:{fingerprint}` с подписью `не инициализирован`. Два и больше дают stub `ambiguous=true` по [ADR-0042](../../adr/0042-fingerprint-ambiguity.md), случайный выбор запрещён. Свой сервис из кандидатов исключается. Отпечаток топика в списке `fingerprints` сервиса направление не задаёт.
+Интеграция `kind=broker` ищет цель не по своему отпечатку. `direction=out` это producer, `direction=in` это consumer. Ребро создаёт producer: от него к каждому живому сервису с активной интеграцией того же `fingerprint`, того же `broker_protocol`, `kind=broker` и `direction=in`. Ноль таких сервисов даёт stub `topic:{fingerprint}` с подписью `не инициализирован`. Два и больше дают по ребру на каждого. У топика это fan-out, а не stub `ambiguous`. Случайный выбор здесь не нужен. Правило неоднозначности [ADR-0042](../../adr/0042-fingerprint-ambiguity.md) остаётся для алиаса и для отпечатков `http`, `grpc` и `db`. Свой сервис из кандидатов исключается. Отпечаток топика в списке `fingerprints` сервиса направление не задаёт.
 
 Если `target_alias` пустой и kind не `db` и не `broker`, работает только отпечаток:
 
@@ -60,13 +60,16 @@
 
 ## Область ResolveJob
 
-`service_id` в `ResolveJob` - сервис, который только что успешно инициализирован или чьи интеграции изменились. Один job делает три прохода. Порядок init чужих сервисов на итог не влияет.
+`service_id` в `ResolveJob` это сервис X, который только что успешно инициализирован или чьи интеграции изменились. Один job делает два шага и идемпотентен: повтор не создаёт второе ребро той же пары, того же kind и того же топика. Порядок появления сервисов на итог не влияет. Правило: [ADR-0052](../../adr/0052-resolve-job-scope.md).
 
-1. Активные интеграции самого сервиса, по правилам выше.
-2. Активные интеграции других сервисов, чья цель сейчас stub и `stub_key` равен `{kind}:{value}` любого отпечатка этого сервиса. Пример: `http_host:fraud-detector.internal:8080`.
-3. Producer-интеграции других сервисов с тем же топиком, где у этого сервиса есть consumer-интеграция. Stub `topic:{fingerprint}` заменяется на этот сервис. Пример: inventory успел создать `topic:stock.reserved` до init billing, resolve billing снимает stub и ставит ребро inventory к billing.
+1. Разрешить исходящие интеграции X по правилам выше.
+2. Во всех тенантах найти заглушки других сервисов, чей ключ совпадает с отпечатком или алиасом X, и пересчитать их теми же правилами. Сначала сервисы тенанта источника заглушки. Одно совпадение даёт ребро, несколько дают stub `ambiguous=true`.
 
-Если у сервиса-источника из пунктов 2 или 3 уже есть активный resolve, новая строка job не создаётся: активной ставится `rerun_requested=true`, как в [ADR-0040](../../adr/0040-job-and-outbox-columns.md). Успешная замена stub публикует SSE `resolver.stub.replaced`.
+Для брокера интеграция X с `role=consumer` на топике T и протоколе P даёт X сопоставимый ключ `topic:T` вместе с `broker_protocol=P`. Заглушка producer на `topic:T` того же протокола становится ребром producer к X ([ADR-0049](../../adr/0049-broker-edge-direction.md)). Несколько consumer этого топика и протокола получают по ребру каждый: это fan-out, не ambiguous. Ноль consumer оставляет заглушку.
+
+Симметрия та же. Если consumer появился раньше producer, шаг 1 job producer находит уже существующих consumer и ставит те же рёбра. Если producer появился раньше, шаг 2 job consumer снимает заглушку `topic:T`. Второй consumer того же топика добавляет своё ребро, даже когда заглушку уже снял первый: пересчёт смотрит всех текущих consumer, а не только оставшуюся заглушку.
+
+Если у сервиса-источника исходящей интеграции уже есть активный resolve, новая строка job не создаётся: активной ставится `rerun_requested=true`, как в [ADR-0040](../../adr/0040-job-and-outbox-columns.md). Успешная замена stub публикует SSE `resolver.stub.replaced`.
 
 ## Поиск
 
@@ -74,4 +77,4 @@
 
 `GET /services/{id}/impact` и MCP используют один метод `Impact(serviceID, depth)`. Глубина по умолчанию `DAAS_IMPACT_DEPTH`. Обход BFS в обе стороны, лимит 200 узлов, `truncated` если упёрлись. [../../adr/0034-impact-analysis-bfs.md](../../adr/0034-impact-analysis-bfs.md).
 
-AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065.
+AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065, AC-CORE-066, AC-CORE-067.

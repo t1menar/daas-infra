@@ -17,6 +17,13 @@ b-inventory/
 - После резерва публикация в топик `stock.reserved` брокера RabbitMQ (`kind=broker`, `broker_protocol=rabbitmq`).
 - База Postgres `inventory`.
 
-Ожидаемые исходящие: топик `stock.reserved` (broker, async) и база `inventory` (db, sync). Входящий HTTP от checkout появится, когда резолвер сопоставит хост `inventory:8080` с отпечатком этого сервиса.
+Ожидаемые исходящие inventory:
+
+| Куда | kind | sync | Уверенность |
+| --- | --- | --- | --- |
+| stock.reserved, role producer, protocol rabbitmq | broker | async | high |
+| база inventory | db | sync | high |
+
+Входящий HTTP от checkout появится, когда резолвер сопоставит хост `inventory:8080` с отпечатком этого сервиса.
 
 Отпечаток себя: `http_host=inventory:8080`, `db=inventory`. Топик `stock.reserved` не является отпечатком inventory: интеграция broker имеет `role=producer`, а отпечаток потребителя держит billing.

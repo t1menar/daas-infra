@@ -266,7 +266,7 @@ Then код выхода 1 и лог CONFIG_INVALID
 
 ### AC-ANALYZER-044
 
-Given last_commit_at на 91 день старше now и archived=false
+Given DAAS_PROFILE=test и DAAS_CLOCK_NOW на 91 день позже last_commit_at, archived=false
 When подготовка git закончилась, reaper ещё не бегал
 Then analyzer уже записал staleness=stale и staleness_reason=no_commits
 

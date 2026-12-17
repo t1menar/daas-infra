@@ -175,12 +175,14 @@ Then stub заменён, событие resolver.stub.replaced записано
 
 ### AC-CORE-026
 
-Given last_commit_at ровно на 91 день раньше текущего времени, archived=false и staleness=fresh
+Given DAAS_PROFILE=test, DAAS_CLOCK_NOW на 91 день позже last_commit_at, archived=false и staleness=fresh
 When reaper сделал один цикл
 Then staleness=stale, staleness_reason=no_commits, и GET passport возвращает эти два поля
-Given archived=true и archived_known=true, коммит моложе 90 дней
+Given archived=true и archived_known=true, DAAS_CLOCK_NOW на 1 день позже last_commit_at
 When reaper сделал один цикл
 Then staleness=stale и staleness_reason=archived
+Given DAAS_PROFILE не равен test и DAAS_CLOCK_NOW задан
+Then порог считается от системных часов, переменная часов не читается
 
 ### AC-CORE-027
 
@@ -444,12 +446,24 @@ Then force_full_reanalysis=true и diff_gzip NULL
 
 Given init inventory раньше billing и resolve inventory создал stub topic:stock.reserved
 When init billing succeeded и его ResolveJob закончился
-Then stub снят, ребро идёт от inventory к billing, в SSE есть resolver.stub.replaced
+Then stub снят, ребро идёт от inventory к billing, в SSE есть resolver.stub.replaced, повторный ResolveJob не создаёт второе такое ребро
 
 ### AC-CORE-064
 
 Given у inventory интеграция broker direction=out и fingerprint stock.reserved, у billing интеграция broker direction=in с тем же fingerprint
 When resolve закончился
 Then ребро идёт от inventory к billing
-Given у того же топика два consumer
-Then stub ambiguous=true и цель не выбрана случайно
+Given у того же топика и протокола два consumer
+Then от inventory идут два ребра, по одному на каждого, stub ambiguous не создаётся
+
+### AC-CORE-066
+
+Given init billing раньше inventory, у billing есть consumer stock.reserved protocol rabbitmq, заглушки topic:stock.reserved ещё нет
+When init inventory succeeded и его ResolveJob закончился
+Then ребро идёт от inventory к billing, повторный ResolveJob не создаёт второе такое ребро
+
+### AC-CORE-067
+
+Given producer inventory и первый consumer billing уже связаны ребром stock.reserved protocol rabbitmq, заглушка снята
+When появляется второй consumer того же топика и протокола и его ResolveJob закончился
+Then от inventory два ребра, по одному на каждого consumer, ambiguous=false, повторный resolve не добавляет второе ребро на billing

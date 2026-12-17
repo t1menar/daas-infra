@@ -435,9 +435,9 @@ AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030
 
 Неизвестная цель становится заглушкой и заменяется после появления сервиса. depends_on соблюдается внутри волны: задача ждёт T-AN-010, хотя обе в волне 8. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
+Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md), [adr/0052-resolve-job-scope.md](adr/0052-resolve-job-scope.md), [adr/0053-test-clock.md](adr/0053-test-clock.md)
 
-AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065, AC-CORE-066, AC-CORE-067
 
 Зависит от волны: T-CORE-008, T-AN-010
 
