@@ -47,5 +47,6 @@ Workflow `.github/workflows/docs.yml`:
 3. Примеры JSON Schema проходят Draft 2020-12.
 4. `docs/data/postgres-ddl.sql` применяется на сервисе `postgres:16`.
 5. `python3 scripts/check_docs.py` проверяет Mermaid, относительные ссылки, длинные тире, маркеры незавершённости и шаблоны секретов.
+6. `python3 scripts/render_backlog.py --check` сверяет `docs/backlog.md` с результатом сборки из `docs/backlog.yaml`. Файл markdown руками не правят.
 
 Локальный запуск тот же: `python3 scripts/check_docs.py`.

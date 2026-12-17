@@ -5,7 +5,7 @@
 ## Подготовка git
 
 1. Если job `cancelled`, выйти без ошибки.
-2. `GET http://core:8080/internal/tenants/{tenantId}/git-credential`. Если `token` не null, он идёт в clone. Иначе `DAAS_GIT_DEPLOY_TOKEN`, иначе без кредов. Ключей шифрования у analyzer нет. Токен передаётся скриптом `GIT_ASKPASS`, URL его не содержит.
+2. `GET http://core:8080/internal/tenants/{tenantId}/git-credential`. Если `token` не null, он идёт в clone. Если `token` null, берётся `DAAS_GIT_DEPLOY_TOKEN`, иначе clone без кредов. Ответ не `200` clone не начинает и env-токен не подставляет: `500` `TOKEN_DECRYPT_FAILED`, таймаут и обрыв соединения это временный `GIT_CREDENTIAL`, `404` это постоянный `GIT_CREDENTIAL`. Ключей шифрования у analyzer нет. Токен передаётся скриптом `GIT_ASKPASS`, URL его не содержит.
 3. `git ls-remote --symref`. При `target_branch_source=default` и пустой ветке записать имя ветки из HEAD. Source не менять.
 4. Shallow clone глубины 1 в `/tmp/daas/{job_id}`. Каталог удаляется в `finally`. Если для update задан `base_sha` и его нет в клоне, до пяти раз `git fetch --deepen=200`, затем один `git fetch --unshallow`. После этого `base_sha` всё ещё отсутствует - `GIT_CLONE`.
 5. Дата коммита и archived: [../../adr/0020-archived-and-last-commit.md](../../adr/0020-archived-and-last-commit.md).

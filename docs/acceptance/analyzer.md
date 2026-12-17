@@ -307,3 +307,11 @@ When обработка ошибки закончилась
 Then job status=failed, error_code=EMBEDDING_DIM_MISMATCH, attempt остался 1, outbox routing_key=dlq.job
 Given исключение без кода из таблицы errors.md и attempt равен 1
 Then job status=queued, error_code=UNHANDLED, attempt равен 2, outbox exchange=daas.retry
+
+### AC-ANALYZER-051
+
+Given core ответил 500 с кодом TOKEN_DECRYPT_FAILED, attempt равен 1, у тенанта токен задан, DAAS_GIT_DEPLOY_TOKEN тоже задан
+When analyzer обрабатывает ответ
+Then clone не начат, env-токен не использован, job status=queued, error_code=GIT_CREDENTIAL, attempt равен 2
+Given core ответил 404
+Then clone не начат, job status=failed, error_code=GIT_CREDENTIAL, attempt не вырос

@@ -2,13 +2,13 @@
 
 Поле **Модель** - это `model_tier`, класс работы. С 2026-12-17 03:52 и до отдельной отмены TwoAndEight новые и продолженные агенты T1-T4 запускаются на `grok-4.7` с параметрами `{"reasoning_effort":"xhigh","context":"500k"}`. Поле в таблице при этом не меняют: после отмены оно снова выбирает матрицу Claude из [engineering-standards.md](engineering-standards.md), раздел 14. С 90% недельного лимита новые запуски не делаются, если оркестратор записал эту долю.
 
-Срока нет. Список ниже полный, его не сокращают ради скорости. Одновременно не больше 4 агентов, чтобы изменения оставались согласованными. Волна ждёт, пока предыдущая влита. `depends_on` соблюдается и внутри волны: задача не стартует, пока не влиты задачи из её списка, даже если номер волны тот же. Так `T-CORE-018` в волне 8 ждёт `T-AN-010`. Списки AC и «Зависит от» ниже совпадают с [backlog.yaml](backlog.yaml).
+Срока нет. Список ниже полный, его не сокращают ради скорости. Одновременно не больше 4 агентов, чтобы изменения оставались согласованными. Волна ждёт, пока предыдущая влита. `depends_on` соблюдается и внутри волны: задача не стартует, пока не влиты задачи из её списка, даже если номер волны тот же. Так `T-CORE-018` в волне 8 ждёт `T-AN-010`.
 
 Статус, PR и sha сюда пишет Разработчик после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
 
 DoD каждой задачи включает README сервиса и сверку контракта с `docs/contracts`. У задачи есть хотя бы один AC-ID.
 
-Машиночитаемая копия: [backlog.yaml](backlog.yaml).
+Этот файл собран [../scripts/render_backlog.py](../scripts/render_backlog.py) из [backlog.yaml](backlog.yaml). Его не правят руками: CI сравнивает сборку с файлом.
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
   W11 --> W12
   W13["Волна 13: T-CORE-016, T-AN-017, T-MCP-001, T-MCP-002"]
   W12 --> W13
-  W14["Волна 14: T-MCP-003, T-FE-012, T-FE-009, T-FE-005"]
+  W14["Волна 14: T-FE-005, T-MCP-003, T-FE-012, T-FE-009"]
   W13 --> W14
   W15["Волна 15: T-CORE-019, T-CORE-020, T-CORE-021, T-CORE-022"]
   W14 --> W15
@@ -155,7 +155,7 @@ AC: AC-MCP-011
 | T-AN-010 | Шаг integrations | daas-analyzer | 8 | T2 | open | | |
 | T-AN-011 | Шаг documentation | daas-analyzer | 8 | T2 | open | | |
 | T-FE-004 | Холст графа ELK | daas-frontend | 8 | T2 | open | | |
-| T-FE-005 | Стили узлов и рёбер | daas-frontend | 14 | T3 | open | | |
+| T-CORE-018 | Резолвер отпечатков | daas-core | 8 | T2 | open | | |
 | T-AN-012 | Шаг chunks и запись Qdrant | daas-analyzer | 9 | T2 | open | | |
 | T-AN-013 | Потребитель очереди init | daas-analyzer | 9 | T2 | open | | |
 | T-FE-006 | Панель документации | daas-frontend | 9 | T3 | open | | |
@@ -205,7 +205,7 @@ AC: AC-FRONTEND-035
 
 Мок отдаёт фикстуры по имени схемы, режимы ошибок и детерминированный вектор 1024. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [specs/mocks/llm-mock.md](specs/mocks/llm-mock.md), [adr/0024-llm-provider-mock.md](adr/0024-llm-provider-mock.md)
+Спека: [specs/mocks/llm-mock.md](specs/mocks/llm-mock.md), [adr/0024-llm-provider-mock.md](adr/0024-llm-provider-mock.md), [adr/0048-demo-file-urls.md](adr/0048-demo-file-urls.md)
 
 AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006, AC-INFRA-014, AC-INFRA-016, AC-INFRA-018
 
@@ -255,7 +255,7 @@ AC: AC-CORE-001, AC-CORE-002, AC-CORE-041, AC-CORE-045
 
 AES-256-GCM, префикс версии, AAD равен id тенанта. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [specs/daas-core/crypto.md](specs/daas-core/crypto.md), [adr/0014-deploy-token-encryption.md](adr/0014-deploy-token-encryption.md)
+Спека: [specs/daas-core/crypto.md](specs/daas-core/crypto.md), [adr/0014-deploy-token-encryption.md](adr/0014-deploy-token-encryption.md), [adr/0046-git-credential-endpoint.md](adr/0046-git-credential-endpoint.md)
 
 AC: AC-CORE-005, AC-CORE-051, AC-CORE-060, AC-CORE-061
 
@@ -275,7 +275,7 @@ AC: AC-ANALYZER-007, AC-ANALYZER-008, AC-ANALYZER-021, AC-ANALYZER-023, AC-ANALY
 
 ls-remote, default branch, API archived, daas-meta.json для file. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [adr/0019-target-branch.md](adr/0019-target-branch.md), [adr/0020-archived-and-last-commit.md](adr/0020-archived-and-last-commit.md)
+Спека: [adr/0019-target-branch.md](adr/0019-target-branch.md), [adr/0020-archived-and-last-commit.md](adr/0020-archived-and-last-commit.md), [adr/0046-git-credential-endpoint.md](adr/0046-git-credential-endpoint.md)
 
 AC: AC-ANALYZER-020, AC-ANALYZER-024, AC-ANALYZER-025, AC-ANALYZER-026, AC-ANALYZER-047
 
@@ -431,15 +431,15 @@ AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
-### T-FE-005. Стили узлов и рёбер
+### T-CORE-018. Резолвер отпечатков
 
-Заглушка, пунктир предполагаемой связи, чужой тенант, приглушённое устаревание. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
+Неизвестная цель становится заглушкой и заменяется после появления сервиса. depends_on соблюдается внутри волны: задача ждёт T-AN-010, хотя обе в волне 8. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
+Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
 
-AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONTEND-022, AC-FRONTEND-031, AC-FRONTEND-033
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037
 
-Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
+Зависит от волны: T-CORE-008, T-AN-010
 
 ### T-AN-012. Шаг chunks и запись Qdrant
 
@@ -457,7 +457,7 @@ Ack после чекпоинта, heartbeat, отмена job уважаетс�
 
 Спека: [adr/0028-rabbit-ack-and-reaper.md](adr/0028-rabbit-ack-and-reaper.md)
 
-AC: AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048, AC-ANALYZER-050
+AC: AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048, AC-ANALYZER-050, AC-ANALYZER-051
 
 Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
@@ -629,7 +629,6 @@ AC: AC-FRONTEND-020
 | T-MCP-003 | Инструменты API, зависимостей, графа и impact | daas-mcp | 14 | T3 | open | | |
 | T-FE-012 | Экран поиска | daas-frontend | 14 | T3 | open | | |
 | T-FE-009 | Список интеграций ребра | daas-frontend | 14 | T3 | open | | |
-| T-CORE-018 | Резолвер отпечатков | daas-core | 8 | T2 | open | | |
 
 ### T-CORE-016. Гибридный поиск
 
@@ -701,20 +700,11 @@ AC: AC-FRONTEND-009
 
 Зависит от волны: T-CORE-016, T-AN-017, T-MCP-001, T-MCP-002
 
-### T-CORE-018. Резолвер отпечатков
-
-Неизвестная цель становится заглушкой и заменяется после появления сервиса. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
-
-Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
-
-AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037
-
-Зависит от волны: T-CORE-008, T-AN-010
-
 ## S4. Админка, резолвер, диагност
 
 | ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-FE-005 | Стили узлов и рёбер | daas-frontend | 14 | T3 | open | | |
 | T-CORE-019 | Удаление сервиса в заглушку | daas-core | 15 | T2 | open | | |
 | T-CORE-020 | Операции job в админке | daas-core | 15 | T3 | open | | |
 | T-CORE-021 | DLQ | daas-core | 15 | T3 | open | | |
@@ -723,6 +713,16 @@ AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037
 | T-CORE-024 | Reaper зависших job | daas-core | 16 | T2 | open | | |
 | T-AN-019 | Агент-диагност | daas-analyzer | 16 | T2 | open | | |
 | T-FE-011 | Экраны админки | daas-frontend | 16 | T3 | open | | |
+
+### T-FE-005. Стили узлов и рёбер
+
+Заглушка, пунктир предполагаемой связи, чужой тенант, приглушённое устаревание. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
+
+Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
+
+AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONTEND-022, AC-FRONTEND-031, AC-FRONTEND-033
+
+Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
 ### T-CORE-019. Удаление сервиса в заглушку
 

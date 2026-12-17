@@ -5,6 +5,7 @@
 | Код | Когда |
 | --- | --- |
 | `GIT_CLONE` | clone или ls-remote завершился ненулевым кодом |
+| `GIT_CREDENTIAL` | GET git-credential вернул не 200 |
 | `GIT_BRANCH_NOT_FOUND` | ветки нет в ls-remote |
 | `GIT_AUTH` | хост отверг креды |
 | `LLM_AUTH` | 401 или 403, без fallback |
@@ -29,8 +30,8 @@
 
 | Класс | Коды | job.status | attempt | outbox | SSE |
 | --- | --- | --- | --- | --- | --- |
-| временная | обрыв git и таймаут, в том числе с кодом `GIT_CLONE`, `LLM_TRANSPORT`, `EMBEDDING_FAILED`, 408, 429, 500, 502, 503, 504 после своих повторов LLM, недоступен Qdrant, исключение без кода из этой таблицы (`UNHANDLED`) | `queued`, если attempt был меньше 5 | `+1` | `daas.retry`, пауза по номеру попытки | `job.queued` |
-| постоянная | `GIT_AUTH`, `GIT_BRANCH_NOT_FOUND`, `GIT_CLONE` после исчерпания deepen или иной ненулевой git без таймаута и обрыва, `LLM_AUTH`, `LLM_SCHEMA`, `TOKEN_BUDGET_EXCEEDED`, `STEP_TOKEN_CEILING`, `RUSSIAN_RATIO`, `EMBEDDING_DIM_MISMATCH`, `EMBEDDING_SOURCE_MISMATCH`, `INDEX_COUNT_MISMATCH`, `INDEX_ALIAS_MOVED`, `SOURCE_REF_MISSING` | `failed` сразу | не растёт | `daas.dlx` / `dlq.job` | `job.failed` |
+| временная | обрыв git и таймаут, в том числе с кодом `GIT_CLONE`, `GIT_CREDENTIAL` при 500, таймауте или обрыве GET, `LLM_TRANSPORT`, `EMBEDDING_FAILED`, 408, 429, 500, 502, 503, 504 после своих повторов LLM, недоступен Qdrant, исключение без кода из этой таблицы (`UNHANDLED`) | `queued`, если attempt был меньше 5 | `+1` | `daas.retry`, пауза по номеру попытки | `job.queued` |
+| постоянная | `GIT_AUTH`, `GIT_BRANCH_NOT_FOUND`, `GIT_CREDENTIAL` при 404, `GIT_CLONE` после исчерпания deepen или иной ненулевой git без таймаута и обрыва, `LLM_AUTH`, `LLM_SCHEMA`, `TOKEN_BUDGET_EXCEEDED`, `STEP_TOKEN_CEILING`, `RUSSIAN_RATIO`, `EMBEDDING_DIM_MISMATCH`, `EMBEDDING_SOURCE_MISMATCH`, `INDEX_COUNT_MISMATCH`, `INDEX_ALIAS_MOVED`, `SOURCE_REF_MISSING` | `failed` сразу | не растёт | `daas.dlx` / `dlq.job` | `job.failed` |
 | пятая временная | та же временная, attempt уже 5 | `failed`, код прежний | остаётся 5 | `daas.dlx` / `dlq.job` | `job.failed` |
 | отмена | статус уже `cancelled` в начале | без изменений | без изменений | нет | нет |
 
@@ -44,4 +45,4 @@
 
 Нормализация ключа: [../../adr/0033-api-key-normalization.md](../../adr/0033-api-key-normalization.md).
 
-AC: AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-007, AC-ANALYZER-008, AC-ANALYZER-021, AC-ANALYZER-048, AC-ANALYZER-050.
+AC: AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-007, AC-ANALYZER-008, AC-ANALYZER-021, AC-ANALYZER-048, AC-ANALYZER-050, AC-ANALYZER-051.

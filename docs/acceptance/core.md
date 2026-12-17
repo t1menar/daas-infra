@@ -418,6 +418,9 @@ When GET /internal/tenants/{id}/git-credential
 Then текущий ключ ciphertext не открыл, token расшифрован предыдущим ключом, в той же транзакции ciphertext переписан новым текущим ключом и deploy_token_key_version=1
 Given version=1 и текущий ключ открывает ciphertext
 Then предыдущий ключ не используется
+Given ciphertext не открывает ни текущий ключ, ни предыдущий
+When GET /internal/tenants/{id}/git-credential
+Then 500, код TOKEN_DECRYPT_FAILED, ciphertext и deploy_token_key_version не изменились, в логе нет token
 
 ### AC-CORE-062
 

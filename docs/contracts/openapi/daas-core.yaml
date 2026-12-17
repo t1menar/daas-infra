@@ -44,6 +44,17 @@ paths:
                 additionalProperties: false
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          description: Ни один ключ не открыл ciphertext
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: TOKEN_DECRYPT_FAILED
+                  message: Токен не расшифрован
+                  details: {}
   /healthz:
     get:
       tags: [health]
@@ -1109,7 +1120,8 @@ components:
         SECTION_NOT_FOUND 404, JOB_NOT_FOUND 404, STUB_NOT_FOUND 404,
         DLQ_NOT_FOUND 404, CONFLICT 409, EVENT_ID_EXPIRED 409,
         SERVICE_NOT_READY 409, BRANCH_MISMATCH 409, JOB_NOT_RETRYABLE 409,
-        JOB_NOT_CANCELLABLE 409, DIFF_TOO_LARGE 413, NOT_READY 503, INTERNAL 500.
+        JOB_NOT_CANCELLABLE 409, DIFF_TOO_LARGE 413, NOT_READY 503, INTERNAL 500,
+        TOKEN_DECRYPT_FAILED 500.
       enum:
         - VALIDATION_ERROR
         - TENANT_NOT_FOUND
@@ -1127,6 +1139,7 @@ components:
         - DIFF_TOO_LARGE
         - NOT_READY
         - INTERNAL
+        - TOKEN_DECRYPT_FAILED
     Organization:
       type: object
       required: [id, slug, name]
