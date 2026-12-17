@@ -876,9 +876,9 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Чекпоинт modules сохраняет JSON каталогов. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/9"
+  sha: "c657c2550940a172913912bdb1b2065851c05d05"
   issue: 29
 - id: T-AN-009
   title: Шаг api
@@ -906,9 +906,9 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Операции и контракты пишутся в Postgres. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/10"
+  sha: "4cdc79eebeaffdb5d4188ebf511708353308953a"
   issue: 30
 - id: T-CORE-008
   title: Сборка графа
@@ -939,9 +939,9 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Одна линия на пару, бейдж, foreign и ui_state. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/11"
+  sha: "7c614321c227aae56462b03b44da42e3308a34ed"
   issue: 31
 - id: T-FE-003
   title: Форма добавления сервиса
@@ -970,9 +970,9 @@ tasks:
   body: 'Форма шлёт ветку, ссылки и группы логов и открывает граф после 202. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/4"
+  sha: "a6be2c6fa5d22e20f5c27dd287b8ea518bda3428"
   issue: 32
 - id: T-AN-010
   title: Шаг integrations

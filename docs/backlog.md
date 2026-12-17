@@ -150,10 +150,10 @@ AC: AC-MCP-011
 | T-CORE-007 | [#26](https://github.com/t1menar/daas-infra/issues/26) | Чтение разделов | daas-core | 6 | T3 | done | https://github.com/t1menar/daas-core/pull/10 | e9c24a0fcbbcc1b65fe4a8575f0509678ae79da6 |
 | T-CORE-006 | [#27](https://github.com/t1menar/daas-infra/issues/27) | Чтение паспорта | daas-core | 6 | T3 | done | https://github.com/t1menar/daas-core/pull/9 | 1c907dd19e7a47cd56cf86217cdc9b015db35fd5 |
 | T-FE-002 | [#28](https://github.com/t1menar/daas-infra/issues/28) | Селектор и форма тенанта | daas-frontend | 6 | T3 | done | https://github.com/t1menar/daas-frontend/pull/3 | 0ad56c2068450a7d6e33309d90bc1b84467f2292 |
-| T-AN-008 | [#29](https://github.com/t1menar/daas-infra/issues/29) | Шаг modules | daas-analyzer | 7 | T2 | open | | |
-| T-AN-009 | [#30](https://github.com/t1menar/daas-infra/issues/30) | Шаг api | daas-analyzer | 7 | T2 | open | | |
-| T-CORE-008 | [#31](https://github.com/t1menar/daas-infra/issues/31) | Сборка графа | daas-core | 7 | T2 | open | | |
-| T-FE-003 | [#32](https://github.com/t1menar/daas-infra/issues/32) | Форма добавления сервиса | daas-frontend | 7 | T3 | open | | |
+| T-AN-008 | [#29](https://github.com/t1menar/daas-infra/issues/29) | Шаг modules | daas-analyzer | 7 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/9 | c657c2550940a172913912bdb1b2065851c05d05 |
+| T-AN-009 | [#30](https://github.com/t1menar/daas-infra/issues/30) | Шаг api | daas-analyzer | 7 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/10 | 4cdc79eebeaffdb5d4188ebf511708353308953a |
+| T-CORE-008 | [#31](https://github.com/t1menar/daas-infra/issues/31) | Сборка графа | daas-core | 7 | T2 | done | https://github.com/t1menar/daas-core/pull/11 | 7c614321c227aae56462b03b44da42e3308a34ed |
+| T-FE-003 | [#32](https://github.com/t1menar/daas-infra/issues/32) | Форма добавления сервиса | daas-frontend | 7 | T3 | done | https://github.com/t1menar/daas-frontend/pull/4 | a6be2c6fa5d22e20f5c27dd287b8ea518bda3428 |
 | T-AN-010 | [#33](https://github.com/t1menar/daas-infra/issues/33) | Шаг integrations | daas-analyzer | 8 | T2 | open | | |
 | T-AN-011 | [#34](https://github.com/t1menar/daas-infra/issues/34) | Шаг documentation | daas-analyzer | 8 | T2 | open | | |
 | T-FE-004 | [#35](https://github.com/t1menar/daas-infra/issues/35) | Холст графа ELK | daas-frontend | 8 | T2 | open | | |

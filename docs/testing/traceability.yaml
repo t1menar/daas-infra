@@ -1,5 +1,5 @@
 # Матрица AC тега spec-v1.1. Нормативный файл для scripts/check_traceability.py.
-# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. Читать удобнее docs/testing/traceability.md.
+# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. У passed волны 7 в notes указаны PR, sha и тесты. Читать удобнее docs/testing/traceability.md.
 # Тег spec-v1.1 ещё не поставлен. spec_commit записывается коммитом тега, когда тег появится.
 spec_tag: spec-v1.1
 ac_count: 208
@@ -210,7 +210,8 @@ items:
   test_path: tests/integration/core/test_ac_core_014.py
   data: пара сервисов с интеграциями в обе стороны
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/11, sha мёрджа 7c614321c227aae56462b03b44da42e3308a34ed. Тесты: internal/graph/service_test.go (TestACCore014OneLineBidirectionalBadge, TestUIStateAssumedWhenAnyNotHigh, TestInactiveDoesNotChangeLine, TestUnidirectionalKeepsArrow), internal/graph/handler_test.go (TestHandlerGraphJSON), internal/graph/db_test.go (TestDBACCore014OneLine)."
 - ac_id: AC-CORE-015
   summary: Узел billing чужого тенанта входит в граф shop с foreign=true
   source: docs/acceptance/core.md
@@ -224,7 +225,8 @@ items:
   test_path: tests/integration/core/test_ac_core_015.py
   data: query tenant_id=shop, узел billing в payments
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/11, sha мёрджа 7c614321c227aae56462b03b44da42e3308a34ed. Тесты: internal/graph/service_test.go (TestACCore015Foreign), internal/graph/handler_test.go (TestHandlerGraphJSON), internal/graph/db_test.go (TestDBACCore015Foreign)."
 - ac_id: AC-CORE-016
   summary: Поиск checkout возвращает первым exact и service_name checkout
   source: docs/acceptance/core.md
@@ -705,7 +707,8 @@ items:
   test_path: tests/integration/core/test_ac_core_049.py
   data: сервисы A, B, C, D и рёбра A-B, B-C, C-D
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/11, sha мёрджа 7c614321c227aae56462b03b44da42e3308a34ed. Тесты: internal/graph/service_test.go (TestACCore049ImpactChain, TestImpactIncomingAndStub, TestImpactVisitsNodeOnce, TestImpactTruncatesAt200), internal/graph/handler_test.go (TestHandlerPairImpactAndErrors), internal/graph/db_test.go (TestDBACCore049Impact)."
 - ac_id: AC-CORE-050
   summary: При отсутствии exact первый элемент поиска имеет match_type=hybrid и score по RRF с k=60
   source: docs/acceptance/core.md
@@ -1005,8 +1008,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_003.py
   data: репозиторий на Go и файл example.rs
   llm_mode: mock
-  status: planned
-  notes: Критерий общий для задач tree-sitter и шага api. Владелец AC - T-AN-009. Статус passed ставится, когда тест зелёный целиком.
+  status: passed
+  notes: "Критерий общий для задач tree-sitter и шага api. Владелец AC - T-AN-009. Реализовано в https://github.com/t1menar/daas-analyzer/pull/10, sha мёрджа 4cdc79eebeaffdb5d4188ebf511708353308953a. Тесты: tests/test_api.py::test_ac_analyzer_003_go_route_code_path_and_unparsed_rs, tests/test_api_db.py::test_ac_analyzer_003_go_route_code_path_and_unparsed_rs."
 - ac_id: AC-ANALYZER-004
   summary: Доля кириллицы 0.2 при 20 буквах даёт RUSSIAN_RATIO; 19 букв проверку пропускают; доля 0.5 пишет раздел
   source: docs/acceptance/analyzer.md
@@ -1499,7 +1502,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_038.py
   data: сохранённый JSON modules по схеме
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/9, sha мёрджа c657c2550940a172913912bdb1b2065851c05d05. Тесты: tests/test_modules.py::test_ac_analyzer_038_restart_skips_llm_and_keeps_catalog, tests/test_modules_db.py::test_ac_analyzer_038_db_restart_keeps_catalog_and_skips_llm."
 - ac_id: AC-ANALYZER-040
   summary: Успешный шаг integrations записывает строку http и её fingerprint
   source: docs/acceptance/analyzer.md
@@ -1712,7 +1716,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-003.spec.ts
   data: форма сервиса с веткой, ссылкой и группой логов
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/4, sha мёрджа a6be2c6fa5d22e20f5c27dd287b8ea518bda3428. Тесты: src/screens/service-form.test.tsx (пустое target_branch, ссылка, группа логов, переход на граф после 202, тенант из селектора), src/lib/service.test.ts, src/api/service-write.test.ts, e2e/service-form.pw.ts."
 - ac_id: AC-FRONTEND-004
   summary: Граф на 20 узлов вызывает ELK один раз; фикстура 500 узлов укладывается в пороги отрисовки и long task
   source: docs/acceptance/frontend.md
