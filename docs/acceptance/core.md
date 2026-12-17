@@ -440,6 +440,12 @@ Then diff_gzip равен байтам второго gzip, у README.md одн�
 Given второй POST превысил порог файлов
 Then force_full_reanalysis=true и diff_gzip NULL
 
+### AC-CORE-065
+
+Given init inventory раньше billing и resolve inventory создал stub topic:stock.reserved
+When init billing succeeded и его ResolveJob закончился
+Then stub снят, ребро идёт от inventory к billing, в SSE есть resolver.stub.replaced
+
 ### AC-CORE-064
 
 Given у inventory интеграция broker direction=out и fingerprint stock.reserved, у billing интеграция broker direction=in с тем же fingerprint

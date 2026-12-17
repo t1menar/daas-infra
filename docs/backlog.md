@@ -277,7 +277,7 @@ ls-remote, default branch, API archived, daas-meta.json для file. Объём 
 
 Спека: [adr/0019-target-branch.md](adr/0019-target-branch.md), [adr/0020-archived-and-last-commit.md](adr/0020-archived-and-last-commit.md), [adr/0046-git-credential-endpoint.md](adr/0046-git-credential-endpoint.md)
 
-AC: AC-ANALYZER-020, AC-ANALYZER-024, AC-ANALYZER-025, AC-ANALYZER-026, AC-ANALYZER-047
+AC: AC-ANALYZER-020, AC-ANALYZER-024, AC-ANALYZER-025, AC-ANALYZER-026, AC-ANALYZER-047, AC-INFRA-022
 
 Зависит от волны: T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003
 
@@ -437,7 +437,7 @@ AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030
 
 Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
 
-AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065
 
 Зависит от волны: T-CORE-008, T-AN-010
 
@@ -901,7 +901,7 @@ AC: AC-E2E-005, AC-E2E-007, AC-E2E-008
 
 ### T-E2E-004. Дымовая нагрузка приёма обновлений
 
-100 разных sha получают 202, активное обновление одно. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
+Десять сервисов svc-01..svc-10 принимают по 10 коммитов, в DLQ этих job пусто. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
 Спека: [acceptance/e2e.md](acceptance/e2e.md)
 

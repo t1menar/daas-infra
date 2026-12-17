@@ -56,7 +56,7 @@ Then нет методов кроме GET и одного POST на /api/v1/sear
 
 ### AC-MCP-010
 
-Given тест завёл сервис center и 201 сервис n-001..n-201, у каждого соседа одна http-интеграция с target_alias=center, resolve уже прошёл
+Given SQL-seed теста вставляет в Postgres сервис center и 201 сервис n-001..n-201 плюс у каждого соседа строку integration kind=http, target_alias=center, и resolve уже прошёл. Мок и фикстуры n-* не используются
 When impact_analysis центра с depth 1
 Then truncated=true и в items не больше 200 узлов
 

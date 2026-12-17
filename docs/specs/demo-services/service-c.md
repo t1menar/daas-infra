@@ -17,7 +17,14 @@ c-billing/
 - Потребитель топика `stock.reserved`, интеграция broker `role=consumer`. Своего отпечатка `grpc_service=billing.Billing` достаточно, чтобы checkout нашёл этот сервис.
 - HTTP-клиент `POST http://fraud-detector.internal:8080/v1/check`. Сервиса с таким хостом в каталоге нет.
 
-Ожидание: ребро inventory -> billing по топику, ребро checkout -> billing по gRPC, ребро billing -> stub `http_host:fraud-detector.internal:8080` с подписью «не инициализирован». Уверенность stub-ребра `low`, пока нет контракта второй стороны: клиент есть, цели нет. UI показывает пунктир.
+Ожидаемые интеграции billing. Базы нет.
+
+| Куда | kind | sync | Уверенность |
+| --- | --- | --- | --- |
+| stock.reserved, role consumer, protocol rabbitmq | broker | async | high |
+| fraud-detector.internal:8080 | http | sync | low |
+
+Ожидание: ребро inventory -> billing по топику, ребро checkout -> billing по gRPC, ребро billing -> stub `http_host:fraud-detector.internal:8080` с подписью «не инициализирован». Уверенность stub-ребра `low`, пока нет контракта второй стороны: клиент есть, цели нет. UI показывает пунктир. Resolve billing снимает stub `topic:stock.reserved`, даже если inventory инициализирован раньше.
 
 Тенант при заведении в e2e - `payments`, не `shop`.
 

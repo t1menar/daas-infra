@@ -68,3 +68,4 @@
 | 2026-12-17 | ADR-0048 | Демо-клоны готовит init-demo-repos.sh в .demo-work с фиксированным автором и датой | Иначе file:///demo не git и sha теста не стабилен | нет | [ADR-0048](adr/0048-demo-file-urls.md) |
 | 2026-12-17 | ADR-0050 | Mermaid сохраняется как есть, парсер вызывается во frontend до рендера | Дизайн относит валидацию к табу Документация, не к сохранению | нет | [ADR-0050](adr/0050-mermaid-saved-as-is.md) |
 | 2026-12-17 | ADR-0051 | Pattern repo_url без lookahead, скрипт демо на bash 3.2, образы demo-a/b/c из Dockerfile | Go RE2 не компилирует (?!), системный bash macOS не знает mapfile | нет | [ADR-0051](adr/0051-re2-and-bash32.md) |
+| 2026-12-17 | ADR-0052 | ResolveJob нового сервиса снимает чужие stub по отпечатку и по топику | Иначе ребро брокера зависит от порядка init | нет | [ADR-0052](adr/0052-resolve-job-scope.md) |

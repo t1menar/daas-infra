@@ -11,7 +11,7 @@
 
 ## Решение
 
-`repo_url` бывает `https://` без пробелов или `file:///demo/...` без `..`. Другие file URL запрещены. Compose монтирует `./demo-services` в `/demo` analyzer.
+`repo_url` бывает `https://` без пробелов или `file:///demo/...` без `..`. Другие file URL запрещены. Compose монтирует `./.demo-work` в `/demo` analyzer.
 
 `demo-a`, `demo-b`, `demo-c` - отдельные процессы профиля test со своим `/healthz`. Они не заменяют git-клон.
 

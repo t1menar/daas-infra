@@ -41,7 +41,7 @@
 - `documentation` пишет разделы и версии `source=init`, проверяет кириллицу и файлы, см. [errors.md](errors.md). Синтаксис Mermaid анализатор не отклоняет: блок сохраняется как есть, ошибку парсера показывает UI;
 - `chunks` режет текст по [../../adr/0032-chunk-step-offsets.md](../../adr/0032-chunk-step-offsets.md), пишет `doc_chunk`, job `kind=index` и брокерную строку `job.index`.
 
-В конце успешного шестого шага, в той же транзакции: `last_documented_sha` = HEAD, job init `succeeded`, SSE `job.succeeded`, и job `kind=resolve` со строкой `job.resolve`, если активного resolve нет. Если активный resolve есть, ему ставится `rerun_requested=true`.
+В конце успешного шестого шага, в той же транзакции: `last_documented_sha` = HEAD, job init `succeeded`, SSE `job.succeeded`, и job `kind=resolve` с `service_id` этого сервиса, если активного resolve нет. Если активный resolve есть, ему ставится `rerun_requested=true`. Область job: свои интеграции, чужие stub по отпечаткам сервиса и чужие producer того же топика, [graph.md](../daas-core/graph.md).
 
 Полный реанализ использует этот же пайплайн. Версии разделов получают `source=reanalyze`. Старые разделы, которых нет в новом ответе, удаляются вместе с чанками.
 

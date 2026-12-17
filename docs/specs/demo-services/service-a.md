@@ -30,6 +30,6 @@ a-checkout/
 | billing | grpc | sync | high, proto method |
 | база checkout | db | sync | high |
 
-Отпечатки, которые сервис публикует о себе: `http_host=checkout:8080`.
+Отпечатки, которые сервис публикует о себе: `http_host=checkout:8080`, `db=checkout`.
 
 README на русском, 10-20 строк, чтобы шаг документации имел опору.

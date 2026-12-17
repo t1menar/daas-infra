@@ -559,6 +559,7 @@ tasks:
   - AC-ANALYZER-025
   - AC-ANALYZER-026
   - AC-ANALYZER-047
+  - AC-INFRA-022
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1842,6 +1843,7 @@ tasks:
   - AC-CORE-035
   - AC-CORE-037
   - AC-CORE-064
+  - AC-CORE-065
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -2130,6 +2132,7 @@ tasks:
   - критерии AC из задачи выполнены
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-007.md
+  - пересчитан docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'HTTP, gRPC-клиент billing и Postgres checkout. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
@@ -2159,6 +2162,7 @@ tasks:
   - критерии AC из задачи выполнены
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-008.md
+  - пересчитан docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'HTTP резерва, топик stock.reserved и Postgres. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
@@ -2188,6 +2192,7 @@ tasks:
   - критерии AC из задачи выполнены
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-009.md
+  - пересчитан docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'gRPC Charge, потребитель топика и клиент незаведённого fraud-detector. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
@@ -2385,9 +2390,9 @@ tasks:
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-E2E-004.md
   - этот PR не меняет backlog и PROJECT_STATE
-  body: '100 разных sha получают 202, активное обновление одно. Объём задачи не урезать.
-    model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
-    engineering-standards.'
+  body: 'Десять сервисов svc-01..svc-10 принимают по 10 коммитов, в DLQ этих job пусто. Объём
+    задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
+    по разделу 14 engineering-standards.'
   status: open
   pr: ''
   sha: ''

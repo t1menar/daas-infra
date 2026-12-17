@@ -125,3 +125,9 @@ When DELETE /__mock/script
 Then очередь пуста
 Given заголовок X-Daas-Mock-Error равен 401, затем 403
 Then мок отвечает этими кодами, а следующий запрос без заголовка снова отдаёт фикстуру
+
+### AC-INFRA-022
+
+Given образ analyzer выполнил git config --system --add safe.directory '*' и /demo смонтирован с чужим uid
+When процесс клонирует file:///demo/a-checkout
+Then код git равен 0, в stderr нет dubious ownership

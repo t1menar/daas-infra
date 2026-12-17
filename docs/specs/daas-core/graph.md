@@ -58,10 +58,20 @@
 
 Удаление сервиса запускает резолвер у источников и создаёт stub заново. Если resolve этого источника уже активен, новая строка job не создаётся: активной ставится `rerun_requested=true`.
 
+## Область ResolveJob
+
+`service_id` в `ResolveJob` - сервис, который только что успешно инициализирован или чьи интеграции изменились. Один job делает три прохода. Порядок init чужих сервисов на итог не влияет.
+
+1. Активные интеграции самого сервиса, по правилам выше.
+2. Активные интеграции других сервисов, чья цель сейчас stub и `stub_key` равен `{kind}:{value}` любого отпечатка этого сервиса. Пример: `http_host:fraud-detector.internal:8080`.
+3. Producer-интеграции других сервисов с тем же топиком, где у этого сервиса есть consumer-интеграция. Stub `topic:{fingerprint}` заменяется на этот сервис. Пример: inventory успел создать `topic:stock.reserved` до init billing, resolve billing снимает stub и ставит ребро inventory к billing.
+
+Если у сервиса-источника из пунктов 2 или 3 уже есть активный resolve, новая строка job не создаётся: активной ставится `rerun_requested=true`, как в [ADR-0040](../../adr/0040-job-and-outbox-columns.md). Успешная замена stub публикует SSE `resolver.stub.replaced`.
+
 ## Поиск
 
 `internal/search` выполняет алгоритм из [../../data/qdrant.md](../../data/qdrant.md). Пустой query - `VALIDATION_ERROR`.
 
 `GET /services/{id}/impact` и MCP используют один метод `Impact(serviceID, depth)`. Глубина по умолчанию `DAAS_IMPACT_DEPTH`. Обход BFS в обе стороны, лимит 200 узлов, `truncated` если упёрлись. [../../adr/0034-impact-analysis-bfs.md](../../adr/0034-impact-analysis-bfs.md).
 
-AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064.
+AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065.

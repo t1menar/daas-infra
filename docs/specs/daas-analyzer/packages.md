@@ -38,3 +38,5 @@ daas-analyzer/
 `ruff.toml`: target `py312`, line length 100, select `E,F,I,UP,B`. `mypy` с `disallow_untyped_defs`. Тесты pytest.
 
 Доменные модели не импортируют `asyncpg`, `httpx` и клиент Qdrant.
+
+Dockerfile до смены пользователя выполняет `git config --system --add safe.directory '*'`. Иначе git 2.35.2 и новее отказывает clone `file:///demo/...` с bind mount чужого uid как dubious ownership. Smoke профиля test клонирует `/demo/a-checkout` и ждёт код 0.

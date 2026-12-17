@@ -1,10 +1,10 @@
 # Сквозная приёмка
 
-Стенд: compose с профилем test, `DAAS_LLM_PROVIDER=mock`, фикстуры мока по ключу сервиса из [../specs/mocks/llm-mock.md](../specs/mocks/llm-mock.md).
+Стенд: compose с профилем test, `DAAS_LLM_PROVIDER=mock`, фикстуры мока по ключу сервиса из [../specs/mocks/llm-mock.md](../specs/mocks/llm-mock.md). Перед каждым сценарием хост заново запускает `scripts/init-demo-repos.sh`, а compose test поднимается с пустым томом Postgres. Сценарии не делят грязный `.demo-work`.
 
 Любое ожидание job или resolve имеет предел. Превышение предела - провал, не зависание теста.
 
-Проверка графа ниже - `GET /api/v1/graph`, если не сказано Playwright.
+`Ребро kind X` на `GET /api/v1/graph` значит `badge[X] >= 1`. Протокол, топик и направление проверяются `GET /api/v1/graph/pairs/{sourceServiceId}/{targetNodeId}/integrations`: у producer `direction=out`, у consumer того же топика `direction=in`.
 
 ### AC-E2E-001
 
@@ -27,9 +27,9 @@ Then есть узел с пунктирной рамкой и текстом «
 
 ### AC-E2E-004
 
-Given заглушка fraud-detector
-When регистрируют сервис с тем же http_host
-Then job.resolve завершается не позже 10 с, заглушка исчезла, ребро ведёт на сервис. Превышение 10 с - провал
+Given заглушка fraud-detector уже есть
+When в тенанте payments регистрируют сервис fraud-detector с repo_url file:///demo/fraud-detector и ключом фикстуры fraud-detector
+Then от SSE job.succeeded его init до SSE resolver.stub.replaced проходит не больше 10 с, заглушка исчезла, ребро ведёт на сервис. Превышение 10 с - провал
 
 ### AC-E2E-005
 
@@ -67,17 +67,17 @@ Then через 180 с после последнего POST каждый при�
 
 ### AC-E2E-010
 
-Given mock-скрипт ставит для роли ANALYSIS и схемы documentation ошибку schema_fail
-When init checkout
+Given тенант failshop и сервис с именем checkout, repo_url file:///demo/a-checkout, ключ фикстуры checkout. Скрипт мока содержит 3 элемента role ANALYSIS и 3 элемента role FALLBACK, схема documentation, error schema_fail
+When init этого сервиса
 Then не позже 90 с job failed с кодом LLM_SCHEMA, attempt не вырос, last_documented_sha прежний, в /admin/dlq есть строка, паспорт показывает «актуальна на sha» этого sha либо «документация ещё не построена», если sha ещё null
-When из админки POST retry и скрипт мока больше не ошибается
+When DELETE /__mock/script и из админки POST retry
 Then не позже 60 с тот же сервис succeeded
 
 ### AC-E2E-011
 
-Given тест в подготовленном клоне .demo-work заменил daas-meta.json на archived=true и сделал новый коммит, init идёт с этого sha
-When init завершился не позже 60 с и открыт граф в Playwright
-Then узел stale, opacity 0.45 и виден текст «документация может быть неактуальна»
+Given свежий прогон init-demo-repos.sh, сервис checkout тенанта shop, repo_url file:///demo/a-checkout. Тест в .demo-work/a-checkout заменил daas-meta.json на archived=true и сделал новый коммит
+When init этого sha завершился не позже 60 с и открыт граф в Playwright
+Then узел checkout stale, opacity 0.45 и виден текст «документация может быть неактуальна»
 
 ### AC-E2E-012
 
@@ -89,7 +89,7 @@ Then создан один job update, его head_sha равен третьем
 
 Given init A, B и C на mock завершился
 When читают разделы и паспорт
-Then у каждого раздела доля кириллицы вне кода не меньше 0.5, есть slug `overview`, паспорт содержит непустые stack и databases, у inventory есть broker stock.reserved, kind интеграций совпадают с таблицами service-a, service-b и service-c
+Then у каждого раздела доля кириллицы вне кода не меньше 0.5, есть slug `overview`, паспорт содержит непустой stack. Непустой databases есть у checkout и inventory, у billing список databases пустой. У inventory есть broker stock.reserved. Kind интеграций совпадают с таблицами service-a, service-b и service-c
 
 ### AC-E2E-014
 
