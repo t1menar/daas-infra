@@ -36,6 +36,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 3
 - id: T-CORE-000
   title: CI daas-core
   repo: daas-core
@@ -63,6 +64,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 4
 - id: T-AN-000
   title: CI daas-analyzer
   repo: daas-analyzer
@@ -90,6 +92,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 5
 - id: T-FE-000
   title: CI daas-frontend
   repo: daas-frontend
@@ -117,6 +120,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 6
 - id: T-CI-000
   title: CI daas-ci-runner
   repo: daas-ci-runner
@@ -148,6 +152,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 7
 - id: T-MCP-000
   title: CI daas-mcp
   repo: daas-mcp
@@ -179,6 +184,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 8
 - id: T-INFRA-001
   title: Compose Postgres, Qdrant, RabbitMQ и Nginx
   repo: daas-infra
@@ -209,6 +215,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 9
 - id: T-CORE-001
   title: Каркас core
   repo: daas-core
@@ -238,6 +245,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 10
 - id: T-AN-001
   title: Каркас analyzer
   repo: daas-analyzer
@@ -268,6 +276,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 11
 - id: T-FE-001
   title: Каркас frontend
   repo: daas-frontend
@@ -297,6 +306,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 12
 - id: T-INFRA-002
   title: Профиль test и llm-mock
   repo: daas-infra
@@ -336,6 +346,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 13
 - id: T-CORE-002
   title: Миграции PostgreSQL
   repo: daas-core
@@ -367,6 +378,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 14
 - id: T-CORE-010
   title: Конверт ошибок
   repo: daas-core
@@ -398,6 +410,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 15
 - id: T-AN-003
   title: Детерминированные эмбеддинги
   repo: daas-analyzer
@@ -428,6 +441,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 16
 - id: T-CORE-004
   title: API тенантов
   repo: daas-core
@@ -461,6 +475,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 17
 - id: T-CORE-003
   title: Шифрование deploy-токена
   repo: daas-core
@@ -496,6 +511,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 18
 - id: T-AN-002
   title: Клиент LLM, ретраи и fallback
   repo: daas-analyzer
@@ -536,6 +552,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 19
 - id: T-AN-004
   title: Git clone, ветка и archived
   repo: daas-analyzer
@@ -573,6 +590,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 20
 - id: T-CORE-005
   title: Создание сервиса и job init
   repo: daas-core
@@ -609,6 +627,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 21
 - id: T-CORE-011
   title: Диспетчер outbox
   repo: daas-core
@@ -640,6 +659,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 22
 - id: T-AN-005
   title: Tree-sitter экстракторы
   repo: daas-analyzer
@@ -670,6 +690,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 23
 - id: T-AN-006
   title: Чекпоинты шагов
   repo: daas-analyzer
@@ -701,6 +722,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 24
 - id: T-AN-007
   title: Шаг project_map
   repo: daas-analyzer
@@ -732,6 +754,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 25
 - id: T-CORE-007
   title: Чтение разделов
   repo: daas-core
@@ -761,6 +784,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 26
 - id: T-CORE-006
   title: Чтение паспорта
   repo: daas-core
@@ -792,6 +816,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 27
 - id: T-FE-002
   title: Селектор и форма тенанта
   repo: daas-frontend
@@ -824,6 +849,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 28
 - id: T-AN-008
   title: Шаг modules
   repo: daas-analyzer
@@ -853,6 +879,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 29
 - id: T-AN-009
   title: Шаг api
   repo: daas-analyzer
@@ -882,6 +909,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 30
 - id: T-CORE-008
   title: Сборка графа
   repo: daas-core
@@ -914,6 +942,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 31
 - id: T-FE-003
   title: Форма добавления сервиса
   repo: daas-frontend
@@ -944,6 +973,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 32
 - id: T-AN-010
   title: Шаг integrations
   repo: daas-analyzer
@@ -978,6 +1008,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 33
 - id: T-AN-011
   title: Шаг documentation
   repo: daas-analyzer
@@ -1012,6 +1043,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 34
 - id: T-FE-004
   title: Холст графа ELK
   repo: daas-frontend
@@ -1045,6 +1077,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 35
 - id: T-FE-005
   title: Стили узлов и рёбер
   repo: daas-frontend
@@ -1081,6 +1114,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 36
 - id: T-AN-012
   title: Шаг chunks и запись Qdrant
   repo: daas-analyzer
@@ -1114,6 +1148,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 37
 - id: T-AN-013
   title: Потребитель очереди init
   repo: daas-analyzer
@@ -1148,6 +1183,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 38
 - id: T-FE-006
   title: Панель документации
   repo: daas-frontend
@@ -1181,6 +1217,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 39
 - id: T-FE-008
   title: Проверка Mermaid
   repo: daas-frontend
@@ -1211,6 +1248,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 40
 - id: T-CORE-013
   title: CI-эндпоинты sha и приём обновления
   repo: daas-core
@@ -1242,6 +1280,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 41
 - id: T-CORE-014
   title: Батчер окна
   repo: daas-core
@@ -1276,6 +1315,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 42
 - id: T-CI-001
   title: Каркас CLI runner
   repo: daas-ci-runner
@@ -1311,6 +1351,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 43
 - id: T-AN-014
   title: Triage обновления
   repo: daas-analyzer
@@ -1341,6 +1382,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 44
 - id: T-CORE-015
   title: Порог большого diff
   repo: daas-core
@@ -1375,6 +1417,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 45
 - id: T-AN-015
   title: Minimal-edit
   repo: daas-analyzer
@@ -1408,6 +1451,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 46
 - id: T-AN-016
   title: Частичная переиндексация
   repo: daas-analyzer
@@ -1437,6 +1481,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 47
 - id: T-CI-002
   title: Команда отправки diff
   repo: daas-ci-runner
@@ -1471,6 +1516,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 48
 - id: T-CI-003
   title: Примеры GitLab CI и GitHub Actions
   repo: daas-ci-runner
@@ -1501,6 +1547,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 49
 - id: T-INFRA-006
   title: Эмулятор CI
   repo: daas-infra
@@ -1533,6 +1580,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 50
 - id: T-CORE-017
   title: Поток SSE
   repo: daas-core
@@ -1566,6 +1614,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 51
 - id: T-FE-010
   title: Клиент SSE на графе
   repo: daas-frontend
@@ -1596,6 +1645,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 52
 - id: T-CORE-016
   title: Гибридный поиск
   repo: daas-core
@@ -1630,6 +1680,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 53
 - id: T-AN-017
   title: Переиндексация через алиас
   repo: daas-analyzer
@@ -1662,6 +1713,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 54
 - id: T-MCP-001
   title: Сервер MCP Streamable HTTP
   repo: daas-mcp
@@ -1694,6 +1746,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 55
 - id: T-MCP-002
   title: Инструменты search_docs, get_service, get_section
   repo: daas-mcp
@@ -1726,6 +1779,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 56
 - id: T-MCP-003
   title: Инструменты API, зависимостей, графа и impact
   repo: daas-mcp
@@ -1760,6 +1814,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 57
 - id: T-FE-012
   title: Экран поиска
   repo: daas-frontend
@@ -1790,6 +1845,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 58
 - id: T-FE-009
   title: Список интеграций ребра
   repo: daas-frontend
@@ -1820,6 +1876,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 59
 - id: T-CORE-018
   title: Резолвер отпечатков
   repo: daas-core
@@ -1862,6 +1919,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 60
 - id: T-CORE-019
   title: Удаление сервиса в заглушку
   repo: daas-core
@@ -1891,6 +1949,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 61
 - id: T-CORE-020
   title: Операции job в админке
   repo: daas-core
@@ -1924,6 +1983,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 62
 - id: T-CORE-021
   title: DLQ
   repo: daas-core
@@ -1954,6 +2014,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 63
 - id: T-CORE-022
   title: Правка ручного паспорта и связка заглушки
   repo: daas-core
@@ -1984,6 +2045,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 64
 - id: T-AN-021
   title: Расчёт устаревания
   repo: daas-analyzer
@@ -2014,6 +2076,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 65
 - id: T-CORE-024
   title: Reaper зависших job
   repo: daas-core
@@ -2046,6 +2109,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 66
 - id: T-AN-019
   title: Агент-диагност
   repo: daas-analyzer
@@ -2077,6 +2141,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 67
 - id: T-FE-011
   title: Экраны админки
   repo: daas-frontend
@@ -2114,6 +2179,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 68
 - id: T-INFRA-007
   title: Демо-сервис A checkout
   repo: daas-infra
@@ -2144,6 +2210,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 69
 - id: T-INFRA-008
   title: Демо-сервис B inventory
   repo: daas-infra
@@ -2174,6 +2241,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 70
 - id: T-INFRA-009
   title: Демо-сервис C billing
   repo: daas-infra
@@ -2205,6 +2273,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 71
 - id: T-INFRA-004
   title: llm-bridge очередь и ожидание
   repo: daas-infra
@@ -2238,6 +2307,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 72
 - id: T-INFRA-005
   title: Ответ моста файлом и HTTP
   repo: daas-infra
@@ -2270,6 +2340,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 73
 - id: T-E2E-001
   title: Сквозной сценарий A B C
   repo: daas-infra
@@ -2308,6 +2379,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 74
 - id: T-E2E-002
   title: Online Boutique
   repo: daas-infra
@@ -2339,6 +2411,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 75
 - id: T-E2E-003
   title: Обновление, поиск и MCP
   repo: daas-infra
@@ -2371,6 +2444,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 76
 - id: T-E2E-004
   title: Дымовая нагрузка приёма обновлений
   repo: daas-infra
@@ -2401,6 +2475,7 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 77
 - id: T-FE-007
   title: Таб истории по sha
   repo: daas-frontend
@@ -2431,3 +2506,4 @@ tasks:
   status: open
   pr: ''
   sha: ''
+  issue: 78

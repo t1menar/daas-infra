@@ -6,6 +6,8 @@
 
 Статус, PR и sha сюда пишет Разработчик после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
 
+Номер GitHub issue лежит в поле `issue` и попадает в колонку Issue. Поле заполняет [../scripts/create-issues.py](../scripts/create-issues.py).
+
 DoD каждой задачи включает README сервиса и сверку контракта с `docs/contracts`. У задачи есть хотя бы один AC-ID.
 
 Этот файл собран [../scripts/render_backlog.py](../scripts/render_backlog.py) из [backlog.yaml](backlog.yaml). Его не правят руками: CI сравнивает сборку с файлом.
@@ -55,14 +57,14 @@ flowchart LR
 
 ## S0. CI
 
-| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T-INFRA-000 | CI проверок спеки daas-infra | daas-infra | 0 | T4 | open | | |
-| T-CORE-000 | CI daas-core | daas-core | 0 | T4 | open | | |
-| T-AN-000 | CI daas-analyzer | daas-analyzer | 0 | T4 | open | | |
-| T-FE-000 | CI daas-frontend | daas-frontend | 0 | T4 | open | | |
-| T-CI-000 | CI daas-ci-runner | daas-ci-runner | 1 | T4 | open | | |
-| T-MCP-000 | CI daas-mcp | daas-mcp | 1 | T4 | open | | |
+| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-INFRA-000 | [#3](https://github.com/t1menar/daas-infra/issues/3) | CI проверок спеки daas-infra | daas-infra | 0 | T4 | open | | |
+| T-CORE-000 | [#4](https://github.com/t1menar/daas-infra/issues/4) | CI daas-core | daas-core | 0 | T4 | open | | |
+| T-AN-000 | [#5](https://github.com/t1menar/daas-infra/issues/5) | CI daas-analyzer | daas-analyzer | 0 | T4 | open | | |
+| T-FE-000 | [#6](https://github.com/t1menar/daas-infra/issues/6) | CI daas-frontend | daas-frontend | 0 | T4 | open | | |
+| T-CI-000 | [#7](https://github.com/t1menar/daas-infra/issues/7) | CI daas-ci-runner | daas-ci-runner | 1 | T4 | open | | |
+| T-MCP-000 | [#8](https://github.com/t1menar/daas-infra/issues/8) | CI daas-mcp | daas-mcp | 1 | T4 | open | | |
 
 ### T-INFRA-000. CI проверок спеки daas-infra
 
@@ -126,40 +128,40 @@ AC: AC-MCP-011
 
 ## S1. Вертикальный MVP
 
-| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T-INFRA-001 | Compose Postgres, Qdrant, RabbitMQ и Nginx | daas-infra | 2 | T4 | open | | |
-| T-CORE-001 | Каркас core | daas-core | 2 | T4 | open | | |
-| T-AN-001 | Каркас analyzer | daas-analyzer | 2 | T4 | open | | |
-| T-FE-001 | Каркас frontend | daas-frontend | 2 | T4 | open | | |
-| T-INFRA-002 | Профиль test и llm-mock | daas-infra | 3 | T3 | open | | |
-| T-CORE-002 | Миграции PostgreSQL | daas-core | 3 | T3 | open | | |
-| T-CORE-010 | Конверт ошибок | daas-core | 3 | T3 | open | | |
-| T-AN-003 | Детерминированные эмбеддинги | daas-analyzer | 3 | T2 | open | | |
-| T-CORE-004 | API тенантов | daas-core | 4 | T3 | open | | |
-| T-CORE-003 | Шифрование deploy-токена | daas-core | 4 | T2 | open | | |
-| T-AN-002 | Клиент LLM, ретраи и fallback | daas-analyzer | 4 | T2 | open | | |
-| T-AN-004 | Git clone, ветка и archived | daas-analyzer | 4 | T3 | open | | |
-| T-CORE-005 | Создание сервиса и job init | daas-core | 5 | T3 | open | | |
-| T-CORE-011 | Диспетчер outbox | daas-core | 5 | T2 | open | | |
-| T-AN-005 | Tree-sitter экстракторы | daas-analyzer | 5 | T2 | open | | |
-| T-AN-006 | Чекпоинты шагов | daas-analyzer | 5 | T2 | open | | |
-| T-AN-007 | Шаг project_map | daas-analyzer | 6 | T2 | open | | |
-| T-CORE-007 | Чтение разделов | daas-core | 6 | T3 | open | | |
-| T-CORE-006 | Чтение паспорта | daas-core | 6 | T3 | open | | |
-| T-FE-002 | Селектор и форма тенанта | daas-frontend | 6 | T3 | open | | |
-| T-AN-008 | Шаг modules | daas-analyzer | 7 | T2 | open | | |
-| T-AN-009 | Шаг api | daas-analyzer | 7 | T2 | open | | |
-| T-CORE-008 | Сборка графа | daas-core | 7 | T2 | open | | |
-| T-FE-003 | Форма добавления сервиса | daas-frontend | 7 | T3 | open | | |
-| T-AN-010 | Шаг integrations | daas-analyzer | 8 | T2 | open | | |
-| T-AN-011 | Шаг documentation | daas-analyzer | 8 | T2 | open | | |
-| T-FE-004 | Холст графа ELK | daas-frontend | 8 | T2 | open | | |
-| T-CORE-018 | Резолвер отпечатков | daas-core | 8 | T2 | open | | |
-| T-AN-012 | Шаг chunks и запись Qdrant | daas-analyzer | 9 | T2 | open | | |
-| T-AN-013 | Потребитель очереди init | daas-analyzer | 9 | T2 | open | | |
-| T-FE-006 | Панель документации | daas-frontend | 9 | T3 | open | | |
-| T-FE-008 | Проверка Mermaid | daas-frontend | 9 | T3 | open | | |
+| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-INFRA-001 | [#9](https://github.com/t1menar/daas-infra/issues/9) | Compose Postgres, Qdrant, RabbitMQ и Nginx | daas-infra | 2 | T4 | open | | |
+| T-CORE-001 | [#10](https://github.com/t1menar/daas-infra/issues/10) | Каркас core | daas-core | 2 | T4 | open | | |
+| T-AN-001 | [#11](https://github.com/t1menar/daas-infra/issues/11) | Каркас analyzer | daas-analyzer | 2 | T4 | open | | |
+| T-FE-001 | [#12](https://github.com/t1menar/daas-infra/issues/12) | Каркас frontend | daas-frontend | 2 | T4 | open | | |
+| T-INFRA-002 | [#13](https://github.com/t1menar/daas-infra/issues/13) | Профиль test и llm-mock | daas-infra | 3 | T3 | open | | |
+| T-CORE-002 | [#14](https://github.com/t1menar/daas-infra/issues/14) | Миграции PostgreSQL | daas-core | 3 | T3 | open | | |
+| T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | Конверт ошибок | daas-core | 3 | T3 | open | | |
+| T-AN-003 | [#16](https://github.com/t1menar/daas-infra/issues/16) | Детерминированные эмбеддинги | daas-analyzer | 3 | T2 | open | | |
+| T-CORE-004 | [#17](https://github.com/t1menar/daas-infra/issues/17) | API тенантов | daas-core | 4 | T3 | open | | |
+| T-CORE-003 | [#18](https://github.com/t1menar/daas-infra/issues/18) | Шифрование deploy-токена | daas-core | 4 | T2 | open | | |
+| T-AN-002 | [#19](https://github.com/t1menar/daas-infra/issues/19) | Клиент LLM, ретраи и fallback | daas-analyzer | 4 | T2 | open | | |
+| T-AN-004 | [#20](https://github.com/t1menar/daas-infra/issues/20) | Git clone, ветка и archived | daas-analyzer | 4 | T3 | open | | |
+| T-CORE-005 | [#21](https://github.com/t1menar/daas-infra/issues/21) | Создание сервиса и job init | daas-core | 5 | T3 | open | | |
+| T-CORE-011 | [#22](https://github.com/t1menar/daas-infra/issues/22) | Диспетчер outbox | daas-core | 5 | T2 | open | | |
+| T-AN-005 | [#23](https://github.com/t1menar/daas-infra/issues/23) | Tree-sitter экстракторы | daas-analyzer | 5 | T2 | open | | |
+| T-AN-006 | [#24](https://github.com/t1menar/daas-infra/issues/24) | Чекпоинты шагов | daas-analyzer | 5 | T2 | open | | |
+| T-AN-007 | [#25](https://github.com/t1menar/daas-infra/issues/25) | Шаг project_map | daas-analyzer | 6 | T2 | open | | |
+| T-CORE-007 | [#26](https://github.com/t1menar/daas-infra/issues/26) | Чтение разделов | daas-core | 6 | T3 | open | | |
+| T-CORE-006 | [#27](https://github.com/t1menar/daas-infra/issues/27) | Чтение паспорта | daas-core | 6 | T3 | open | | |
+| T-FE-002 | [#28](https://github.com/t1menar/daas-infra/issues/28) | Селектор и форма тенанта | daas-frontend | 6 | T3 | open | | |
+| T-AN-008 | [#29](https://github.com/t1menar/daas-infra/issues/29) | Шаг modules | daas-analyzer | 7 | T2 | open | | |
+| T-AN-009 | [#30](https://github.com/t1menar/daas-infra/issues/30) | Шаг api | daas-analyzer | 7 | T2 | open | | |
+| T-CORE-008 | [#31](https://github.com/t1menar/daas-infra/issues/31) | Сборка графа | daas-core | 7 | T2 | open | | |
+| T-FE-003 | [#32](https://github.com/t1menar/daas-infra/issues/32) | Форма добавления сервиса | daas-frontend | 7 | T3 | open | | |
+| T-AN-010 | [#33](https://github.com/t1menar/daas-infra/issues/33) | Шаг integrations | daas-analyzer | 8 | T2 | open | | |
+| T-AN-011 | [#34](https://github.com/t1menar/daas-infra/issues/34) | Шаг documentation | daas-analyzer | 8 | T2 | open | | |
+| T-FE-004 | [#35](https://github.com/t1menar/daas-infra/issues/35) | Холст графа ELK | daas-frontend | 8 | T2 | open | | |
+| T-CORE-018 | [#60](https://github.com/t1menar/daas-infra/issues/60) | Резолвер отпечатков | daas-core | 8 | T2 | open | | |
+| T-AN-012 | [#37](https://github.com/t1menar/daas-infra/issues/37) | Шаг chunks и запись Qdrant | daas-analyzer | 9 | T2 | open | | |
+| T-AN-013 | [#38](https://github.com/t1menar/daas-infra/issues/38) | Потребитель очереди init | daas-analyzer | 9 | T2 | open | | |
+| T-FE-006 | [#39](https://github.com/t1menar/daas-infra/issues/39) | Панель документации | daas-frontend | 9 | T3 | open | | |
+| T-FE-008 | [#40](https://github.com/t1menar/daas-infra/issues/40) | Проверка Mermaid | daas-frontend | 9 | T3 | open | | |
 
 ### T-INFRA-001. Compose Postgres, Qdrant, RabbitMQ и Nginx
 
@@ -483,20 +485,20 @@ AC: AC-FRONTEND-012
 
 ## S2. Обновления и CI runner
 
-| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T-CORE-013 | CI-эндпоинты sha и приём обновления | daas-core | 10 | T3 | open | | |
-| T-CORE-014 | Батчер окна | daas-core | 10 | T2 | open | | |
-| T-CI-001 | Каркас CLI runner | daas-ci-runner | 10 | T4 | open | | |
-| T-AN-014 | Triage обновления | daas-analyzer | 10 | T2 | open | | |
-| T-CORE-015 | Порог большого diff | daas-core | 11 | T2 | open | | |
-| T-AN-015 | Minimal-edit | daas-analyzer | 11 | T2 | open | | |
-| T-AN-016 | Частичная переиндексация | daas-analyzer | 11 | T2 | open | | |
-| T-CI-002 | Команда отправки diff | daas-ci-runner | 11 | T3 | open | | |
-| T-CI-003 | Примеры GitLab CI и GitHub Actions | daas-ci-runner | 12 | T4 | open | | |
-| T-INFRA-006 | Эмулятор CI | daas-infra | 12 | T3 | open | | |
-| T-CORE-017 | Поток SSE | daas-core | 12 | T2 | open | | |
-| T-FE-010 | Клиент SSE на графе | daas-frontend | 12 | T3 | open | | |
+| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-CORE-013 | [#41](https://github.com/t1menar/daas-infra/issues/41) | CI-эндпоинты sha и приём обновления | daas-core | 10 | T3 | open | | |
+| T-CORE-014 | [#42](https://github.com/t1menar/daas-infra/issues/42) | Батчер окна | daas-core | 10 | T2 | open | | |
+| T-CI-001 | [#43](https://github.com/t1menar/daas-infra/issues/43) | Каркас CLI runner | daas-ci-runner | 10 | T4 | open | | |
+| T-AN-014 | [#44](https://github.com/t1menar/daas-infra/issues/44) | Triage обновления | daas-analyzer | 10 | T2 | open | | |
+| T-CORE-015 | [#45](https://github.com/t1menar/daas-infra/issues/45) | Порог большого diff | daas-core | 11 | T2 | open | | |
+| T-AN-015 | [#46](https://github.com/t1menar/daas-infra/issues/46) | Minimal-edit | daas-analyzer | 11 | T2 | open | | |
+| T-AN-016 | [#47](https://github.com/t1menar/daas-infra/issues/47) | Частичная переиндексация | daas-analyzer | 11 | T2 | open | | |
+| T-CI-002 | [#48](https://github.com/t1menar/daas-infra/issues/48) | Команда отправки diff | daas-ci-runner | 11 | T3 | open | | |
+| T-CI-003 | [#49](https://github.com/t1menar/daas-infra/issues/49) | Примеры GitLab CI и GitHub Actions | daas-ci-runner | 12 | T4 | open | | |
+| T-INFRA-006 | [#50](https://github.com/t1menar/daas-infra/issues/50) | Эмулятор CI | daas-infra | 12 | T3 | open | | |
+| T-CORE-017 | [#51](https://github.com/t1menar/daas-infra/issues/51) | Поток SSE | daas-core | 12 | T2 | open | | |
+| T-FE-010 | [#52](https://github.com/t1menar/daas-infra/issues/52) | Клиент SSE на графе | daas-frontend | 12 | T3 | open | | |
 
 ### T-CORE-013. CI-эндпоинты sha и приём обновления
 
@@ -620,15 +622,15 @@ AC: AC-FRONTEND-020
 
 ## S3. Поиск и MCP
 
-| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T-CORE-016 | Гибридный поиск | daas-core | 13 | T2 | open | | |
-| T-AN-017 | Переиндексация через алиас | daas-analyzer | 13 | T2 | open | | |
-| T-MCP-001 | Сервер MCP Streamable HTTP | daas-mcp | 13 | T3 | open | | |
-| T-MCP-002 | Инструменты search_docs, get_service, get_section | daas-mcp | 13 | T3 | open | | |
-| T-MCP-003 | Инструменты API, зависимостей, графа и impact | daas-mcp | 14 | T3 | open | | |
-| T-FE-012 | Экран поиска | daas-frontend | 14 | T3 | open | | |
-| T-FE-009 | Список интеграций ребра | daas-frontend | 14 | T3 | open | | |
+| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-CORE-016 | [#53](https://github.com/t1menar/daas-infra/issues/53) | Гибридный поиск | daas-core | 13 | T2 | open | | |
+| T-AN-017 | [#54](https://github.com/t1menar/daas-infra/issues/54) | Переиндексация через алиас | daas-analyzer | 13 | T2 | open | | |
+| T-MCP-001 | [#55](https://github.com/t1menar/daas-infra/issues/55) | Сервер MCP Streamable HTTP | daas-mcp | 13 | T3 | open | | |
+| T-MCP-002 | [#56](https://github.com/t1menar/daas-infra/issues/56) | Инструменты search_docs, get_service, get_section | daas-mcp | 13 | T3 | open | | |
+| T-MCP-003 | [#57](https://github.com/t1menar/daas-infra/issues/57) | Инструменты API, зависимостей, графа и impact | daas-mcp | 14 | T3 | open | | |
+| T-FE-012 | [#58](https://github.com/t1menar/daas-infra/issues/58) | Экран поиска | daas-frontend | 14 | T3 | open | | |
+| T-FE-009 | [#59](https://github.com/t1menar/daas-infra/issues/59) | Список интеграций ребра | daas-frontend | 14 | T3 | open | | |
 
 ### T-CORE-016. Гибридный поиск
 
@@ -702,17 +704,17 @@ AC: AC-FRONTEND-009
 
 ## S4. Админка, резолвер, диагност
 
-| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T-FE-005 | Стили узлов и рёбер | daas-frontend | 14 | T3 | open | | |
-| T-CORE-019 | Удаление сервиса в заглушку | daas-core | 15 | T2 | open | | |
-| T-CORE-020 | Операции job в админке | daas-core | 15 | T3 | open | | |
-| T-CORE-021 | DLQ | daas-core | 15 | T3 | open | | |
-| T-CORE-022 | Правка ручного паспорта и связка заглушки | daas-core | 15 | T3 | open | | |
-| T-AN-021 | Расчёт устаревания | daas-analyzer | 16 | T3 | open | | |
-| T-CORE-024 | Reaper зависших job | daas-core | 16 | T2 | open | | |
-| T-AN-019 | Агент-диагност | daas-analyzer | 16 | T2 | open | | |
-| T-FE-011 | Экраны админки | daas-frontend | 16 | T3 | open | | |
+| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-FE-005 | [#36](https://github.com/t1menar/daas-infra/issues/36) | Стили узлов и рёбер | daas-frontend | 14 | T3 | open | | |
+| T-CORE-019 | [#61](https://github.com/t1menar/daas-infra/issues/61) | Удаление сервиса в заглушку | daas-core | 15 | T2 | open | | |
+| T-CORE-020 | [#62](https://github.com/t1menar/daas-infra/issues/62) | Операции job в админке | daas-core | 15 | T3 | open | | |
+| T-CORE-021 | [#63](https://github.com/t1menar/daas-infra/issues/63) | DLQ | daas-core | 15 | T3 | open | | |
+| T-CORE-022 | [#64](https://github.com/t1menar/daas-infra/issues/64) | Правка ручного паспорта и связка заглушки | daas-core | 15 | T3 | open | | |
+| T-AN-021 | [#65](https://github.com/t1menar/daas-infra/issues/65) | Расчёт устаревания | daas-analyzer | 16 | T3 | open | | |
+| T-CORE-024 | [#66](https://github.com/t1menar/daas-infra/issues/66) | Reaper зависших job | daas-core | 16 | T2 | open | | |
+| T-AN-019 | [#67](https://github.com/t1menar/daas-infra/issues/67) | Агент-диагност | daas-analyzer | 16 | T2 | open | | |
+| T-FE-011 | [#68](https://github.com/t1menar/daas-infra/issues/68) | Экраны админки | daas-frontend | 16 | T3 | open | | |
 
 ### T-FE-005. Стили узлов и рёбер
 
@@ -806,18 +808,18 @@ AC: AC-FRONTEND-016, AC-FRONTEND-017, AC-FRONTEND-018, AC-FRONTEND-019, AC-FRONT
 
 ## S5. Демо, мост и сквозные сценарии
 
-| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T-INFRA-007 | Демо-сервис A checkout | daas-infra | 17 | T3 | open | | |
-| T-INFRA-008 | Демо-сервис B inventory | daas-infra | 17 | T3 | open | | |
-| T-INFRA-009 | Демо-сервис C billing | daas-infra | 17 | T3 | open | | |
-| T-INFRA-004 | llm-bridge очередь и ожидание | daas-infra | 17 | T2 | open | | |
-| T-INFRA-005 | Ответ моста файлом и HTTP | daas-infra | 18 | T2 | open | | |
-| T-E2E-001 | Сквозной сценарий A B C | daas-infra | 18 | T3 | open | | |
-| T-E2E-002 | Online Boutique | daas-infra | 18 | T3 | open | | |
-| T-E2E-003 | Обновление, поиск и MCP | daas-infra | 18 | T3 | open | | |
-| T-E2E-004 | Дымовая нагрузка приёма обновлений | daas-infra | 19 | T3 | open | | |
-| T-FE-007 | Таб истории по sha | daas-frontend | 19 | T3 | open | | |
+| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-INFRA-007 | [#69](https://github.com/t1menar/daas-infra/issues/69) | Демо-сервис A checkout | daas-infra | 17 | T3 | open | | |
+| T-INFRA-008 | [#70](https://github.com/t1menar/daas-infra/issues/70) | Демо-сервис B inventory | daas-infra | 17 | T3 | open | | |
+| T-INFRA-009 | [#71](https://github.com/t1menar/daas-infra/issues/71) | Демо-сервис C billing | daas-infra | 17 | T3 | open | | |
+| T-INFRA-004 | [#72](https://github.com/t1menar/daas-infra/issues/72) | llm-bridge очередь и ожидание | daas-infra | 17 | T2 | open | | |
+| T-INFRA-005 | [#73](https://github.com/t1menar/daas-infra/issues/73) | Ответ моста файлом и HTTP | daas-infra | 18 | T2 | open | | |
+| T-E2E-001 | [#74](https://github.com/t1menar/daas-infra/issues/74) | Сквозной сценарий A B C | daas-infra | 18 | T3 | open | | |
+| T-E2E-002 | [#75](https://github.com/t1menar/daas-infra/issues/75) | Online Boutique | daas-infra | 18 | T3 | open | | |
+| T-E2E-003 | [#76](https://github.com/t1menar/daas-infra/issues/76) | Обновление, поиск и MCP | daas-infra | 18 | T3 | open | | |
+| T-E2E-004 | [#77](https://github.com/t1menar/daas-infra/issues/77) | Дымовая нагрузка приёма обновлений | daas-infra | 19 | T3 | open | | |
+| T-FE-007 | [#78](https://github.com/t1menar/daas-infra/issues/78) | Таб истории по sha | daas-frontend | 19 | T3 | open | | |
 
 ### T-INFRA-007. Демо-сервис A checkout
 

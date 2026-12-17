@@ -33,6 +33,8 @@ INTRO = """# Бэклог
 
 Статус, PR и sha сюда пишет Разработчик после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
 
+Номер GitHub issue лежит в поле `issue` и попадает в колонку Issue. Поле заполняет [../scripts/create-issues.py](../scripts/create-issues.py).
+
 DoD каждой задачи включает README сервиса и сверку контракта с `docs/contracts`. У задачи есть хотя бы один AC-ID.
 
 Этот файл собран [../scripts/render_backlog.py](../scripts/render_backlog.py) из [backlog.yaml](backlog.yaml). Его не правят руками: CI сравнивает сборку с файлом.
@@ -103,14 +105,28 @@ def task_block(task: dict) -> str:
     )
 
 
+def issue_cell(task: dict) -> str:
+    raw = task.get("issue")
+    if raw in (None, "", 0, "0"):
+        return ""
+    try:
+        number = int(raw)
+    except (TypeError, ValueError):
+        raise SystemExit(f"{task.get('id')}: поле issue не число: {raw}")
+    if number <= 0:
+        return ""
+    return f"[#{number}](https://github.com/t1menar/daas-infra/issues/{number})"
+
+
 def table(tasks: list[dict]) -> str:
     rows = [
-        "| ID | Задача | Репо | Волна | Модель | Статус | PR | sha |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for task in tasks:
         cells = [
             task["id"],
+            issue_cell(task),
             task["title"],
             task["repo"],
             str(task["wave"]),

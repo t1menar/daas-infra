@@ -36,7 +36,7 @@ gh label create svc:mcp --description "Репозиторий daas-mcp" --color 
 gh label create svc:infra --description "Репозиторий daas-infra" --color C2E0C6
 ```
 
-Повторный запуск не должен падать, если метка уже есть: скрипт ниже в `scripts/create-issues.py` метки не создаёт, их заводят отдельно этой командой.
+Скрипт `scripts/create-issues.py` создаёт недостающие метки из таблицы и метки сервисов `core`, `analyzer`, `frontend`, `ci-runner`, `mcp`, `infra`, `e2e`. Метка `mvp` ставится только если у задачи в `backlog.yaml` есть признак MVP-среза. Повторный запуск не падает, если метка уже есть, и не создаёт второй issue с тем же TASK-ID в заголовке. Те же метки можно завести вручную:
 
 ## Шаблоны
 
