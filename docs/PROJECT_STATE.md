@@ -6,13 +6,15 @@
 
 Фаза: разработка.
 
-Тег: [spec-v1.0](https://github.com/t1menar/daas-infra/tree/spec-v1.0)
-Коммит тега: `95d3278ab1b2dfa1509241699e6b233b986696ac`
-Объект тега: `c08b0cf5c955c1e7a9462fdb366fd155311dc0d8`
+Тег: [spec-v1.1](https://github.com/t1menar/daas-infra/tree/spec-v1.1)
+Коммит тега: `d7f6d5f42efe3c87972eedfd7292d527f94e3192`
+Объект тега: `9343542db94396941d89a11cb5f603ce9ca2bb2a`
 
-Спека: `spec-v1.0`.
+Спека: `spec-v1.1`. PR: https://github.com/t1menar/daas-infra/pull/85
 
-AC: 207. По сервисам: core 67, analyzer 50, frontend 34, ci-runner 11, mcp 11, infra 20, e2e 14.
+AC: 208. По сервисам: core 67, analyzer 50, frontend 34, ci-runner 12, mcp 11, infra 20, e2e 14.
+
+Правило владения AC введено: у каждого AC одна задача-владелец, [engineering-standards.md](engineering-standards.md), раздел 12.
 
 Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID и номера лежит в поле `issue` файла [backlog.yaml](backlog.yaml) и в колонке Issue файла [backlog.md](backlog.md).
 
@@ -72,11 +74,17 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 
 ## Открытые вопросы
 
-Нет. Противоречия дизайна закрыты ADR.
+Противоречия дизайна закрыты ADR.
+
+- Разработчик добавляет AC-CIRUNNER-012 в T-CI-000 вместо AC-CIRUNNER-004 в [backlog.yaml](backlog.yaml). После этого BACKLOG_DEFERRED в `scripts/check_traceability.py` удаляется.
+- Тестировщик вписывает `spec_commit` в матрицу [testing/traceability.yaml](testing/traceability.yaml).
+- PR с исправлением fetch тега в CI: https://github.com/t1menar/daas-infra/pull/86
 
 ## PR и issues
 
 PR спеки: https://github.com/t1menar/daas-infra/pull/1
+
+PR spec-v1.1: https://github.com/t1menar/daas-infra/pull/85
 
 Канонические issues задач: #3-#78. Issue #2 не задача бэклога: пробная проверка прав, токен не может его закрыть. Issues #79, #80, #81 и #82 повторяют T-E2E-001, T-E2E-002, T-E2E-003 и T-E2E-004. Канонические номера этих задач: #74, #75, #76 и #77.
 
