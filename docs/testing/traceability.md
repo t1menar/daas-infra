@@ -4,7 +4,7 @@
 
 Тег `spec-v1.1` ещё не поставлен. Критерии взяты из `docs/acceptance` рабочего дерева. Номера issues взяты из `docs/backlog.yaml`. Коммит тега записывается в матрицу, когда тег поставлен.
 
-В матрице 208 AC. Десять критериев волны 5 в статусе `passed`: задача-владелец смёржена, тесты AC зелёные в CI сервиса. AC-ANALYZER-003 остаётся `planned` до владельца T-AN-009. Остальные строки `planned`: файла теста ещё нет. Идентификатор теста не совпадает с идентификатором задачи бэклога: `T-CORE-001` - задача, `T-CORE-001-01` - тест AC-CORE-001. Строки «изъят» в число AC не входят.
+В матрице 208 AC. Десять критериев волны 5 и семь критериев волны 6 в статусе `passed`: задача-владелец смёржена, тесты AC зелёные в CI сервиса. У критериев волны 6 в примечаниях указаны PR и sha мёрджа. AC-ANALYZER-003 остаётся `planned` до владельца T-AN-009. Остальные строки `planned`: файла теста ещё нет. Идентификатор теста не совпадает с идентификатором задачи бэклога: `T-CORE-001` - задача, `T-CORE-001-01` - тест AC-CORE-001. Строки «изъят» в число AC не входят.
 
 Уровни: `contract`, `integration`, `e2e-api`, `e2e-ui`, `load`, `docs-quality`. Стенды: `static`, `testcontainers`, `process`, `compose`, `k6`. Режимы LLM: `none`, `mock`, `bridge`, `real`.
 
@@ -27,8 +27,8 @@ AC в модуле: 67.
 | AC-CORE-009 | Пороги diff: 524288 байт без полного реанализа, 524289 с ним, gzip 1048576 принят, 1048577 даёт 413 DIFF_TOO_LARGE | T-CORE-015 (#45) | integration | testcontainers | T-CORE-009-01 | tests/integration/core/test_ac_core_009.py | четыре тела updates на границе байт и gzip | none | planned |
 | AC-CORE-010 | GET last-documented-sha отдаёт сохранённый sha; пустая ветка даёт 409 SERVICE_NOT_READY | T-CORE-013 (#41) | integration | testcontainers | T-CORE-010-01 | tests/integration/core/test_ac_core_010.py | sha 0123456789abcdef0123456789abcdef01234567, ветка main | none | planned |
 | AC-CORE-011 | 100 POST updates за 60 с при остановленном analyzer: каждый ответ 202, p95 меньше 200 мс | T-CORE-013 (#41) | load | k6 | T-CORE-011-01 | tests/load/core/ac-core-011.js | сервис готов, ветка main, analyzer остановлен | none | planned |
-| AC-CORE-012 | Паспорт отдаёт manual- и auto-ссылку, у manual source=manual, значений env нет | T-CORE-006 (#27) | integration | testcontainers | T-CORE-012-01 | tests/integration/core/test_ac_core_012.py | сервис с обоими типами ссылок | none | planned |
-| AC-CORE-013 | GET раздела overview отдаёт текущее тело, список версий идёт от новой к старой | T-CORE-007 (#26) | integration | testcontainers | T-CORE-013-01 | tests/integration/core/test_ac_core_013.py | раздел overview и две версии | none | planned |
+| AC-CORE-012 | Паспорт отдаёт manual- и auto-ссылку, у manual source=manual, значений env нет | T-CORE-006 (#27) | integration | testcontainers | T-CORE-012-01 | tests/integration/core/test_ac_core_012.py | сервис с обоими типами ссылок | none | passed |
+| AC-CORE-013 | GET раздела overview отдаёт текущее тело, список версий идёт от новой к старой | T-CORE-007 (#26) | integration | testcontainers | T-CORE-013-01 | tests/integration/core/test_ac_core_013.py | раздел overview и две версии | none | passed |
 | AC-CORE-014 | HTTP и gRPC в обе стороны дают одну линию bidirectional, бейджи равны числу интеграций | T-CORE-008 (#31) | integration | testcontainers | T-CORE-014-01 | tests/integration/core/test_ac_core_014.py | пара сервисов с интеграциями в обе стороны | none | planned |
 | AC-CORE-015 | Узел billing чужого тенанта входит в граф shop с foreign=true | T-CORE-008 (#31) | integration | testcontainers | T-CORE-015-01 | tests/integration/core/test_ac_core_015.py | query tenant_id=shop, узел billing в payments | none | planned |
 | AC-CORE-016 | Поиск checkout возвращает первым exact и service_name checkout | T-CORE-016 (#53) | integration | testcontainers | T-CORE-016-01 | tests/integration/core/test_ac_core_016.py | алиас checkout и чанк с другим текстом | none | planned |
@@ -55,7 +55,7 @@ AC в модуле: 67.
 | AC-CORE-037 | Один http_host в двух чужих тенантах даёт ambiguous; совпадение в своём тенанте снимает ambiguous | T-CORE-018 (#60) | integration | testcontainers | T-CORE-037-01 | tests/integration/core/test_ac_core_037.py | fingerprint http_host=shared:8080 | none | planned |
 | AC-CORE-038 | Поиск stack=go и префикса селектора payments- возвращает только подходящий сервис, пустой результат даёт 200 | T-CORE-016 (#53) | integration | testcontainers | T-CORE-038-01 | tests/integration/core/test_ac_core_038.py | два сервиса на stack Go, селектор только у одного | none | planned |
 | AC-CORE-039 | k6 50 VU 5 минут на каталоге 2000 сервисов: p95 списка, паспорта и search меньше 500 мс, графа меньше 2000 мс, не-2xx меньше 1% | T-CORE-016 (#53) | load | k6 | T-CORE-039-01 | tests/load/core/ac-core-039.js | daas-core/tests/load/seed.sql, seed 2000, 10 тенантов, 4000 рёбер | none | planned |
-| AC-CORE-040 | PATCH заменяет manual-группы логов целиком, auto-группа остаётся, target_branch_source становится explicit | T-CORE-006 (#27) | integration | testcontainers | T-CORE-040-01 | tests/integration/core/test_ac_core_040.py | manual- и auto-группа, непустой target_branch | none | planned |
+| AC-CORE-040 | PATCH заменяет manual-группы логов целиком, auto-группа остаётся, target_branch_source становится explicit | T-CORE-006 (#27) | integration | testcontainers | T-CORE-040-01 | tests/integration/core/test_ac_core_040.py | manual- и auto-группа, непустой target_branch | none | passed |
 | AC-CORE-041 | clear_deploy_token снимает токен, DELETE тенанта даёт 204 и следующий GET 404 | T-CORE-004 (#17) | integration | testcontainers | T-CORE-041-01 | tests/integration/core/test_ac_core_041.py | тенант с deploy_token_set=true | none | planned |
 | AC-CORE-042 | repo_url со схемой http, путь с .. и URL с /../ отклоняются 400 VALIDATION_ERROR | T-CORE-005 (#21) | integration | testcontainers | T-CORE-042-01 | tests/integration/core/test_ac_core_042.py | repo_url http://example.com/a, repo_path ../x, URL с /../ | none | passed |
 | AC-CORE-043 | Повторный DELETE уже удалённого сервиса даёт 404 SERVICE_NOT_FOUND | T-CORE-005 (#21) | integration | testcontainers | T-CORE-043-01 | tests/integration/core/test_ac_core_043.py | сервис уже удалён | none | passed |
@@ -126,7 +126,7 @@ AC в модуле: 50.
 | AC-ANALYZER-034 | Без usage 40 символов записываются как 10 токенов и usage_estimated=true | T-AN-002 (#19) | integration | testcontainers | T-ANALYZER-034-01 | tests/integration/analyzer/test_ac_analyzer_034.py | промпт и ответ вместе 40 символов | mock | planned |
 | AC-ANALYZER-035 | Реанализ удаляет раздел, которого нет в новом наборе, вместе с его чанками | T-AN-011 (#34) | integration | testcontainers | T-ANALYZER-035-01 | tests/integration/analyzer/test_ac_analyzer_035.py | набор разделов без прежнего slug old, source=reanalyze | mock | planned |
 | AC-ANALYZER-036 | При лимите двух одновременных вызовов третий не уходит в мок, и это не ответ 429 наружу | T-AN-002 (#19) | integration | testcontainers | T-ANALYZER-036-01 | tests/integration/analyzer/test_ac_analyzer_036.py | DAAS_LLM_MAX_CONCURRENCY=2, мок считает параллельные запросы | mock | planned |
-| AC-ANALYZER-037 | Пустые description и stack заполняются из успешного ответа project_map | T-AN-007 (#25) | integration | testcontainers | T-ANALYZER-037-01 | tests/integration/analyzer/test_ac_analyzer_037.py | пустой паспорт и ответ project_map | mock | planned |
+| AC-ANALYZER-037 | Пустые description и stack заполняются из успешного ответа project_map | T-AN-007 (#25) | integration | testcontainers | T-ANALYZER-037-01 | tests/integration/analyzer/test_ac_analyzer_037.py | пустой паспорт и ответ project_map | mock | passed |
 | AC-ANALYZER-038 | После рестарта шаг modules с тем же input_hash снова не вызывает LLM | T-AN-008 (#29) | integration | testcontainers | T-ANALYZER-038-01 | tests/integration/analyzer/test_ac_analyzer_038.py | сохранённый JSON modules по схеме | mock | planned |
 | AC-ANALYZER-040 | Успешный шаг integrations записывает строку http и её fingerprint | T-AN-010 (#33) | integration | testcontainers | T-ANALYZER-040-01 | tests/integration/analyzer/test_ac_analyzer_040.py | ответ integrations с одним http | mock | planned |
 | AC-ANALYZER-041 | Блок mermaid с синтаксической ошибкой сохраняется в body_md, job из-за mermaid не падает | T-AN-010 (#33) | integration | testcontainers | T-ANALYZER-041-01 | tests/integration/analyzer/test_ac_analyzer_041.py | раздел documentation с битым блоком mermaid | mock | planned |
@@ -147,8 +147,8 @@ AC в модуле: 34.
 
 | AC | Суть | Задачи | Уровень | Стенд | Тест | Файл | Данные | LLM | Статус |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-FRONTEND-001 | Селектор тенанта показывает оба имени и пишет выбранный id в localStorage daas.tenantId | T-FE-002 (#28) | e2e-ui | compose | T-FRONTEND-001-01 | tests/e2e/ui/frontend/ac-frontend-001.spec.ts | API с двумя тенантами | mock | planned |
-| AC-FRONTEND-002 | Форма тенанта шлёт POST /api/v1/tenants и после успеха не оставляет пароль токена в DOM | T-FE-002 (#28) | e2e-ui | compose | T-FRONTEND-002-01 | tests/e2e/ui/frontend/ac-frontend-002.spec.ts | форма создания тенанта | mock | planned |
+| AC-FRONTEND-001 | Селектор тенанта показывает оба имени и пишет выбранный id в localStorage daas.tenantId | T-FE-002 (#28) | e2e-ui | compose | T-FRONTEND-001-01 | tests/e2e/ui/frontend/ac-frontend-001.spec.ts | API с двумя тенантами | mock | passed |
+| AC-FRONTEND-002 | Форма тенанта шлёт POST /api/v1/tenants и после успеха не оставляет пароль токена в DOM | T-FE-002 (#28) | e2e-ui | compose | T-FRONTEND-002-01 | tests/e2e/ui/frontend/ac-frontend-002.spec.ts | форма создания тенанта | mock | passed |
 | AC-FRONTEND-003 | Форма сервиса шлёт target_branch, links и log_groups, пустая ветка уходит пустой строкой | T-FE-003 (#32) | e2e-ui | compose | T-FRONTEND-003-01 | tests/e2e/ui/frontend/ac-frontend-003.spec.ts | форма сервиса с веткой, ссылкой и группой логов | mock | planned |
 | AC-FRONTEND-004 | Граф на 20 узлов вызывает ELK один раз; фикстура 500 узлов укладывается в пороги отрисовки и long task | T-FE-004 (#35) | e2e-ui | compose | T-FRONTEND-004-01, T-FRONTEND-004-02 | tests/e2e/ui/frontend/ac-frontend-004.spec.ts, tests/e2e/ui/frontend/ac-frontend-004-layout.ts | ответ графа на 20 узлов и daas-frontend/src/graph/fixtures/graph-500.json, viewport 1280 на 720 | mock | planned |
 | AC-FRONTEND-005 | Узел базы целиком лежит внутри bounding box своего сервиса | T-FE-004 (#35) | e2e-ui | compose | T-FRONTEND-005-01 | tests/e2e/ui/frontend/ac-frontend-005.spec.ts | узел database с parent_id сервиса, Playwright boundingBox | mock | planned |
@@ -170,7 +170,7 @@ AC в модуле: 34.
 | AC-FRONTEND-021 | Вне админки на экране документации нет поля редактирования markdown | T-FE-006 (#39) | e2e-ui | compose | T-FRONTEND-021-01 | tests/e2e/ui/frontend/ac-frontend-021.spec.ts | экран графа | mock | planned |
 | AC-FRONTEND-022 | Неоднозначная заглушка показывает текст «неоднозначно» и обоих кандидатов и не выбирает цель ребра | T-FE-005 (#36) | e2e-ui | compose | T-FRONTEND-022-01 | tests/e2e/ui/frontend/ac-frontend-022.spec.ts | stub ambiguous, кандидаты billing/payments и reporter/audit | mock | planned |
 | AC-FRONTEND-023 | На экране поиска exact стоит выше hybrid, клик по строке открывает сервис на графе | T-FE-012 (#58) | e2e-ui | compose | T-FRONTEND-023-01 | tests/e2e/ui/frontend/ac-frontend-023.spec.ts | выдача с exact и hybrid | mock | planned |
-| AC-FRONTEND-024 | Ошибка 409 CONFLICT показывается текстом error.message под полем имени | T-FE-002 (#28) | e2e-ui | compose | T-FRONTEND-024-01 | tests/e2e/ui/frontend/ac-frontend-024.spec.ts | ответ API 409 на имя тенанта | mock | planned |
+| AC-FRONTEND-024 | Ошибка 409 CONFLICT показывается текстом error.message под полем имени | T-FE-002 (#28) | e2e-ui | compose | T-FRONTEND-024-01 | tests/e2e/ui/frontend/ac-frontend-024.spec.ts | ответ API 409 на имя тенанта | mock | passed |
 | AC-FRONTEND-025 | Экран тенанта шлёт PATCH с новым токеном, PATCH с clear_deploy_token и DELETE | T-FE-011 (#68) | e2e-ui | compose | T-FRONTEND-025-01 | tests/e2e/ui/frontend/ac-frontend-025.spec.ts | маршрут /admin/tenants/:id | mock | planned |
 | AC-FRONTEND-026 | Первый клик удаления сервиса не шлёт DELETE, второй клик не позже 5 с шлёт | T-FE-011 (#68) | e2e-ui | compose | T-FRONTEND-026-01 | tests/e2e/ui/frontend/ac-frontend-026.spec.ts | карточка сервиса в админке | mock | planned |
 | AC-FRONTEND-027 | У batching виден cancel и скрыт retry, у running cancel скрыт, у failed видны retry, reanalyze и diagnose | T-FE-011 (#68) | e2e-ui | compose | T-FRONTEND-027-01 | tests/e2e/ui/frontend/ac-frontend-027.spec.ts | три карточки job | mock | planned |
@@ -269,11 +269,18 @@ AC в модуле: 14.
 
 ## Примечания
 
+- AC-CORE-012: Реализовано в https://github.com/t1menar/daas-core/pull/9, sha мёрджа 1c907dd19e7a47cd56cf86217cdc9b015db35fd5.
+- AC-CORE-013: Реализовано в https://github.com/t1menar/daas-core/pull/10, sha мёрджа e9c24a0fcbbcc1b65fe4a8575f0509678ae79da6.
 - AC-CORE-026: Ветка «профиль не равен test» идёт на testcontainers без профиля test.
+- AC-CORE-040: Реализовано в https://github.com/t1menar/daas-core/pull/9, sha мёрджа 1c907dd19e7a47cd56cf86217cdc9b015db35fd5.
 - AC-CORE-064: В файле приёмки этот заголовок стоит ниже AC-CORE-065. Смысл критерия от порядка заголовков не зависит.
 - AC-ANALYZER-003: Критерий общий для задач tree-sitter и шага api. Владелец AC - T-AN-009. Статус passed ставится, когда тест зелёный целиком.
 - AC-ANALYZER-018: Исполняемый повтор reaper описан в AC-CORE-055. Сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm.
+- AC-ANALYZER-037: Реализовано в https://github.com/t1menar/daas-analyzer/pull/8, sha мёрджа 193967980efc6c0b4561cf8f70c8e0a15c0accba.
+- AC-FRONTEND-001: Реализовано в https://github.com/t1menar/daas-frontend/pull/3, sha мёрджа 0ad56c2068450a7d6e33309d90bc1b84467f2292.
+- AC-FRONTEND-002: Реализовано в https://github.com/t1menar/daas-frontend/pull/3, sha мёрджа 0ad56c2068450a7d6e33309d90bc1b84467f2292.
 - AC-FRONTEND-004: Второй файл измеряет раскладку 500 узлов без браузера. Оба файла обязательны для passed.
+- AC-FRONTEND-024: Реализовано в https://github.com/t1menar/daas-frontend/pull/3, sha мёрджа 0ad56c2068450a7d6e33309d90bc1b84467f2292.
 - AC-CIRUNNER-004: Владелец AC - T-CI-003.
 - AC-CIRUNNER-012: Владелец AC - T-CI-000.
 - AC-INFRA-014: Общий критерий лимитов памяти профиля test. Отдельный функциональный AC у задач демо A, B и C в бэклоге не указан.

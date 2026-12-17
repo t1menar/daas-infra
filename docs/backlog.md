@@ -146,10 +146,10 @@ AC: AC-MCP-011
 | T-CORE-011 | [#22](https://github.com/t1menar/daas-infra/issues/22) | Диспетчер outbox | daas-core | 5 | T2 | done | https://github.com/t1menar/daas-core/pull/8 | 85a610263ba2c0e6659865ffbb10feb08af026a4 |
 | T-AN-005 | [#23](https://github.com/t1menar/daas-infra/issues/23) | Tree-sitter экстракторы | daas-analyzer | 5 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/6 | e505af396abfbc5cded83b1a60b172dc2a1ade17 |
 | T-AN-006 | [#24](https://github.com/t1menar/daas-infra/issues/24) | Чекпоинты шагов | daas-analyzer | 5 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/7 | ba67bebaf3f328fb5a014ee4e8e2dfa4a3e7725a |
-| T-AN-007 | [#25](https://github.com/t1menar/daas-infra/issues/25) | Шаг project_map | daas-analyzer | 6 | T2 | open | | |
-| T-CORE-007 | [#26](https://github.com/t1menar/daas-infra/issues/26) | Чтение разделов | daas-core | 6 | T3 | open | | |
-| T-CORE-006 | [#27](https://github.com/t1menar/daas-infra/issues/27) | Чтение паспорта | daas-core | 6 | T3 | open | | |
-| T-FE-002 | [#28](https://github.com/t1menar/daas-infra/issues/28) | Селектор и форма тенанта | daas-frontend | 6 | T3 | open | | |
+| T-AN-007 | [#25](https://github.com/t1menar/daas-infra/issues/25) | Шаг project_map | daas-analyzer | 6 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/8 | 193967980efc6c0b4561cf8f70c8e0a15c0accba |
+| T-CORE-007 | [#26](https://github.com/t1menar/daas-infra/issues/26) | Чтение разделов | daas-core | 6 | T3 | done | https://github.com/t1menar/daas-core/pull/10 | e9c24a0fcbbcc1b65fe4a8575f0509678ae79da6 |
+| T-CORE-006 | [#27](https://github.com/t1menar/daas-infra/issues/27) | Чтение паспорта | daas-core | 6 | T3 | done | https://github.com/t1menar/daas-core/pull/9 | 1c907dd19e7a47cd56cf86217cdc9b015db35fd5 |
+| T-FE-002 | [#28](https://github.com/t1menar/daas-infra/issues/28) | Селектор и форма тенанта | daas-frontend | 6 | T3 | done | https://github.com/t1menar/daas-frontend/pull/3 | 0ad56c2068450a7d6e33309d90bc1b84467f2292 |
 | T-AN-008 | [#29](https://github.com/t1menar/daas-infra/issues/29) | Шаг modules | daas-analyzer | 7 | T2 | open | | |
 | T-AN-009 | [#30](https://github.com/t1menar/daas-infra/issues/30) | Шаг api | daas-analyzer | 7 | T2 | open | | |
 | T-CORE-008 | [#31](https://github.com/t1menar/daas-infra/issues/31) | Сборка графа | daas-core | 7 | T2 | open | | |

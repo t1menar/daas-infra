@@ -1,5 +1,5 @@
 # Матрица AC тега spec-v1.1. Нормативный файл для scripts/check_traceability.py.
-# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. Читать удобнее docs/testing/traceability.md.
+# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. Читать удобнее docs/testing/traceability.md.
 # Тег spec-v1.1 ещё не поставлен. spec_commit записывается коммитом тега, когда тег появится.
 spec_tag: spec-v1.1
 ac_count: 208
@@ -180,7 +180,8 @@ items:
   test_path: tests/integration/core/test_ac_core_012.py
   data: сервис с обоими типами ссылок
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/9, sha мёрджа 1c907dd19e7a47cd56cf86217cdc9b015db35fd5."
 - ac_id: AC-CORE-013
   summary: GET раздела overview отдаёт текущее тело, список версий идёт от новой к старой
   source: docs/acceptance/core.md
@@ -194,7 +195,8 @@ items:
   test_path: tests/integration/core/test_ac_core_013.py
   data: раздел overview и две версии
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/10, sha мёрджа e9c24a0fcbbcc1b65fe4a8575f0509678ae79da6."
 - ac_id: AC-CORE-014
   summary: HTTP и gRPC в обе стороны дают одну линию bidirectional, бейджи равны числу интеграций
   source: docs/acceptance/core.md
@@ -576,7 +578,8 @@ items:
   test_path: tests/integration/core/test_ac_core_040.py
   data: manual- и auto-группа, непустой target_branch
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/9, sha мёрджа 1c907dd19e7a47cd56cf86217cdc9b015db35fd5."
 - ac_id: AC-CORE-041
   summary: clear_deploy_token снимает токен, DELETE тенанта даёт 204 и следующий GET 404
   source: docs/acceptance/core.md
@@ -1481,7 +1484,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_037.py
   data: пустой паспорт и ответ project_map
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/8, sha мёрджа 193967980efc6c0b4561cf8f70c8e0a15c0accba."
 - ac_id: AC-ANALYZER-038
   summary: После рестарта шаг modules с тем же input_hash снова не вызывает LLM
   source: docs/acceptance/analyzer.md
@@ -1678,7 +1682,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-001.spec.ts
   data: API с двумя тенантами
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/3, sha мёрджа 0ad56c2068450a7d6e33309d90bc1b84467f2292."
 - ac_id: AC-FRONTEND-002
   summary: Форма тенанта шлёт POST /api/v1/tenants и после успеха не оставляет пароль токена в DOM
   source: docs/acceptance/frontend.md
@@ -1692,7 +1697,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-002.spec.ts
   data: форма создания тенанта
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/3, sha мёрджа 0ad56c2068450a7d6e33309d90bc1b84467f2292."
 - ac_id: AC-FRONTEND-003
   summary: Форма сервиса шлёт target_branch, links и log_groups, пустая ветка уходит пустой строкой
   source: docs/acceptance/frontend.md
@@ -2007,7 +2013,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-024.spec.ts
   data: ответ API 409 на имя тенанта
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/3, sha мёрджа 0ad56c2068450a7d6e33309d90bc1b84467f2292."
 - ac_id: AC-FRONTEND-025
   summary: Экран тенанта шлёт PATCH с новым токеном, PATCH с clear_deploy_token и DELETE
   source: docs/acceptance/frontend.md
