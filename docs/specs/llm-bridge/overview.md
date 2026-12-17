@@ -15,7 +15,7 @@ mocks/llm-bridge/
   README.md
 ```
 
-Слои: HTTP handler в `app.py` вызывает use case очереди. Очередь не знает про FastAPI или stdlib-сервер. Проверка схемы вызывает `jsonschema` Draft 2020-12.
+HTTP-процесс - FastAPI и uvicorn. Слой очереди в `queue.py` не импортирует FastAPI. Проверка схемы вызывает `jsonschema` Draft 2020-12.
 
 Покрытие тестами: все ветки приёма ответа (файл, HTTP, конфликт, просрочка, плохая схема) без порога 80%, потому что это мок infra. Тесты обязаны закрывать AC-INFRA-007 .. AC-INFRA-010.
 

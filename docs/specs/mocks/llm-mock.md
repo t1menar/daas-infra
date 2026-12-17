@@ -1,6 +1,6 @@
 # llm-mock
 
-Каталог `daas-infra/mocks/llm-mock`. Решение: [../../adr/0024-llm-provider-mock.md](../../adr/0024-llm-provider-mock.md).
+Каталог `daas-infra/mocks/llm-mock`. HTTP-процесс - FastAPI и uvicorn. Решение: [../../adr/0024-llm-provider-mock.md](../../adr/0024-llm-provider-mock.md).
 
 ```text
 mocks/llm-mock/

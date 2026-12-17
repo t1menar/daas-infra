@@ -51,4 +51,4 @@ OpenAPI: [../../contracts/openapi/llm-bridge.yaml](../../contracts/openapi/llm-b
 
 `POST /bridge/answer/{id}` с телом `{"content":"<json-строка>"}` пишет тот же outbox, что и файл.
 
-Оба способа можно смешивать. Второй валидный источник получает ответ идемпотентности или конфликт.
+Файл и HTTP пишут один и тот же outbox. Повтор с тем же content получает 200 и `idempotent_replay=true`. Другой content получает 409 `BRIDGE_ANSWER_CONFLICT`.

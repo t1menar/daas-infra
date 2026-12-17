@@ -1,6 +1,6 @@
 # Эмулятор CI
 
-Каталог `daas-infra/mocks/ci-emulator`. Решение: [../../adr/0029-ci-emulator-in-infra.md](../../adr/0029-ci-emulator-in-infra.md).
+Каталог `daas-infra/mocks/ci-emulator`. HTTP-процесс - FastAPI и uvicorn. Решение: [../../adr/0029-ci-emulator-in-infra.md](../../adr/0029-ci-emulator-in-infra.md).
 
 ```text
 mocks/ci-emulator/

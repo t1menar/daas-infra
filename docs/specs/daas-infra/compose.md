@@ -13,12 +13,18 @@
 
 Postgres init-скрипт `deploy/postgres-init.sh` создаёт роли `daas_migrator`, `daas_core`, `daas_analyzer` с паролями из env `DAAS_ROLE_PASSWORD` (один пароль на три роли на локальном стенде, плейсхолдер `change-me`). Скрипт не хранит пароль в репозитории: читает окружение контейнера.
 
-Healthcheck:
+Healthcheck, команды ровно такие, интервал 5 с, timeout 3 с, retries 20:
 
-- postgres: `pg_isready -U daas`
-- qdrant: `GET /readyz` или TCP 6333
+- postgres: `pg_isready -U daas -d daas`
+- qdrant: bash в образе `qdrant/qdrant:v1.12.5` делает HTTP GET `http://127.0.0.1:6333/readyz` и считает успехом строку `200 OK`. TCP без HTTP не используется.
 - rabbitmq: `rabbitmq-diagnostics -q ping`
-- nginx: `GET /healthz`
+- nginx: `wget -q -O - http://127.0.0.1/healthz` в образе `nginx:1.27-alpine`
+
+Команда qdrant:
+
+```yaml
+test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /readyz HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+```
 
 Зависимости приложений используют `condition: service_healthy`.
 

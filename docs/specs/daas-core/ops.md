@@ -35,6 +35,6 @@
 
 ## Устаревание
 
-Колонку `staleness` пишет analyzer, не ops. Core только отдаёт её в паспорте и в узле графа (`stale=true` при `staleness=stale`).
+Правило колонок: [ADR-0020](../../adr/0020-archived-and-last-commit.md). Analyzer пишет их при подготовке git. Тот же расчёт повторяет reaper в каждом своём цикле и ставит `graph_node.stale` узла сервиса равным (`staleness=stale`). GET паспорта порог не вычисляет.
 
 AC: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-022, AC-CORE-026, AC-CORE-027.

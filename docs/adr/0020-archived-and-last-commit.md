@@ -16,26 +16,35 @@
 1. `git ls-remote` по целевой ветке даёт sha.
 2. После shallow clone `git log -1 --format=%cI <branch>` даёт `last_commit_at`.
 3. Если ls-remote не вернул ветку, job падает с `GIT_BRANCH_NOT_FOUND`, дата не выдумывается.
+4. Путь archived номер 1 отменяет шаг 2: `last_commit_at` берётся из `daas-meta.json`.
 
-Признак archived:
+Признак archived, ровно один из четырёх путей:
 
-1. Если хост `github.com` и путь вида `/{owner}/{repo}`, analyzer вызывает `GET https://api.github.com/repos/{owner}/{repo}`. Поле `archived` пишется в `service.archived`, `archived_known=true`. Без токена запрос анонимный. Ответ 403 или 404 не роняет init: `archived=false`, `archived_known=false`.
-2. Если хост похож на GitLab (`gitlab.com` или путь содержит `/api/v4` не используется; хост не github), analyzer вызывает `GET {scheme}://{host}/api/v4/projects/{url-encoded-path}` с токеном тенанта или `DAAS_GIT_DEPLOY_TOKEN`, если он есть. Поле `archived` обрабатывается так же. Нет токена или ошибка HTTP: `archived_known=false`, init не падает.
-3. Иных провайдеров нет. Для них `archived_known=false`.
+1. Схема `repo_url` равна `file` или хост равен `demo.local`, и в корне клона есть `daas-meta.json`. Поля `archived` и `last_commit_at` берутся из файла, HTTP к API хостинга нет. Если `archived` в файле boolean, `archived_known=true`. Если ключа нет, `archived=false` и `archived_known=false`.
+2. Хост ровно `github.com` и путь `/{owner}/{repo}`. Analyzer вызывает `GET https://api.github.com/repos/{owner}/{repo}` без токена. Ответ 200: `service.archived` равен полю `archived`, `archived_known=true`. Иной ответ: `archived=false`, `archived_known=false`, init не падает.
+3. Хост ровно `gitlab.com`. Analyzer вызывает `GET https://gitlab.com/api/v4/projects/{url-encoded-path}` с заголовком `PRIVATE-TOKEN`, если есть токен тенанта или `DAAS_GIT_DEPLOY_TOKEN`. Ответ 200 обрабатывается как у GitHub. Нет токена или ответ не 200: `archived=false`, `archived_known=false`, init не падает.
+4. Любой другой хост. HTTP за archived не выполняется: `archived=false`, `archived_known=false`.
 
-Эмулятор и демо не ходят в интернет за этим признаком, если в корне репозитория есть `daas-meta.json`:
+Файл `daas-meta.json` читается только на пути 1. В целевых репозиториях GitHub и GitLab его нет. Пример:
 
 ```json
 {"archived": false, "last_commit_at": "2026-12-01T00:00:00Z"}
 ```
 
-Если файл есть, его поля заменяют и API, и `git log` для этих двух значений. В проде целевых сервисов этого файла нет. Его читает только analyzer, когда `repo_url` указывает на локальный путь `file://` или на хост `demo.local`.
+Если файл подменил дату, `git log` для `last_commit_at` не используется.
 
-Порог устаревания: `DAAS_STALE_AFTER_DAYS` по умолчанию 90. `staleness=stale`, если `archived` и `archived_known`, либо если `last_commit_at` старше порога. Причина: `archived` или `no_commits`.
+Порог: `DAAS_STALE_AFTER_DAYS`, по умолчанию 90. Значение пишется в колонки, GET его не вычисляет.
+
+- `archived=true` и `archived_known=true`: `staleness=stale`, `staleness_reason=archived`, даже если коммит свежий.
+- Иначе, если `last_commit_at` задан и старше порога: `staleness=stale`, `staleness_reason=no_commits`.
+- Иначе: `staleness=fresh`, `staleness_reason` пустой.
+
+Analyzer пишет эти колонки в конце подготовки git. Reaper core повторяет то же правило каждый свой цикл и выставляет `graph_node.stale` узла сервиса в true только при `staleness=stale`. Так узел приглушается и без нового коммита.
 
 ## Альтернативы
 
 - Считать archived только через API и падать без него. Локальный стенд без GitHub тогда не инициализируется.
+- Считать GitLab-ом любой хост кроме github.com. Корпоративный Gitea получил бы чужой API и ложный archived.
 - Не показывать устаревание, пока нет API. Теряется требование приглушать старые репозитории, хотя дата коммита известна из git.
 
 ## Обоснование

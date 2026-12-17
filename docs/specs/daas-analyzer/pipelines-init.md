@@ -37,7 +37,7 @@
 - `project_map` обновляет description, если оно было пустым, и stack (delete auto stack отсутствует: stack переписывается целиком, он всегда auto);
 - `modules` не имеют отдельной таблицы: JSON чекпоинта достаточен, в паспорт не дублируется;
 - `api` пишет `api_operation` и сырой текст контракта в `api_contract`, если файл распарсился;
-- `integrations` пишет fingerprints, databases, brokers, key_env auto, integrations с `confidence` из `confidence_hint` (резолвер может понизить или оставить);
+- `integrations` пишет fingerprints, databases, brokers, key_env auto и integrations. `confidence` берётся из `confidence_hint` ответа. Резолвер затем применяет таблицу [ADR-0030](../../adr/0030-confidence-ui-mapping.md) и не поднимает `low` до `high` только из-за того, что цель нашлась;
 - `documentation` пишет разделы и версии `source=init`, проверяет кириллицу и файлы, см. [errors.md](errors.md);
 - `chunks` режет текст по [../../adr/0032-chunk-step-offsets.md](../../adr/0032-chunk-step-offsets.md) и пишет `doc_chunk` плюс outbox `job.index`.
 

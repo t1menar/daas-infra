@@ -13,7 +13,7 @@
 
 `DAAS_LLM_PROVIDER` принимает `real`, `mock`, `bridge`. Дефолт `mock`.
 
-Эмулятор - процесс `mocks/llm-mock` в `daas-infra`, образ в профиле compose `test`. Контракт: `POST /v1/chat/completions` и `POST /v1/embeddings`, разбор заголовков как у OpenAI.
+Эмулятор - процесс `mocks/llm-mock` в `daas-infra`, образ в профиле compose `test`. HTTP-процесс моков `llm-mock`, `llm-bridge` и `ci-emulator` один и тот же: FastAPI и uvicorn. Другой фреймворк не подставляется. Контракт llm-mock: `POST /v1/chat/completions` и `POST /v1/embeddings`, разбор заголовков как у OpenAI.
 
 Выбор фикстуры chat:
 

@@ -12,7 +12,7 @@
 ## Решение
 
 - CLI и образ, которые встанут в настоящий `.gitlab-ci.yml` и в GitHub Actions, - репозиторий `daas-ci-runner`.
-- HTTP-эмулятор, который на стенде изображает job без GitLab, - `daas-infra/mocks/ci-emulator`.
+- HTTP-эмулятор, который на стенде изображает job без GitLab, - `daas-infra/mocks/ci-emulator`. Процесс - FastAPI и uvicorn.
 
 Оба отправляют один и тот же запрос `POST /api/v1/ci/services/{id}/updates`. Эмулятор не импортирует код CLI: контракт общий, дублирование тела запроса закрыто примером OpenAPI. Эмулятор принимает `POST /emulate/push` и пересылает поля в core.
 

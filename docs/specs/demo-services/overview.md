@@ -1,6 +1,6 @@
 # Демо-сервисы A, B и C
 
-Каталог `daas-infra/demo-services`. Это маленькие репозитории, которые анализатор клонирует по `file://` или по URL стенда `https://demo.local/...`. На профиле `test` они лежат на диске, core хранит `repo_url` вида `file:///demo/a-checkout`.
+Каталог `daas-infra/demo-services`. На профиле `test` core хранит ровно такие `repo_url`: `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`. Хост `demo.local` в этом профиле не используется.
 
 Ожидаемый граф после инициализации:
 
