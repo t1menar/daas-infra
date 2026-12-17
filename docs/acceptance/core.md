@@ -178,7 +178,7 @@ Then stub заменён, событие resolver.stub.replaced записано
 Given DAAS_PROFILE=test, DAAS_CLOCK_NOW на 91 день позже last_commit_at, archived=false и staleness=fresh
 When reaper сделал один цикл
 Then staleness=stale, staleness_reason=no_commits, и GET passport возвращает эти два поля
-Given archived=true и archived_known=true, DAAS_CLOCK_NOW на 1 день позже last_commit_at
+Given DAAS_PROFILE=test, archived=true и archived_known=true, DAAS_CLOCK_NOW на 1 день позже last_commit_at
 When reaper сделал один цикл
 Then staleness=stale и staleness_reason=archived
 Given DAAS_PROFILE не равен test и DAAS_CLOCK_NOW задан

@@ -523,6 +523,7 @@ tasks:
   - AC-ANALYZER-031
   - AC-ANALYZER-034
   - AC-ANALYZER-036
+  - AC-ANALYZER-052
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены

@@ -313,3 +313,9 @@ When analyzer обрабатывает ответ
 Then clone не начат, env-токен не использован, job status=queued, error_code=GIT_CREDENTIAL, attempt равен 2
 Given core ответил 404
 Then clone не начат, job status=failed, error_code=GIT_CREDENTIAL, attempt не вырос
+
+### AC-ANALYZER-052
+
+Given скрипт мока для одной схемы отдаёт schema_fail на 4 вызова role ANALYSIS и на 4 вызова role FALLBACK
+When шаг этой схемы выполняется
+Then job_step failed с кодом LLM_SCHEMA, в журнале ровно 8 вызовов: 4 ANALYSIS и 4 FALLBACK
