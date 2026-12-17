@@ -40,7 +40,7 @@ jobs:
           remote_status=0
           git ls-remote --exit-code --tags origin refs/tags/spec-v1.1 >/dev/null || remote_status=$?
           if [ "$remote_status" -eq 0 ]; then
-            git fetch origin tag spec-v1.1
+            git fetch --force origin +refs/tags/spec-v1.1:refs/tags/spec-v1.1
           elif [ "$remote_status" -eq 2 ]; then
             echo "тег spec-v1.1 на origin нет, сверка пойдёт по рабочему дереву"
           else
