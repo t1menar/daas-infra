@@ -51,4 +51,23 @@ Workflow `.github/workflows/docs.yml`:
 7. `python3 scripts/check_fixture_refs.py` сверяет пути фикстур с файлами `demo-services`. `scripts/init-demo-repos.sh` во временном каталоге даёт те же sha, что `docs/specs/demo-services/init-shas.txt`.
 8. `python3 scripts/check_traceability.py` (проверка трассировки AC к задачам и тегу спеки; тег берётся из git).
 
+Шаг CI сначала спрашивает origin, есть ли тег `spec-v1.1`: `git ls-remote --exit-code --tags origin refs/tags/spec-v1.1`. Код 2 значит, что тега на origin нет: fetch не делается, скрипт сверяет рабочее дерево и печатает предупреждение. Код 0 значит, что тег есть, и шаг выполняет `git fetch origin tag spec-v1.1` без `--depth 1`. Другой код ls-remote и ошибка fetch роняют шаг. Сбой получения тега нельзя принимать за его отсутствие.
+
+Предупреждения `check_traceability.py`, код выхода 0:
+
+- локального тега `spec-v1.1` нет, `docs/acceptance` сверены с рабочим деревом;
+- тег есть, а поля `spec_commit` в матрице нет: `docs/acceptance` всё равно сверены с тегом;
+- AC из `BACKLOG_DEFERRED` (сейчас `AC-CIRUNNER-012`) нет в `backlog.yaml`. Константу убрать, когда Разработчик добавит этот AC в `T-CI-000`.
+
+Ошибки `check_traceability.py`, код выхода 1:
+
+- git не смог прочитать тег, который в репозитории есть;
+- `spec_commit` задан и не совпадает с коммитом тега;
+- `docs/acceptance` расходится с тегом;
+- число AC не 208 или состав модулей не совпал: CORE 67, ANALYZER 50, FRONTEND 34, CIRUNNER 12, MCP 11, INFRA 20, E2E 14. Строки «изъят» без заголовка `###` в число не входят;
+- идентификатор есть только в приёмке или только в матрице;
+- задача бэклога не совпала со строкой матрицы, кроме предупреждения `BACKLOG_DEFERRED`;
+- `traceability.md` разошёлся с yaml;
+- `spec_tag` не `spec-v1.1`.
+
 Локальный запуск тот же: `python3 scripts/check_docs.py` и `python3 scripts/check_traceability.py`.

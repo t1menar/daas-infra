@@ -5,7 +5,9 @@
 если текст docs/acceptance разошёлся с тегом, если задача бэклога не совпала
 со строкой, или если traceability.md разошёлся с yaml.
 Если тега spec-v1.1 нет, приёмка читается из рабочего дерева и печатается
-предупреждение. AC-CIRUNNER-012 без строки в backlog.yaml тоже предупреждение.
+предупреждение. Если тег есть, а spec_commit в матрице нет, это тоже
+предупреждение, и приёмка сверяется с тегом. Несовпадение заданного spec_commit
+с тегом - ошибка. AC-CIRUNNER-012 без строки в backlog.yaml - предупреждение.
 """
 
 from __future__ import annotations
@@ -21,7 +23,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TAG = "spec-v1.1"
 EXPECTED_TOTAL = 208
-# Пока Разработчик не допишет backlog.yaml, отсутствие этого AC - предупреждение.
+# Убрать, когда Разработчик добавит AC-CIRUNNER-012 в T-CI-000 в backlog.yaml.
 BACKLOG_DEFERRED = {"AC-CIRUNNER-012"}
 YAML_PATH = ROOT / "docs" / "testing" / "traceability.yaml"
 MD_PATH = ROOT / "docs" / "testing" / "traceability.md"
@@ -113,12 +115,23 @@ def fail_git(proc: subprocess.CompletedProcess[str], errors: list[str], what: st
     return True
 
 
-def tag_commit(warnings: list[str]) -> tuple[str, bool]:
-    proc = run_git(["rev-parse", "--verify", "--quiet", f"{TAG}^{{commit}}"])
-    if proc.returncode != 0:
+def tag_state(errors: list[str], warnings: list[str]) -> tuple[str, bool]:
+    """Коммит локального тега.
+
+    Код 1 у show-ref значит, что тега нет: предупреждение и сверка с рабочим деревом.
+    Другой ненулевой код - ошибка git, её нельзя принимать за отсутствие тега.
+    """
+    listed = run_git(["show-ref", "--verify", "--quiet", f"refs/tags/{TAG}"])
+    if listed.returncode == 1:
         warnings.append(
             f"тег {TAG} не найден в репозитории, docs/acceptance сверены с рабочим деревом"
         )
+        return "", False
+    if listed.returncode != 0:
+        fail_git(listed, errors, f"не проверен тег {TAG}")
+        return "", False
+    proc = run_git(["rev-parse", "--verify", f"{TAG}^{{commit}}"])
+    if fail_git(proc, errors, f"тег {TAG} есть, но его коммит не прочитан"):
         return "", False
     return proc.stdout.strip(), True
 
@@ -282,8 +295,15 @@ def check_items(
 ) -> list[dict[str, object]]:
     if document.get("spec_tag") != TAG:
         errors.append(f"spec_tag {document.get('spec_tag')}, ожидается {TAG}")
-    if commit and document.get("spec_commit") != commit:
-        errors.append(f"spec_commit {document.get('spec_commit')}, тег указывает на {commit}")
+    if commit:
+        spec_commit = document.get("spec_commit")
+        if "spec_commit" not in document or spec_commit is None or spec_commit == "":
+            warnings.append(
+                f"тег {TAG} есть, поле spec_commit в матрице отсутствует, "
+                "docs/acceptance сверены с тегом"
+            )
+        elif spec_commit != commit:
+            errors.append(f"spec_commit {spec_commit}, тег указывает на {commit}")
     raw_items = document.get("items")
     if not isinstance(raw_items, list):
         errors.append("в матрице нет списка items")
@@ -635,10 +655,10 @@ def check_summary_tables(text: str, items: list[dict[str, object]], errors: list
         errors.append("таблица стендов в markdown не совпала с yaml")
 
 
-def collect() -> tuple[list[str], list[str]]:
+def collect() -> tuple[list[str], list[str], str, bool]:
     errors: list[str] = []
     warnings: list[str] = []
-    commit, from_tag = tag_commit(warnings)
+    commit, from_tag = tag_state(errors, warnings)
     tag_ids = acceptance_ids(errors, from_tag)
     if from_tag:
         acceptance_drift(errors)
@@ -649,18 +669,17 @@ def collect() -> tuple[list[str], list[str]]:
         items = check_items(document, tag_ids, backlog, commit, errors, warnings)
     if items:
         check_markdown(items, errors)
-    return errors, warnings
+    return errors, warnings, commit, from_tag
 
 
 def main() -> int:
-    errors, warnings = collect()
+    errors, warnings, commit, from_tag = collect()
     for warning in warnings:
         print(f"предупреждение: {warning}")
     if errors:
         print("\n".join(errors))
         return 1
     print("check_traceability: ok")
-    commit, from_tag = tag_commit([])
     if from_tag:
         print(f"tag {TAG} {commit}")
     else:

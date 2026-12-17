@@ -1215,7 +1215,7 @@ items:
   data: код analyzer, пара к тесту AC-CORE-055
   llm_mode: none
   status: planned
-  notes: Исполняемый повтор reaper описан в AC-CORE-055. Этот тест проверяет только отсутствие своего reaper у analyzer.
+  notes: Исполняемый повтор reaper описан в AC-CORE-055. Сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm.
 - ac_id: AC-ANALYZER-019
   summary: Диагност сохраняет diagnose_report из примера и не меняет body_md разделов
   source: docs/acceptance/analyzer.md
@@ -2307,7 +2307,7 @@ items:
   llm_mode: none
   status: planned
 - ac_id: AC-CIRUNNER-012
-  summary: В workflow CI daas-ci-runner есть шаги lint, unit-тестов с порогом покрытия 80 процентов и сборки образа linux/amd64 и linux/arm64
+  summary: В workflow CI daas-ci-runner есть job lint, job unit с порогом 80% statements пакетов internal и job сборки образа linux/amd64 и linux/arm64
   source: docs/acceptance/ci-runner.md
   tasks:
   - id: T-CI-000

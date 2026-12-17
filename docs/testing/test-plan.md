@@ -36,7 +36,7 @@ Unit-тесты сервиса остаются в его репозитории
 
 Состав: CORE 67, ANALYZER 50, FRONTEND 34, CIRUNNER 12, MCP 11, INFRA 20, E2E 14. Строки «изъят» в число не входят.
 
-Тег `spec-v1.0` остаётся на коммите `95d3278ab1b2dfa1509241699e6b233b986696ac`. Тег `spec-v1.1` ещё не поставлен. Пока его нет, `scripts/check_traceability.py` сверяет `docs/acceptance` с рабочим деревом и печатает предупреждение. После появления тега та же команда читает каталог с тега и падает, если рабочее дерево разошлось с тегом или в матрице дырка. Номера задач в матрице взяты из `backlog.yaml` (issues #3-#78). AC-CIRUNNER-012 в бэклоге появится правкой Разработчика: до этого расхождение с `backlog.yaml` - предупреждение, не ошибка.
+Тег `spec-v1.0` остаётся на коммите `95d3278ab1b2dfa1509241699e6b233b986696ac`. Тег `spec-v1.1` ещё не поставлен. Пока локального тега нет, `scripts/check_traceability.py` сверяет `docs/acceptance` с рабочим деревом и печатает предупреждение. Если тег есть, а `spec_commit` в матрице нет, команда предупреждает и всё равно сверяет приёмку с тегом. Заданный `spec_commit`, который не совпал с тегом, и расхождение приёмки с тегом - ошибки. Полный список предупреждений и ошибок: [ci.md](../ci.md). Номера задач в матрице взяты из `backlog.yaml` (issues #3-#78). AC-CIRUNNER-012 в бэклоге появится правкой Разработчика: до этого расхождение с `backlog.yaml` - предупреждение, не ошибка.
 
 Нумерация AC не сплошная. Пропуски помечены строками без заголовка `###` и не переиспользуются: AC-ANALYZER-039, AC-ANALYZER-045, AC-FRONTEND-032, AC-INFRA-015, AC-INFRA-017. В матрице только критерии с заголовком. Выдуманных критериев нет.
 
@@ -169,7 +169,7 @@ checkout в shop вызывает billing в payments. `GET /api/v1/graph` пр�
 
 Документация checkout уже построена на commit A. Тест делает commit B, шлёт sha через `POST /emulate/push` (AC-INFRA-011). Job update завершается не позже 60 с, slug `overview` меняется, last documented sha равен `git rev-parse` commit B (AC-E2E-005). Несжатый diff меньше 524288 байт и файлов меньше 80, иначе это уже полный реанализ (AC-CORE-009).
 
-Рядом живут контрактные шаги раннера: порядок GET сервиса и last-documented-sha (AC-CIRUNNER-001), тело с `diff_gzip_base64` (AC-CIRUNNER-002), чужая ветка без POST (AC-CIRUNNER-003, AC-CIRUNNER-007), код выхода, если core не готов (AC-CIRUNNER-005, AC-CIRUNNER-008). Workflow CI раннера (AC-CIRUNNER-012) содержит lint, unit-тесты с порогом покрытия 80 процентов и сборку образа linux/amd64 и linux/arm64. Владелец критерия - T-CI-000.
+Рядом живут контрактные шаги раннера: порядок GET сервиса и last-documented-sha (AC-CIRUNNER-001), тело с `diff_gzip_base64` (AC-CIRUNNER-002), чужая ветка без POST (AC-CIRUNNER-003, AC-CIRUNNER-007), код выхода, если core не готов (AC-CIRUNNER-005, AC-CIRUNNER-008). Workflow CI раннера (AC-CIRUNNER-012) содержит job lint, job unit с порогом 80% statements пакетов internal и job сборки образа linux/amd64 и linux/arm64. Владелец критерия - T-CI-000.
 
 ### Батчинг частых коммитов
 
@@ -296,7 +296,7 @@ tests/
 
 Файл приёмки и репозиторий задачи иногда расходятся. AC-CORE-062 (узел database после шага integrations) записан на T-AN-010 в daas-analyzer. AC-INFRA-022 (safe.directory при clone) записан на T-AN-004 в daas-analyzer. Канонический путь теста всё равно в этом репозитории, в колонке «Файл».
 
-Статусы строки: `planned`, `ready`, `passed`, `failed`, `blocked`, `skipped`. Этот план ставит всем `planned`: файла теста ещё нет. `skipped` не годится для релиза. AC-ANALYZER-018 не пропускают: у него сторожевой тест «в analyzer нет своего reaper», а повтор зависшего job доказывает AC-CORE-055.
+Статусы строки: `planned`, `ready`, `passed`, `failed`, `blocked`, `skipped`. Этот план ставит всем `planned`: файла теста ещё нет. `skipped` не годится для релиза. AC-ANALYZER-018 не пропускают: сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm. Повтор зависшего job доказывает AC-CORE-055.
 
 ## 12. Запуск
 
@@ -309,7 +309,7 @@ bash scripts/init-demo-repos.sh
 docker compose -p daas --profile test up -d
 ```
 
-`check_traceability.py` ходит в git за тегом `spec-v1.1`. Если тега нет, команда сверяет рабочее дерево и печатает предупреждение. Когда тег уже есть на origin: `git fetch origin tag spec-v1.1`.
+`check_traceability.py` читает локальный тег `spec-v1.1`. Если тега нет, команда сверяет рабочее дерево и печатает предупреждение. Если тег есть, а `spec_commit` нет, команда предупреждает и сверяет приёмку с тегом. Шаг CI отличает отсутствие тега на origin от сбоя fetch: сбой роняет job. Правила: [ci.md](../ci.md).
 
 Локально, когда появятся тесты:
 
@@ -324,7 +324,7 @@ pytest tests/load/e2e/test_ac_e2e_009.py
 
 Переменные mass-прогона: `DAAS_LLM_PROVIDER=mock`, `DAAS_PROFILE=test`, `COMPOSE_PROJECT_NAME=daas`. Для AC-E2E-014: `DAAS_LLM_PROVIDER=real` и `DAAS_LLM_API_KEY` в окружении процесса. Команда запуска ключ в аргументах не содержит.
 
-CI сейчас. В job `contracts` файла `.github/workflows/docs.yml` шаг после установки зависимостей забирает тег `spec-v1.1`, если он есть, и запускает `python3 scripts/check_traceability.py`. Отсутствие тега этот шаг не роняет. Отдельный job не заводится: пустой `tests/` ронял бы pytest кодом «тестов нет».
+CI сейчас. В job `contracts` файла `.github/workflows/docs.yml` шаг после установки зависимостей спрашивает origin о теге `spec-v1.1`. Если тег есть, шаг делает `git fetch origin tag spec-v1.1` и запускает `python3 scripts/check_traceability.py`. Отсутствие тега этот шаг не роняет. Ошибка ls-remote или fetch роняет шаг. Отдельный job не заводится: пустой `tests/` ронял бы pytest кодом «тестов нет».
 
 CI, когда появится код тестов (это описание, не текущий workflow):
 

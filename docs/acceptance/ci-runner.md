@@ -70,4 +70,4 @@ Then в нём есть daas-ci-runner update и push в ветку из vars.DA
 
 Given репозиторий daas-ci-runner
 When смотрят workflow CI в .github/workflows
-Then есть шаги lint, unit-тестов с порогом покрытия 80 процентов и сборки образа linux/amd64 и linux/arm64
+Then есть job lint, job unit с порогом 80% statements пакетов internal и job сборки образа linux/amd64 и linux/arm64

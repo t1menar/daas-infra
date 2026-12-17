@@ -36,7 +36,17 @@ jobs:
           npm install --no-save @redocly/cli@1 @asyncapi/cli@2 mermaid@11 jsdom@25
       - name: Traceability spec-v1.1
         run: |
-          git fetch --depth 1 origin tag spec-v1.1 || true
+          set -eu
+          remote_status=0
+          git ls-remote --exit-code --tags origin refs/tags/spec-v1.1 >/dev/null || remote_status=$?
+          if [ "$remote_status" -eq 0 ]; then
+            git fetch origin tag spec-v1.1
+          elif [ "$remote_status" -eq 2 ]; then
+            echo "тег spec-v1.1 на origin нет, сверка пойдёт по рабочему дереву"
+          else
+            echo "не удалось спросить origin о теге spec-v1.1, код ${remote_status}"
+            exit 1
+          fi
           python3 scripts/check_traceability.py
       - name: OpenAPI
         run: |
