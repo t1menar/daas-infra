@@ -751,9 +751,9 @@ tasks:
   body: 'Шаг пишет стек и описание, если описание было пустым. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/8"
+  sha: "193967980efc6c0b4561cf8f70c8e0a15c0accba"
   issue: 25
 - id: T-CORE-007
   title: Чтение разделов
@@ -781,9 +781,9 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Список, тело и версии раздела. Объём задачи не урезать. model_tier это класс
     работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/10"
+  sha: "e9c24a0fcbbcc1b65fe4a8575f0509678ae79da6"
   issue: 26
 - id: T-CORE-006
   title: Чтение паспорта
@@ -813,9 +813,9 @@ tasks:
   body: 'Паспорт собирает manual и auto без значений env. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/9"
+  sha: "1c907dd19e7a47cd56cf86217cdc9b015db35fd5"
   issue: 27
 - id: T-FE-002
   title: Селектор и форма тенанта
@@ -846,9 +846,9 @@ tasks:
   body: 'Селектор пишет localStorage, форма создаёт тенант. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/3"
+  sha: "0ad56c2068450a7d6e33309d90bc1b84467f2292"
   issue: 28
 - id: T-AN-008
   title: Шаг modules
