@@ -5,7 +5,7 @@ Cloud agent пишет сюда файл `<TASK-ID>.md` и не правит bac
 ```markdown
 # T-CORE-001
 - status: open
-- spec: spec-v1.0
+- spec: spec-v1.1
 - pr: https://github.com/...
 - sha:
 - ac: AC-CORE-001

@@ -49,5 +49,6 @@ Workflow `.github/workflows/docs.yml`:
 5. `python3 scripts/check_docs.py` проверяет Mermaid, относительные ссылки, длинные тире, маркеры незавершённости и шаблоны секретов.
 6. `python3 scripts/render_backlog.py --check` сверяет `docs/backlog.md` с результатом сборки из `docs/backlog.yaml`. Файл markdown руками не правят.
 7. `python3 scripts/check_fixture_refs.py` сверяет пути фикстур с файлами `demo-services`. `scripts/init-demo-repos.sh` во временном каталоге даёт те же sha, что `docs/specs/demo-services/init-shas.txt`.
+8. `python3 scripts/check_traceability.py` (проверка трассировки AC к задачам и тегу спеки; тег берётся из git).
 
-Локальный запуск тот же: `python3 scripts/check_docs.py`.
+Локальный запуск тот же: `python3 scripts/check_docs.py` и `python3 scripts/check_traceability.py`.

@@ -86,6 +86,8 @@ Given compose.yaml с профилем test
 When читают deploy.resources.limits.memory сервисов профиля
 Then llm-mock 128m, llm-bridge 128m, ci-emulator 64m, demo-a 64m, demo-b 64m, demo-c 64m
 
+AC-INFRA-015: изъят. Номер пропущен при нумерации, критерия с этим номером не было, номер не переиспользуется.
+
 ### AC-INFRA-016
 
 Given заголовок X-Daas-Fixture-Key=checkout и схема integrations
@@ -93,6 +95,8 @@ When POST /v1/chat/completions
 Then content взят из fixtures/checkout/integrations.json, а не из общего fixtures/integrations.json
 Given ключа нет в каталоге
 Then берётся общий файл схемы
+
+AC-INFRA-017: изъят. Номер пропущен при нумерации, критерия с этим номером не было, номер не переиспользуется.
 
 ### AC-INFRA-018
 

@@ -1,8 +1,8 @@
-# Матрица AC тега spec-v1.0. Нормативный файл для scripts/check_traceability.py.
+# Матрица AC тега spec-v1.1. Нормативный файл для scripts/check_traceability.py.
 # Статус planned: кода тестов ещё нет. Читать удобнее docs/testing/traceability.md.
-spec_tag: spec-v1.0
-spec_commit: 95d3278ab1b2dfa1509241699e6b233b986696ac
-ac_count: 207
+# Тег spec-v1.1 ещё не поставлен. spec_commit записывается коммитом тега, когда тег появится.
+spec_tag: spec-v1.1
+ac_count: 208
 policy:
   llm_bridge:
   - AC-ANALYZER-017
@@ -2306,6 +2306,21 @@ items:
   data: файл examples/github-actions.yml
   llm_mode: none
   status: planned
+- ac_id: AC-CIRUNNER-012
+  summary: В workflow CI daas-ci-runner есть шаги lint, unit-тестов с порогом покрытия 80 процентов и сборки образа linux/amd64 и linux/arm64
+  source: docs/acceptance/ci-runner.md
+  tasks:
+  - id: T-CI-000
+    issue: 7
+    repo: daas-ci-runner
+  level: contract
+  harness: static
+  test_id: T-CIRUNNER-012-01
+  test_path: tests/contract/ci-runner/test_ac_ci_runner_012.py
+  data: репозиторий daas-ci-runner, каталог .github/workflows
+  llm_mode: none
+  status: planned
+  notes: Владелец AC - T-CI-000. Пока критерия нет в backlog.yaml, расхождение с бэклогом предупреждает и не роняет проверку.
 - ac_id: AC-MCP-001
   summary: Клиент без заголовка Authorization открывает Streamable HTTP /mcp и получает ровно семь инструментов
   source: docs/acceptance/mcp.md
@@ -2968,24 +2983,24 @@ coverage:
     CORE: 67
     ANALYZER: 50
     FRONTEND: 34
-    CIRUNNER: 11
+    CIRUNNER: 12
     MCP: 11
     INFRA: 20
     E2E: 14
   levels:
-    contract: 12
+    contract: 13
     integration: 141
     e2e-api: 13
     e2e-ui: 36
     load: 3
     docs-quality: 2
   llm_modes:
-    none: 114
+    none: 115
     mock: 87
     bridge: 5
     real: 1
   harnesses:
-    static: 12
+    static: 13
     testcontainers: 111
     process: 18
     compose: 64
@@ -3013,7 +3028,7 @@ coverage:
       load: 0
       docs-quality: 0
     CIRUNNER:
-      contract: 2
+      contract: 3
       integration: 9
       e2e-api: 0
       e2e-ui: 0
@@ -3057,7 +3072,7 @@ coverage:
       bridge: 0
       real: 0
     CIRUNNER:
-      none: 11
+      none: 12
       mock: 0
       bridge: 0
       real: 0

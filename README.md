@@ -16,7 +16,8 @@ Documentation as a Service: локальный compose, моки, демо-се�
 - применение [docs/data/postgres-ddl.sql](docs/data/postgres-ddl.sql) на PostgreSQL 16;
 - Mermaid, относительные ссылки, длинные тире, маркеры незавершённости и шаблоны секретов;
 - сверку [docs/backlog.md](docs/backlog.md) со сборкой из yaml;
-- пути фикстур мока и sha демо-репозиториев.
+- пути фикстур мока и sha демо-репозиториев;
+- трассировку AC к задачам и тегу спеки: `python3 scripts/check_traceability.py`.
 
 Критерий [AC-INFRA-004](docs/acceptance/infra.md) закрывает проверка `.env`: в дереве репозитория нет файлов `.env`, кроме корневого `.env.example`, ключ `DAAS_LLM_API_KEY` пустой, пароли равны `change-me`. Критерий [AC-INFRA-020](docs/acceptance/infra.md) закрывает [scripts/check_fixture_refs.py](scripts/check_fixture_refs.py): путь есть в каталоге ключа, `end_line` не больше числа строк, JSON проходит схему.
 
@@ -66,6 +67,7 @@ psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 \
 psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -f docs/data/postgres-ddl.sql
 
 python3 scripts/check_docs.py
+python3 scripts/check_traceability.py
 python3 scripts/render_backlog.py --check
 python3 scripts/check_fixture_refs.py
 

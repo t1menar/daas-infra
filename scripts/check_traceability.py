@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Сверяет матрицу docs/testing/traceability.yaml с AC тега spec-v1.0.
+"""Сверяет матрицу docs/testing/traceability.yaml с AC тега spec-v1.1.
 
-Падает, если идентификатор есть только в приёмке тега или только в матрице,
+Падает, если идентификатор есть только в приёмке или только в матрице,
 если текст docs/acceptance разошёлся с тегом, если задача бэклога не совпала
 со строкой, или если traceability.md разошёлся с yaml.
+Если тега spec-v1.1 нет, приёмка читается из рабочего дерева и печатается
+предупреждение. AC-CIRUNNER-012 без строки в backlog.yaml тоже предупреждение.
 """
 
 from __future__ import annotations
@@ -17,7 +19,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = "spec-v1.0"
+TAG = "spec-v1.1"
+EXPECTED_TOTAL = 208
+# Пока Разработчик не допишет backlog.yaml, отсутствие этого AC - предупреждение.
+BACKLOG_DEFERRED = {"AC-CIRUNNER-012"}
 YAML_PATH = ROOT / "docs" / "testing" / "traceability.yaml"
 MD_PATH = ROOT / "docs" / "testing" / "traceability.md"
 BACKLOG_PATH = ROOT / "docs" / "backlog.yaml"
@@ -31,7 +36,7 @@ EXPECTED_COUNTS = {
     "CORE": 67,
     "ANALYZER": 50,
     "FRONTEND": 34,
-    "CIRUNNER": 11,
+    "CIRUNNER": 12,
     "MCP": 11,
     "INFRA": 20,
     "E2E": 14,
@@ -53,6 +58,7 @@ HARNESS_BY_LEVEL = {
     "docs-quality": {"compose"},
 }
 CANONICAL_ISSUES = set(range(3, 79))
+# Заголовок ### AC-... считается критерием. Строка без ###, в том числе «изъят», в число AC не входит.
 AC_RE = re.compile(r"^### (AC-(?:CORE|ANALYZER|FRONTEND|CIRUNNER|MCP|INFRA|E2E)-(\d{3}))\s*$")
 ROW_RE = re.compile(r"^\| AC-")
 NOTE_RE = re.compile(r"^- (AC-[A-Z0-9-]+): (.+)$")
@@ -107,27 +113,48 @@ def fail_git(proc: subprocess.CompletedProcess[str], errors: list[str], what: st
     return True
 
 
-def tag_commit(errors: list[str]) -> str:
-    proc = run_git(["rev-parse", f"{TAG}^{{commit}}"])
-    if fail_git(proc, errors, f"тег {TAG} не найден, выполните git fetch origin tag {TAG}"):
-        return ""
-    return proc.stdout.strip()
+def tag_commit(warnings: list[str]) -> tuple[str, bool]:
+    proc = run_git(["rev-parse", "--verify", "--quiet", f"{TAG}^{{commit}}"])
+    if proc.returncode != 0:
+        warnings.append(
+            f"тег {TAG} не найден в репозитории, docs/acceptance сверены с рабочим деревом"
+        )
+        return "", False
+    return proc.stdout.strip(), True
 
 
-def acceptance_ids(errors: list[str]) -> dict[str, str]:
-    listing = run_git(["ls-tree", "-r", "--name-only", TAG, "docs/acceptance"])
-    if fail_git(listing, errors, "не прочитан каталог приёмки тега"):
-        return {}
-    found: dict[str, str] = {}
-    paths = [line for line in listing.stdout.splitlines() if line.endswith(".md")]
+def acceptance_blobs(errors: list[str], from_tag: bool) -> tuple[list[tuple[str, str]], str]:
+    if from_tag:
+        listing = run_git(["ls-tree", "-r", "--name-only", TAG, "docs/acceptance"])
+        if fail_git(listing, errors, "не прочитан каталог приёмки тега"):
+            return [], "на теге"
+        paths = [line for line in listing.stdout.splitlines() if line.endswith(".md")]
+        if not paths:
+            errors.append("на теге нет docs/acceptance/*.md")
+            return [], "на теге"
+        blobs: list[tuple[str, str]] = []
+        for path in paths:
+            show = run_git(["show", f"{TAG}:{path}"])
+            if fail_git(show, errors, f"не прочитан {path} на теге"):
+                continue
+            blobs.append((path, show.stdout))
+        return blobs, "на теге"
+    directory = ROOT / "docs" / "acceptance"
+    paths = sorted(directory.glob("*.md"))
     if not paths:
-        errors.append("на теге нет docs/acceptance/*.md")
-        return {}
-    for path in paths:
-        show = run_git(["show", f"{TAG}:{path}"])
-        if fail_git(show, errors, f"не прочитан {path} на теге"):
-            continue
-        for line_no, line in enumerate(show.stdout.splitlines(), 1):
+        errors.append("в рабочем дереве нет docs/acceptance/*.md")
+        return [], "в рабочем дереве"
+    blobs = [
+        (path.relative_to(ROOT).as_posix(), path.read_text(encoding="utf-8")) for path in paths
+    ]
+    return blobs, "в рабочем дереве"
+
+
+def acceptance_ids(errors: list[str], from_tag: bool) -> dict[str, str]:
+    blobs, where = acceptance_blobs(errors, from_tag)
+    found: dict[str, str] = {}
+    for path, text in blobs:
+        for line_no, line in enumerate(text.splitlines(), 1):
             match = AC_RE.match(line)
             if not match:
                 continue
@@ -136,14 +163,14 @@ def acceptance_ids(errors: list[str]) -> dict[str, str]:
                 errors.append(f"{ac_id} повторяется: {found[ac_id]} и {path}:{line_no}")
                 continue
             found[ac_id] = path
+    if not found and errors:
+        return {}
     counts = Counter(module_of(ac_id) for ac_id in found)
     for module, expected in EXPECTED_COUNTS.items():
         if counts[module] != expected:
-            errors.append(
-                f"на теге {module} {counts[module]}, для spec-v1.0 ожидается {expected}"
-            )
-    if len(found) != 207:
-        errors.append(f"на теге {len(found)} AC, для spec-v1.0 ожидается 207")
+            errors.append(f"{where} {module} {counts[module]}, для {TAG} ожидается {expected}")
+    if len(found) != EXPECTED_TOTAL:
+        errors.append(f"{where} {len(found)} AC, для {TAG} ожидается {EXPECTED_TOTAL}")
     return found
 
 
@@ -158,7 +185,7 @@ def acceptance_drift(errors: list[str]) -> None:
     short = stat.stdout.strip().splitlines()
     tail = short[-1] if short else "есть diff"
     errors.append(
-        "docs/acceptance в рабочем дереве расходится с тегом spec-v1.0. "
+        f"docs/acceptance в рабочем дереве расходится с тегом {TAG}. "
         f"Матрица ведётся по тегу. {tail}"
     )
 
@@ -251,6 +278,7 @@ def check_items(
     backlog: dict[str, list[dict[str, object]]],
     commit: str,
     errors: list[str],
+    warnings: list[str],
 ) -> list[dict[str, object]]:
     if document.get("spec_tag") != TAG:
         errors.append(f"spec_tag {document.get('spec_tag')}, ожидается {TAG}")
@@ -282,7 +310,7 @@ def check_items(
         plain(item.get("summary"), "summary", ac_id, errors)
         plain(item.get("data"), "data", ac_id, errors)
         if item.get("source") != tag_ids.get(ac_id):
-            errors.append(f"{ac_id}: source {item.get('source')}, на теге {tag_ids.get(ac_id)}")
+            errors.append(f"{ac_id}: source {item.get('source')}, в приёмке {tag_ids.get(ac_id)}")
         level = str(item.get("level") or "")
         harness = str(item.get("harness") or "")
         mode = str(item.get("llm_mode") or "")
@@ -311,7 +339,10 @@ def check_items(
                 )
             expected = backlog.get(ac_id, [])
             if normalized != expected:
-                errors.append(f"{ac_id}: задачи {normalized} не совпали с бэклогом {expected}")
+                if ac_id in BACKLOG_DEFERRED and not expected:
+                    pass
+                else:
+                    errors.append(f"{ac_id}: задачи {normalized} не совпали с бэклогом {expected}")
         if level in LEVEL_PREFIX:
             check_test_ref(
                 ac_id,
@@ -351,14 +382,18 @@ def check_items(
     missing = sorted(tag_set - seen)
     extra = sorted(seen - tag_set)
     for ac_id in missing:
-        errors.append(f"{ac_id} есть на теге и нет в матрице")
+        errors.append(f"{ac_id} есть в приёмке и нет в матрице")
     for ac_id in extra:
-        errors.append(f"{ac_id} есть в матрице и нет на теге")
+        errors.append(f"{ac_id} есть в матрице и нет в приёмке")
     backlog_set = set(backlog)
     for ac_id in sorted(tag_set - backlog_set):
-        errors.append(f"{ac_id} есть на теге и нет в backlog.yaml")
+        message = f"{ac_id} есть в приёмке и нет в backlog.yaml"
+        if ac_id in BACKLOG_DEFERRED:
+            warnings.append(f"{message}: backlog обновит Разработчик, это не ошибка")
+        else:
+            errors.append(message)
     for ac_id in sorted(backlog_set - tag_set):
-        errors.append(f"{ac_id} есть в backlog.yaml и нет на теге")
+        errors.append(f"{ac_id} есть в backlog.yaml и нет в приёмке")
     policy = document.get("policy") if isinstance(document.get("policy"), dict) else {}
     valid_items = [
         item for item in items if AC_ID_RE.fullmatch(str(item.get("ac_id") or ""))
@@ -560,8 +595,9 @@ def table_after(text: str, heading: str) -> list[list[str]]:
 
 
 def check_summary_tables(text: str, items: list[dict[str, object]], errors: list[str]) -> None:
-    if "Число AC в матрице: 207. Число AC на теге spec-v1.0: 207." not in text:
-        errors.append("в сводке нет строки про 207 AC")
+    summary = f"Число AC в матрице: {EXPECTED_TOTAL}. Число AC на теге {TAG}: {EXPECTED_TOTAL}."
+    if summary not in text:
+        errors.append(f"в сводке нет строки про {EXPECTED_TOTAL} AC")
     level_rows = table_after(text, "### По модулям и уровням")
     mode_rows = table_after(text, "### По модулям и режиму LLM")
     harness_rows = table_after(text, "### По стендам")
@@ -582,7 +618,9 @@ def check_summary_tables(text: str, items: list[dict[str, object]], errors: list
                 *[str(by_level[module][level]) for level in LEVELS],
             ]
         )
-    expect_levels.append(["Итого", "207", *[str(sum(by_level[m][level] for m in MODULES)) for level in LEVELS]])
+    expect_levels.append(
+        ["Итого", str(EXPECTED_TOTAL), *[str(sum(by_level[m][level] for m in MODULES)) for level in LEVELS]]
+    )
     if level_rows != expect_levels:
         errors.append("таблица модулей и уровней в markdown не совпала с yaml")
     expect_modes = [
@@ -592,34 +630,42 @@ def check_summary_tables(text: str, items: list[dict[str, object]], errors: list
     if mode_rows != expect_modes:
         errors.append("таблица режимов LLM в markdown не совпала с yaml")
     expect_harness = [[name, str(harnesses[name])] for name in HARNESSES]
-    expect_harness.append(["Итого", "207"])
+    expect_harness.append(["Итого", str(EXPECTED_TOTAL)])
     if harness_rows != expect_harness:
         errors.append("таблица стендов в markdown не совпала с yaml")
 
 
-def collect_errors() -> list[str]:
+def collect() -> tuple[list[str], list[str]]:
     errors: list[str] = []
-    commit = tag_commit(errors)
-    tag_ids = acceptance_ids(errors)
-    acceptance_drift(errors)
+    warnings: list[str] = []
+    commit, from_tag = tag_commit(warnings)
+    tag_ids = acceptance_ids(errors, from_tag)
+    if from_tag:
+        acceptance_drift(errors)
     document = load_yaml(errors)
     backlog = load_backlog(errors)
     items: list[dict[str, object]] = []
     if document and tag_ids and backlog:
-        items = check_items(document, tag_ids, backlog, commit, errors)
+        items = check_items(document, tag_ids, backlog, commit, errors, warnings)
     if items:
         check_markdown(items, errors)
-    return errors
+    return errors, warnings
 
 
 def main() -> int:
-    errors = collect_errors()
+    errors, warnings = collect()
+    for warning in warnings:
+        print(f"предупреждение: {warning}")
     if errors:
         print("\n".join(errors))
         return 1
     print("check_traceability: ok")
-    print(f"tag {TAG} {tag_commit([])}")
-    print("AC 207")
+    commit, from_tag = tag_commit([])
+    if from_tag:
+        print(f"tag {TAG} {commit}")
+    else:
+        print(f"tag {TAG} отсутствует, сверка по рабочему дереву")
+    print(f"AC {EXPECTED_TOTAL}")
     counts = ", ".join(f"{name} {EXPECTED_COUNTS[name]}" for name in MODULES)
     print(counts)
     return 0

@@ -45,3 +45,7 @@ gh label create svc:infra --description "Репозиторий daas-infra" --co
 - [.github/ISSUE_TEMPLATE/bug.yml](../.github/ISSUE_TEMPLATE/bug.yml)
 - [.github/ISSUE_TEMPLATE/question.yml](../.github/ISSUE_TEMPLATE/question.yml)
 - [.github/pull_request_template.md](../.github/pull_request_template.md)
+
+## Дефекты
+
+Severity дефекта пишется строкой `severity: critical|major|minor|trivial` в теле issue. Метки остаются `bug` и `svc:*`. Отдельных меток severity нет.
