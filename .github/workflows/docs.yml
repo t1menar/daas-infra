@@ -72,3 +72,65 @@ jobs:
           diff -u docs/specs/demo-services/init-shas.txt "$work/init-shas.txt"
       - name: Negative unit tests
         run: python3 scripts/test_doc_checks.py -v
+
+  llm-mock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r mocks/llm-mock/requirements.txt
+          python -m pip install pytest==9.2.0 pytest-cov==7.1.0 ruff==0.17.7 mypy==2.5.0 httpx==0.29.0 jsonschema==4.26.0 pyyaml==6.0.1
+      - name: Ruff
+        run: |
+          python -m ruff format --check mocks/llm-mock mocks/llm-bridge mocks/ci-emulator tests
+          python -m ruff check mocks/llm-mock mocks/llm-bridge mocks/ci-emulator tests
+      - name: Mypy
+        run: |
+          (cd mocks/llm-mock && python -m mypy)
+          (cd mocks/llm-bridge && python -m mypy --disallow-untyped-defs --warn-return-any app.py logsetup.py)
+          (cd mocks/ci-emulator && python -m mypy --disallow-untyped-defs --warn-return-any app.py logsetup.py)
+      - name: Unit and AC tests
+        run: |
+          python -m pytest mocks/llm-mock/tests tests/integration tests/contract \
+            --cov=app --cov=catalog --cov=config --cov=embedding \
+            --cov=logsetup --cov=mockscript --cov=responses \
+            --cov-fail-under=80
+          (cd mocks/llm-bridge && python -m pytest -q)
+          (cd mocks/ci-emulator && python -m pytest -q)
+
+  test-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r mocks/llm-mock/requirements.txt
+          python -m pip install pytest==9.2.0 httpx==0.29.0 pyyaml==6.0.1
+      - name: Compose config
+        run: docker compose -p daas --profile test config
+      - name: Profile e2e
+        run: python -m pytest tests/e2e -q
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build linux/amd64 and linux/arm64
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly mocks/llm-mock
+          docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly mocks/llm-bridge
+          docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly mocks/ci-emulator
+          docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly demo-services/a-checkout
+          docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly demo-services/b-inventory
+          docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly demo-services/c-billing

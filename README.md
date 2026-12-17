@@ -68,7 +68,16 @@ bash scripts/compose-test.sh up -d
 
 Перед первым профилем test скрипт вызывает [scripts/init-demo-repos.sh](scripts/init-demo-repos.sh), если ещё нет `.demo-work`. Analyzer монтирует `./.demo-work` в `/demo` на запись. Каталог `demo-services/` в контейнер не монтируется. Мост получает `${DAAS_BRIDGE_HOST_DIR:-./.bridge}` в `/bridge`.
 
-Пока задачи мока, моста и эмулятора не заменили процессы, эти три сервиса отвечают только на `/healthz`. Фикстуры мока уже смонтированы в `/fixtures`. Демо A, B и C отдают файл `/srv/healthz` телом `ok` на портах `demo-a:8080`, `demo-b:8080`, `demo-c:9090`.
+`llm-mock` отвечает на `POST /v1/chat/completions` и `POST /v1/embeddings`. Ключ авторизации не проверяется. Фикстура выбирается по `response_format.json_schema.name` и заголовку `X-Daas-Fixture-Key`. Заголовок `X-Daas-Mock-Error` и очередь `POST /__mock/script` задают один сбой. `DELETE /__mock/script` очищает очередь. `GET /__mock/script` показывает оставшиеся элементы. Эмбеддинг считается детерминированным алгоритмом из [docs/data/qdrant.md](docs/data/qdrant.md), размерность 1024. Каталог фикстур смонтирован в `/fixtures`. Внутри сети `daas` порты такие: llm-mock `8090`, llm-bridge `8091`, ci-emulator `8092`, demo-a и demo-b `8080`, demo-c `9090`. Наружу они не публикуются.
+
+Локально без compose:
+
+```bash
+cd mocks/llm-mock
+DAAS_LLM_MOCK_FIXTURES="$PWD/fixtures" DAAS_LLM_MOCK_ADDR=:8090 python3 app.py
+```
+
+`llm-bridge` и `ci-emulator` в этом срезе отвечают на `GET /healthz`. Очередь моста и `POST /emulate/push` делают задачи T-INFRA-004 и T-INFRA-006. Демо A, B и C отдают файл `/srv/healthz` телом `ok`.
 
 Остановить стенд: `docker compose --profile test down`. Тома Postgres, Qdrant и RabbitMQ при `down` без `-v` сохраняются.
 
@@ -81,9 +90,10 @@ bash scripts/compose-test.sh up -d
 - `compose.yaml` - стенд: данные, Nginx, приложения и профиль test.
 - `deploy/` - init Postgres, конфиг Nginx, definitions RabbitMQ, health-процесс профиля test.
 - `demo-services/` - исходники демо без истории git.
-- `mocks/llm-mock/fixtures/` - фикстуры ответов модели.
+- `mocks/llm-mock/` - процесс мока и фикстуры ответов модели.
+- `mocks/llm-bridge/`, `mocks/ci-emulator/` - процессы профиля test, пока с ответом на `/healthz`.
 - `scripts/` - локальные проверки, сборка бэклога, init демо-репозиториев, запуск профиля test.
-- `.github/workflows/docs.yml` - те же проверки в CI.
+- `.github/workflows/docs.yml` - контракты, тесты мока и сборка образов.
 
 ## Слои
 
@@ -110,6 +120,7 @@ domain-модель не импортирует транспорт и драйв
 - контракт: `docs/contracts`;
 - стенд: `compose.yaml` и `deploy/`;
 - проверка: `scripts` и workflow `docs.yml`;
+- llm-mock: handler `mocks/llm-mock/app.py` вызывает каталог фикстур, очередь скрипта и расчет эмбеддинга, доменные модули не импортируют FastAPI;
 - фикстуры мока: `mocks/llm-mock/fixtures`;
 - демо-код, на который ссылаются фикстуры: `demo-services`.
 
@@ -140,6 +151,17 @@ bash scripts/init-demo-repos.sh "$work"
 diff -u docs/specs/demo-services/init-shas.txt "$work/init-shas.txt"
 
 python3 scripts/test_doc_checks.py -v
+
+python3 -m pip install -r mocks/llm-mock/requirements.txt \
+  pytest pytest-cov ruff mypy httpx jsonschema pyyaml
+python3 -m ruff format --check mocks/llm-mock mocks/llm-bridge mocks/ci-emulator tests
+python3 -m ruff check mocks/llm-mock mocks/llm-bridge mocks/ci-emulator tests
+(cd mocks/llm-mock && python3 -m mypy)
+python3 -m pytest mocks/llm-mock/tests tests/integration tests/contract \
+  --cov=app --cov=catalog --cov=config --cov=embedding \
+  --cov=logsetup --cov=mockscript --cov=responses \
+  --cov-fail-under=80
+docker compose -p daas --profile test config
 ```
 
 `scripts/test_doc_checks.py` проверяет, что скрипт реально ловит битую ссылку, длинное тире, невалидную схему Draft 2020-12, лишний `.env`, заполненный ключ, слишком большой `end_line` и путь фикстуры, которого нет в демо.

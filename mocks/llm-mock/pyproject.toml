@@ -1,0 +1,46 @@
+[project]
+name = "llm-mock"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.168.1",
+  "structlog==26.1.0",
+  "uvicorn==0.58.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_return_any = true
+files = [
+  "app.py",
+  "catalog.py",
+  "config.py",
+  "embedding.py",
+  "logsetup.py",
+  "mockscript.py",
+  "responses.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = false
+source = [
+  "app",
+  "catalog",
+  "config",
+  "embedding",
+  "logsetup",
+  "mockscript",
+  "responses",
+]
