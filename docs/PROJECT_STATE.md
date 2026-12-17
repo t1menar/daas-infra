@@ -23,7 +23,7 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 | Роль | Сейчас |
 | --- | --- |
 | Аналитик | спека утверждена, дальше только отдельный тег |
-| Разработчик | S0 (волны 0-1) и волны 2-3 (S1) завершены; идёт волна 4 (S1): в работе T-CORE-003 (#18) и T-AN-002 (#19), далее T-CORE-004 (#17) и T-AN-004 (#20) |
+| Разработчик | S0 (волны 0-1) и волны 2-4 (S1) завершены; стартует волна 5 (S1): T-CORE-005 (#21), T-CORE-011 (#22), T-AN-005 (#23), T-AN-006 (#24) |
 | Тестировщик | не больше 2 агентов, проверяет AC после реализации |
 | Архитектор TwoAndEight | утвердил спеку, режим моделей grok-4.7-temporary |
 
@@ -73,10 +73,18 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 | T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | https://github.com/t1menar/daas-core/pull/4 | `6afe70c7b8c3e410101c8979227df1c9d9d9e1cd` |
 | T-AN-003 | [#16](https://github.com/t1menar/daas-infra/issues/16) | https://github.com/t1menar/daas-analyzer/pull/3 | `a7e2263e3f31ab5c89cefa8eb86ec8a91f206f7c` |
 
-Текущая активная волна: волна 4 этапа S1.
+Волна 4 этапа S1 завершена. Все 4 задачи смёржены, issues #17-#20 закрыты.
 
-- В работе: [#18](https://github.com/t1menar/daas-infra/issues/18) T-CORE-003, [#19](https://github.com/t1menar/daas-infra/issues/19) T-AN-002.
-- Далее в волне 4: [#17](https://github.com/t1menar/daas-infra/issues/17) T-CORE-004, [#20](https://github.com/t1menar/daas-infra/issues/20) T-AN-004.
+| Задача | Issue | PR | Коммит мёрджа |
+| --- | --- | --- | --- |
+| T-CORE-004 | [#17](https://github.com/t1menar/daas-infra/issues/17) | https://github.com/t1menar/daas-core/pull/6 | `d9c9407621cb35954f417da13455c38e07b8c95f` |
+| T-CORE-003 | [#18](https://github.com/t1menar/daas-infra/issues/18) | https://github.com/t1menar/daas-core/pull/5 | `2a521da8a7cab9283b8228b42a8ba7124fac31bf` |
+| T-AN-002 | [#19](https://github.com/t1menar/daas-infra/issues/19) | https://github.com/t1menar/daas-analyzer/pull/4 | `29969559ca1a9dc179c1ff7e4b406bcf2c5ff4e1` |
+| T-AN-004 | [#20](https://github.com/t1menar/daas-infra/issues/20) | https://github.com/t1menar/daas-analyzer/pull/5 | `aaa0e7d549c37b5d4235a63fcfaaae731224bd84` |
+
+Текущая активная волна: волна 5 этапа S1.
+
+- Старт: [#21](https://github.com/t1menar/daas-infra/issues/21) T-CORE-005, [#22](https://github.com/t1menar/daas-infra/issues/22) T-CORE-011, [#23](https://github.com/t1menar/daas-infra/issues/23) T-AN-005, [#24](https://github.com/t1menar/daas-infra/issues/24) T-AN-006.
 
 ## Параллелизм
 
