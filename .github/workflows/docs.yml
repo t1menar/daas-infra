@@ -46,7 +46,7 @@ jobs:
         run: |
           psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -c "CREATE ROLE daas_migrator LOGIN; CREATE ROLE daas_core LOGIN; CREATE ROLE daas_analyzer LOGIN;"
           psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -f docs/data/postgres-ddl.sql
-      - name: Docs, schemas, links, mermaid
+      - name: Docs, schemas, links, mermaid, env
         run: python3 scripts/check_docs.py
       - name: Backlog sync
         run: python3 scripts/render_backlog.py --check
@@ -56,3 +56,5 @@ jobs:
           work="$(mktemp -d)"
           bash scripts/init-demo-repos.sh "$work"
           diff -u docs/specs/demo-services/init-shas.txt "$work/init-shas.txt"
+      - name: Negative unit tests
+        run: python3 scripts/test_doc_checks.py -v

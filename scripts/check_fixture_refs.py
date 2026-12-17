@@ -11,11 +11,10 @@ import json
 import sys
 from pathlib import Path
 
-import jsonschema
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-FIX = ROOT / "mocks" / "llm-mock" / "fixtures"
-SCHEMA_DIR = ROOT / "docs" / "contracts" / "llm"
 
 KEY_DIR = {
     "checkout": "demo-services/a-checkout",
@@ -80,13 +79,10 @@ def spans(schema: str, doc: dict) -> list[tuple[str, int | None, int | None]]:
     return found
 
 
-def load_schema(name: str) -> dict:
-    return json.loads((SCHEMA_DIR / f"{name}.schema.json").read_text(encoding="utf-8"))
-
-
-def load_integrations(key: str) -> dict:
-    specific = FIX / key / "integrations.json"
-    path = specific if specific.exists() else FIX / "integrations.json"
+def load_integrations(key: str, root: Path = ROOT) -> dict:
+    fix = root / "mocks" / "llm-mock" / "fixtures"
+    specific = fix / key / "integrations.json"
+    path = specific if specific.exists() else fix / "integrations.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -133,8 +129,9 @@ def expected_edges(docs: dict[str, dict]) -> set[tuple[str, str, str]]:
     return edges
 
 
-def check_graph(errors: list[str]) -> None:
-    docs = {key: load_integrations(key) for key in KEY_DIR}
+def check_graph(errors: list[str], root: Path = ROOT, key_dir: dict[str, str] | None = None) -> None:
+    keys = KEY_DIR if key_dir is None else key_dir
+    docs = {key: load_integrations(key, root) for key in keys}
     edges = expected_edges(docs)
     required = {
         ("checkout", "inventory", "http"),
@@ -166,35 +163,65 @@ def check_graph(errors: list[str]) -> None:
         errors.append("billing: нет database billing_db")
 
 
-def main() -> int:
+def collect_errors(
+    root: Path | None = None,
+    key_dir: dict[str, str] | None = None,
+    schema_names: tuple[str, ...] | None = None,
+    *,
+    with_graph: bool = True,
+) -> list[str]:
+    root = root or ROOT
+    keys = KEY_DIR if key_dir is None else key_dir
+    names = SCHEMAS if schema_names is None else schema_names
+    fix = root / "mocks" / "llm-mock" / "fixtures"
     errors: list[str] = []
-    for child in FIX.iterdir():
-        if child.is_dir() and child.name not in KEY_DIR:
+    if not fix.is_dir():
+        errors.append("нет каталога фикстур mocks/llm-mock/fixtures")
+        return errors
+    for child in fix.iterdir():
+        if child.is_dir() and child.name not in keys:
             errors.append(f"лишний каталог фикстур {child.name}, его нет в KEY_DIR")
-    schemas = {name: load_schema(name) for name in SCHEMAS}
-    for key, rel in KEY_DIR.items():
-        base = ROOT / rel
+    validators: dict[str, Draft202012Validator] = {}
+    for name in names:
+        schema_path = root / "docs" / "contracts" / "llm" / f"{name}.schema.json"
+        if not schema_path.is_file():
+            errors.append(f"нет схемы {name}")
+            continue
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        try:
+            Draft202012Validator.check_schema(schema)
+        except SchemaError as exc:
+            errors.append(f"{schema_path.relative_to(root)}: схема не Draft 2020-12: {exc.message}")
+            continue
+        validators[name] = Draft202012Validator(schema)
+    for key, rel in keys.items():
+        base = root / rel
         if not base.is_dir():
             errors.append(f"{rel}: каталога нет")
             continue
-        for schema in SCHEMAS:
-            specific = FIX / key / f"{schema}.json"
-            shared = FIX / f"{schema}.json"
+        for schema in names:
+            validator = validators.get(schema)
+            if validator is None:
+                continue
+            specific = fix / key / f"{schema}.json"
+            shared = fix / f"{schema}.json"
             path = specific if specific.exists() else shared
             if not path.exists():
                 continue
             doc = json.loads(path.read_text(encoding="utf-8"))
             try:
-                jsonschema.validate(doc, schemas[schema])
-            except jsonschema.ValidationError as exc:
-                errors.append(f"{path.relative_to(ROOT)}: {exc.message}")
+                validator.validate(doc)
+            except ValidationError as exc:
+                errors.append(f"{path.relative_to(root)}: {exc.message}")
                 continue
             for rel_path, start_line, end_line in spans(schema, doc):
                 if start_line is None or end_line is None:
                     errors.append(f"{key} {schema}: у {rel_path} нет start_line и end_line")
                     continue
                 if int(start_line) > int(end_line):
-                    errors.append(f"{key} {schema}: {rel_path} start_line {start_line} больше end_line {end_line}")
+                    errors.append(
+                        f"{key} {schema}: {rel_path} start_line {start_line} больше end_line {end_line}"
+                    )
                     continue
                 target = base / rel_path
                 if not target.is_file():
@@ -205,7 +232,13 @@ def main() -> int:
                     errors.append(
                         f"{key} {schema}: {rel_path} end_line {end_line} больше {len(lines)} строк"
                     )
-    check_graph(errors)
+    if with_graph:
+        check_graph(errors, root, keys)
+    return errors
+
+
+def main() -> int:
+    errors = collect_errors()
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
