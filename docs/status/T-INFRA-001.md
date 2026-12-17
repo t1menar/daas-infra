@@ -1,0 +1,8 @@
+# T-INFRA-001
+- status: in_progress
+- spec: spec-v1.0
+- pr: https://github.com/t1menar/daas-infra/pull/87
+- sha: f2184e6acf30c24a2769425df07da24a6f906328
+- ac: AC-INFRA-001, AC-INFRA-003, AC-INFRA-013
+- сделано: compose.yaml поднимает Postgres 16, Qdrant v1.12.5, RabbitMQ 4 и Nginx 1.27. Healthcheck, лимиты памяти и маршруты совпадают со спекой. /healthz отвечает ok. /api сохраняет URI, /api/healthz идёт в core:8080/healthz, /mcp сохраняет URI, /mcp/healthz идёт в mcp:8080/healthz, / отдаёт frontend:8080, /internal/ отвечает 404. Для /api/v1/events выключена буферизация и timeout 3600s. Профиль test монтирует deploy/nginx-bridge.conf, задаёт DAAS_PROFILE=test и DAAS_CLOCK_NOW=2026-12-02T00:00:00Z, порог staleness остаётся 90. Очереди и обмены RabbitMQ совпадают с AsyncAPI, consumer_timeout берётся из DAAS_RABBIT_CONSUMER_TIMEOUT_MS. Роли Postgres создаются из DAAS_ROLE_PASSWORD. core, analyzer, frontend и mcp собираются из ../daas-core, ../daas-analyzer, ../daas-frontend и ../daas-mcp. llm-mock, llm-bridge и ci-emulator пока отвечают только на /healthz из deploy/health: полные процессы остаются задачам T-INFRA-002, T-INFRA-004 и T-INFRA-006. В alpine 3.20 у демо A, B и C добавлен busybox-extras, иначе httpd нет в PATH; sha в init-shas.txt обновлены.
+- тесты: локально на amd64 за 120 с healthy postgres, qdrant, rabbitmq и nginx, GET /healthz равен 200. Маршруты проверены через Nginx: /api/healthz, /api/v1/tenants, /mcp/healthz, /mcp/, /, /internal/ и в профиле test /bridge/healthz. python3 scripts/check_compose.py, check_docs.py, check_traceability.py, render_backlog.py --check, check_fixture_refs.py, diff init-shas, test_doc_checks.py, redocly, asyncapi и DDL postgres:16 зелёные. AC-INFRA-001 на arm64 этим прогоном не закрыт: стенд был amd64.

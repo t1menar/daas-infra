@@ -21,18 +21,80 @@ Documentation as a Service: локальный compose, моки, демо-се�
 
 Критерий [AC-INFRA-004](docs/acceptance/infra.md) закрывает проверка `.env`: в дереве репозитория нет файлов `.env`, кроме корневого `.env.example`, ключ `DAAS_LLM_API_KEY` пустой, пароли равны `change-me`. Критерий [AC-INFRA-020](docs/acceptance/infra.md) закрывает [scripts/check_fixture_refs.py](scripts/check_fixture_refs.py): путь есть в каталоге ключа, `end_line` не больше числа строк, JSON проходит схему.
 
-Compose postgres, qdrant, rabbitmq и nginx описывает задача T-INFRA-001. Образы приложений собираются из соседних репозиториев.
+Стенд Compose поднимает Postgres 16, Qdrant v1.12.5, RabbitMQ 4 и Nginx 1.27. Спека: [docs/specs/daas-infra/compose.md](docs/specs/daas-infra/compose.md). Контракт очередей: [docs/contracts/asyncapi/daas-rabbitmq.yaml](docs/contracts/asyncapi/daas-rabbitmq.yaml).
+
+## Запуск
+
+Рядом с этим репозиторием лежат каталоги приложений. Compose собирает их как `../daas-core`, `../daas-analyzer`, `../daas-frontend`, `../daas-mcp`. На MacBook это обычно `~/Projects/daas/`. Каталог моста на этой машине: `~/Projects/daas/bridge`, его задаёт `DAAS_BRIDGE_HOST_DIR`. По умолчанию мост смотрит в `./.bridge`.
+
+```text
+daas-infra/
+daas-core/
+daas-analyzer/
+daas-frontend/
+daas-mcp/
+daas-ci-runner/
+bridge/
+```
+
+`daas-ci-runner` в compose не входит: это CLI. В профиле test вместо него отвечает `ci-emulator`.
+
+Секреты не коммитятся. Локальный файл:
+
+```bash
+cp .env.example .env
+```
+
+Базовый профиль без мока и демо. Снаружи опубликованы порт `8080` у Nginx и порт `15672` у RabbitMQ management. Остальные порты видны только в сети `daas`.
+
+```bash
+docker compose up -d
+curl -fsS http://127.0.0.1:8080/healthz
+```
+
+Ответ `/healthz` - `ok`, код 200. Его отдаёт сам Nginx. Пока каталогов приложений нет, достаточно инфраструктуры:
+
+```bash
+docker compose up -d postgres qdrant rabbitmq nginx
+```
+
+`/api/` уходит в `core:8080` и сохраняет URI. `GET /api/healthz` попадает в `core:8080/healthz`. `/mcp/` уходит в `mcp:8080`, `GET /mcp/healthz` в `mcp:8080/healthz`. `GET /` уходит во `frontend:8080`. `location /internal/` отвечает 404 и стоит раньше `location /`, поэтому git-credential не попадает в UI. Для `/api/v1/events` выключена буферизация и `proxy_read_timeout` равен 3600s.
+
+Профиль test добавляет llm-mock, llm-bridge, ci-emulator и процессы demo-a, demo-b, demo-c. Он задаёт `DAAS_PROFILE=test`, `DAAS_CLOCK_NOW=2026-12-02T00:00:00Z` и оставляет `DAAS_STALE_AFTER_DAYS=90`. `DAAS_LLM_MAX_CONCURRENCY` остаётся 2. Файл `deploy/nginx-bridge.conf` монтируется только этой командой: `location = /bridge/healthz` идёт на `llm-bridge:8091/healthz`, а `/bridge/` сохраняет URI.
+
+```bash
+bash scripts/compose-test.sh up -d
+```
+
+Перед первым профилем test скрипт вызывает [scripts/init-demo-repos.sh](scripts/init-demo-repos.sh), если ещё нет `.demo-work`. Analyzer монтирует `./.demo-work` в `/demo` на запись. Каталог `demo-services/` в контейнер не монтируется. Мост получает `${DAAS_BRIDGE_HOST_DIR:-./.bridge}` в `/bridge`.
+
+Пока задачи мока, моста и эмулятора не заменили процессы, эти три сервиса отвечают только на `/healthz`. Фикстуры мока уже смонтированы в `/fixtures`. Демо A, B и C отдают файл `/srv/healthz` телом `ok` на портах `demo-a:8080`, `demo-b:8080`, `demo-c:9090`.
+
+Остановить стенд: `docker compose --profile test down`. Тома Postgres, Qdrant и RabbitMQ при `down` без `-v` сохраняются.
+
+Статическая сверка лимитов, healthcheck, маршрутов и очередей: `python3 scripts/check_compose.py`.
 
 ## Структура репозитория
 
 - `docs/` - спецификация, критерии приёмки, статусы задач в `docs/status/`.
 - `docs/contracts/` - контракты: OpenAPI, AsyncAPI, схемы LLM и MCP.
+- `compose.yaml` - стенд: данные, Nginx, приложения и профиль test.
+- `deploy/` - init Postgres, конфиг Nginx, definitions RabbitMQ, health-процесс профиля test.
 - `demo-services/` - исходники демо без истории git.
 - `mocks/llm-mock/fixtures/` - фикстуры ответов модели.
-- `scripts/` - локальные проверки, сборка бэклога, init демо-репозиториев.
+- `scripts/` - локальные проверки, сборка бэклога, init демо-репозиториев, запуск профиля test.
 - `.github/workflows/docs.yml` - те же проверки в CI.
 
 ## Слои
+
+Слои стенда:
+
+- край: Nginx, единственный HTTP наружу, порт `8080`;
+- данные: Postgres, Qdrant, RabbitMQ, сеть `daas`;
+- приложения: core, analyzer, frontend, mcp, сборка из соседних репозиториев;
+- профиль test: llm-mock, llm-bridge, ci-emulator, demo-a, demo-b, demo-c.
+
+Пределы памяти заданы одним ключом `deploy.resources.limits.memory`: базовый профиль 3584m, профиль test сверху 512m. Числа: [docs/adr/0039-compose-memory.md](docs/adr/0039-compose-memory.md).
 
 Продуктовый код сервисов лежит в соседних репозиториях. Зависимости у них одни и те же, см. [docs/engineering-standards.md](docs/engineering-standards.md):
 
@@ -46,6 +108,7 @@ domain-модель не импортирует транспорт и драйв
 В этом репозитории слои такие:
 
 - контракт: `docs/contracts`;
+- стенд: `compose.yaml` и `deploy/`;
 - проверка: `scripts` и workflow `docs.yml`;
 - фикстуры мока: `mocks/llm-mock/fixtures`;
 - демо-код, на который ссылаются фикстуры: `demo-services`.
@@ -67,6 +130,7 @@ psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 \
 psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -f docs/data/postgres-ddl.sql
 
 python3 scripts/check_docs.py
+python3 scripts/check_compose.py
 python3 scripts/check_traceability.py
 python3 scripts/render_backlog.py --check
 python3 scripts/check_fixture_refs.py
