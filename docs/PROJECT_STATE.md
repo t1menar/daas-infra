@@ -23,7 +23,7 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 | Роль | Сейчас |
 | --- | --- |
 | Аналитик | спека утверждена, дальше только отдельный тег |
-| Разработчик | S0 (волны 0-1) и волна 2 (S1) завершены; идёт волна 3 (T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003) |
+| Разработчик | S0 (волны 0-1) и волны 2-3 (S1) завершены; идёт волна 4 (S1): в работе T-CORE-003 (#18) и T-AN-002 (#19), далее T-CORE-004 (#17) и T-AN-004 (#20) |
 | Тестировщик | не больше 2 агентов, проверяет AC после реализации |
 | Архитектор TwoAndEight | утвердил спеку, режим моделей grok-4.7-temporary |
 
@@ -61,6 +61,22 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
    - [#12](https://github.com/t1menar/daas-infra/issues/12) T-FE-001, t1menar/daas-frontend
 
 Срока нет. Задачи после MVP не отменены.
+
+## Ход волн
+
+Волна 3 этапа S1 завершена. Все 4 задачи смёржены, issues #13-#16 закрыты.
+
+| Задача | Issue | PR | Коммит мёрджа |
+| --- | --- | --- | --- |
+| T-INFRA-002 | [#13](https://github.com/t1menar/daas-infra/issues/13) | https://github.com/t1menar/daas-infra/pull/89 | `7d9d905721db46b335baaa8d2779d2250e1b8b4f` |
+| T-CORE-002 | [#14](https://github.com/t1menar/daas-infra/issues/14) | https://github.com/t1menar/daas-core/pull/3 | `ed8f4622974c2a6e4e5e0805b5d24524c65c47a7` |
+| T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | https://github.com/t1menar/daas-core/pull/4 | `6afe70c7b8c3e410101c8979227df1c9d9d9e1cd` |
+| T-AN-003 | [#16](https://github.com/t1menar/daas-infra/issues/16) | https://github.com/t1menar/daas-analyzer/pull/3 | `a7e2263e3f31ab5c89cefa8eb86ec8a91f206f7c` |
+
+Текущая активная волна: волна 4 этапа S1.
+
+- В работе: [#18](https://github.com/t1menar/daas-infra/issues/18) T-CORE-003, [#19](https://github.com/t1menar/daas-infra/issues/19) T-AN-002.
+- Далее в волне 4: [#17](https://github.com/t1menar/daas-infra/issues/17) T-CORE-004, [#20](https://github.com/t1menar/daas-infra/issues/20) T-AN-004.
 
 ## Параллелизм
 
