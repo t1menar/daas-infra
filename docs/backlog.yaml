@@ -534,10 +534,12 @@ tasks:
   - T-AN-004
   spec_refs:
   - docs/specs/daas-core/catalog.md
+  - docs/adr/0041-alias-tenant-scope.md
   ac_ids:
   - AC-CORE-003
   - AC-CORE-004
   - AC-CORE-031
+  - AC-CORE-036
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -977,6 +979,7 @@ tasks:
   - AC-FRONTEND-007
   - AC-FRONTEND-013
   - AC-FRONTEND-014
+  - AC-FRONTEND-022
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1697,9 +1700,14 @@ tasks:
   - T-MCP-002
   spec_refs:
   - docs/specs/daas-core/graph.md
+  - docs/adr/0041-alias-tenant-scope.md
+  - docs/specs/demo-services/alias-fixtures.md
   ac_ids:
   - AC-CORE-023
   - AC-CORE-025
+  - AC-CORE-033
+  - AC-CORE-034
+  - AC-CORE-035
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены

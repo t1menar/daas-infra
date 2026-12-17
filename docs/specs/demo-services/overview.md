@@ -36,4 +36,6 @@ flowchart LR
 
 Хост URL `file://` заставляет analyzer читать этот файл и не ходить в GitHub API, [ADR-0020](../../adr/0020-archived-and-last-commit.md).
 
+Отдельная фикстура алиасов для резолвера, не для графа A/B/C: [alias-fixtures.md](alias-fixtures.md).
+
 AC: AC-INFRA-012, AC-E2E-001, AC-E2E-002, AC-E2E-003.

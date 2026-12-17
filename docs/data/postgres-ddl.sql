@@ -132,15 +132,19 @@ CREATE INDEX service_tenant_active_idx
   ON service (tenant_id)
   WHERE deleted_at IS NULL;
 
+CREATE UNIQUE INDEX service_id_tenant_uidx
+  ON service (id, tenant_id);
+
 CREATE TABLE service_alias (
-  service_id uuid NOT NULL REFERENCES service (id) ON DELETE CASCADE,
+  service_id uuid NOT NULL,
+  tenant_id uuid NOT NULL,
   alias text NOT NULL,
   PRIMARY KEY (service_id, alias),
-  CONSTRAINT service_alias_chk CHECK (alias ~ '^[a-z0-9][a-z0-9._-]{0,62}$')
+  CONSTRAINT service_alias_tenant_unique UNIQUE (tenant_id, alias),
+  CONSTRAINT service_alias_chk CHECK (alias ~ '^[a-z0-9][a-z0-9._-]{0,62}$'),
+  CONSTRAINT service_alias_service_fk FOREIGN KEY (service_id, tenant_id)
+    REFERENCES service (id, tenant_id) ON DELETE CASCADE
 );
-
-CREATE UNIQUE INDEX service_alias_org_unique
-  ON service_alias (alias);
 
 CREATE TABLE service_stack (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -298,6 +302,7 @@ CREATE TABLE graph_node (
   owner_service_id uuid REFERENCES service (id) ON DELETE CASCADE,
   label text NOT NULL,
   stub_key text,
+  ambiguous boolean NOT NULL DEFAULT false,
   stale boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT graph_node_service_kind_chk CHECK (
@@ -308,6 +313,9 @@ CREATE TABLE graph_node (
   CONSTRAINT graph_node_tenant_chk CHECK (
     (kind = 'stub' AND tenant_id IS NULL)
     OR (kind <> 'stub' AND tenant_id IS NOT NULL)
+  ),
+  CONSTRAINT graph_node_ambiguous_chk CHECK (
+    ambiguous = false OR kind = 'stub'
   )
 );
 
@@ -318,6 +326,12 @@ CREATE UNIQUE INDEX graph_node_service_uidx
 CREATE UNIQUE INDEX graph_node_stub_uidx
   ON graph_node (stub_key)
   WHERE kind = 'stub';
+
+CREATE TABLE graph_node_candidate (
+  node_id uuid NOT NULL REFERENCES graph_node (id) ON DELETE CASCADE,
+  service_id uuid NOT NULL REFERENCES service (id) ON DELETE CASCADE,
+  PRIMARY KEY (node_id, service_id)
+);
 
 CREATE TABLE integration (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -337,6 +351,7 @@ CREATE TABLE integration (
   confidence confidence_level NOT NULL,
   confidence_reason text NOT NULL DEFAULT '',
   fingerprint text NOT NULL DEFAULT '',
+  target_alias text NOT NULL DEFAULT '',
   peer_confirmed boolean NOT NULL DEFAULT false,
   commit_sha text,
   active boolean NOT NULL DEFAULT true,
@@ -677,14 +692,14 @@ GRANT SELECT ON
   organization, tenant, service, service_alias, service_stack, service_database,
   service_broker_resource, service_log_group, service_link, service_key_env,
   fingerprint, doc_section, doc_section_version, source_ref, api_contract,
-  api_operation, graph_node, integration, doc_chunk, job, job_commit, job_file,
+  api_operation, graph_node, graph_node_candidate, integration, doc_chunk, job, job_commit, job_file,
   job_step, outbox, consumer_inbox
 TO daas_analyzer;
 
 GRANT INSERT, UPDATE, DELETE ON
   service_stack, service_database, service_broker_resource, service_log_group,
   service_link, service_key_env, fingerprint, doc_section, doc_section_version,
-  source_ref, api_contract, api_operation, graph_node, integration, doc_chunk,
+  source_ref, api_contract, api_operation, graph_node, graph_node_candidate, integration, doc_chunk,
   job_step
 TO daas_analyzer;
 

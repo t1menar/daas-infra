@@ -53,6 +53,10 @@
           "fingerprint": {
             "type": "string"
           },
+          "target_alias": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,62}$"
+          },
           "confidence_hint": {
             "enum": [
               "high",

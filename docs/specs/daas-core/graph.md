@@ -21,14 +21,33 @@
 
 ## Резолвер
 
-Воркер `internal/resolver` потребляет `job.resolve`, prefetch 4.
+Воркер `internal/resolver` потребляет `job.resolve`, prefetch 4. Решение по алиасам: [../../adr/0041-alias-tenant-scope.md](../../adr/0041-alias-tenant-scope.md). Фикстура: [../demo-services/alias-fixtures.md](../demo-services/alias-fixtures.md).
 
-Для каждой активной интеграции сервиса и интеграций, где отпечаток совпал:
+Ранг уверенности: `low` = 1, `medium` = 2, `high` = 3.
+
+Для каждой активной интеграции источник - её `source_service_id`. Если `target_alias` не пустой, цель ищется по алиасу и имени, отпечаток эту ветку не перебивает.
+
+Поиск ключа `token` = `target_alias` среди живых сервисов, кроме источника:
+
+1. Свой тенант. Совпадение - `service_alias.alias = token` или `service.name = token` в `tenant_id` источника. Из-за уникальности в тенанте здесь 0 или 1 сервис.
+2. Если в своём тенанте совпадение есть, поиск останавливается. Тот же `token` в других тенантах не рассматривается. Ребро обычное, на найденный сервис.
+3. Если в своём тенанте пусто, тот же предикат по всем тенантам.
+4. Ровно одно совпадение во всех тенантах: обычное межтенантное ребро, `target_service_id` равен этому сервису. Уверенность по [../../adr/0030-confidence-ui-mapping.md](../../adr/0030-confidence-ui-mapping.md), потолка нет.
+5. Два и больше совпадений: один stub, `ambiguous=true`, `stub_key` = `alias:{token}`, подпись `неоднозначно`, `target_service_id` пустой. В `graph_node_candidate` ровно эти сервисы, порядок отдачи в API по `service_id` по возрастанию. Случайный выбор запрещён. Уверенность интеграции не выше ранга 2: `high` понижается до `medium`, `medium` и `low` не повышаются.
+6. Ноль совпадений по алиасу: дальше обычный поиск по отпечатку, шаги ниже.
+
+Пример своего тенанта. У `shop/checkout` и `payments/billing` алиас `pay-api`. Вызывающий `shop/inventory` с `target_alias=pay-api` связывается с checkout. Billing не кандидат.
+
+Пример чужого тенанта. В `shop` алиаса `fraud-api` нет, он есть только у `payments/billing`. Вызывающий в `shop` получает ребро на billing.
+
+Пример неоднозначности. В `shop` алиаса `ledger` нет, он есть у `payments/billing` и `audit/reporter`. Stub `alias:ledger`, `ambiguous=true`, кандидаты оба сервиса, `confidence=medium`.
+
+Если `target_alias` пустой, работает только отпечаток:
 
 1. Найти сервис с тем же fingerprint `kind+value`, не удалённый, не равный источнику.
 2. Если кандидатов один, выставить `target_service_id` и узел сервиса. Stub с этим `stub_key` удалить, если на него больше никто не ссылается. Outbox SSE `resolver.stub.replaced`.
-3. Если кандидатов нет, создать или найти stub. `stub_key` равен `{fingerprint.kind}:{fingerprint.value}`. Подпись узла: `не инициализирован`. `target_service_id` пустой.
-4. Уверенность пересчитать по [../../adr/0030-confidence-ui-mapping.md](../../adr/0030-confidence-ui-mapping.md). Резолвер не повышает `low` до `high` только из-за появления соседа: `high` остаётся правилам контракта и точного хоста. Совпадение отпечатка без контракта даёт `medium`.
+3. Если кандидатов нет, создать или найти stub. `stub_key` равен `{fingerprint.kind}:{fingerprint.value}`. Подпись узла: `не инициализирован`. `ambiguous=false`. `target_service_id` пустой.
+4. Уверенность пересчитать по ADR-0030. Резолвер не повышает `low` до `high` только из-за появления соседа: `high` остаётся правилам контракта и точного хоста. Совпадение отпечатка без контракта даёт `medium`.
 
 Ручная связка `POST /ops/stubs/{id}/link` делает то же, что шаг 2, но цель задана телом, даже если отпечаток не совпал. После связки `confidence` остаётся прежним, `peer_confirmed` не включается. Это ручная привязка узла, не подтверждение контракта.
 
@@ -40,4 +59,4 @@
 
 `GET /services/{id}/impact` и MCP используют один метод `Impact(serviceID, depth)`. Глубина по умолчанию `DAAS_IMPACT_DEPTH`. Обход BFS в обе стороны, лимит 200 узлов, `truncated` если упёрлись. [../../adr/0034-impact-analysis-bfs.md](../../adr/0034-impact-analysis-bfs.md).
 
-AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025.
+AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035.

@@ -11,7 +11,7 @@
 | `JOB_NOT_FOUND` | 404 | нет job |
 | `STUB_NOT_FOUND` | 404 | узел не stub |
 | `DLQ_NOT_FOUND` | 404 | нет строки DLQ |
-| `CONFLICT` | 409 | имя тенанта или сервиса занято, либо уже есть активный job того же kind |
+| `CONFLICT` | 409 | имя тенанта или сервиса занято, алиас занят в этом тенанте (`details.field=aliases`), либо уже есть активный job того же kind |
 | `EVENT_ID_EXPIRED` | 409 | `Last-Event-ID` старше хранения |
 | `SERVICE_NOT_READY` | 409 | целевая ветка ещё пустая |
 | `BRANCH_MISMATCH` | 409 | CI прислал не целевую ветку |

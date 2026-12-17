@@ -7,6 +7,7 @@
       "endpoint": "http://inventory:8080/v1/reservations",
       "description_ru": "Резервирует товар перед оплатой.",
       "fingerprint": "inventory:8080",
+      "target_alias": "inventory",
       "confidence_hint": "high",
       "code_path": "internal/client/inventory.go",
       "code_start": 15,

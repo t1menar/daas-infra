@@ -283,9 +283,9 @@ AC: AC-ANALYZER-020
 
 POST сервиса пишет manual-поля, job queued и outbox job.init. Список по 100. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [specs/daas-core/catalog.md](specs/daas-core/catalog.md)
+Спека: [specs/daas-core/catalog.md](specs/daas-core/catalog.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md)
 
-AC: AC-CORE-003, AC-CORE-004, AC-CORE-031
+AC: AC-CORE-003, AC-CORE-004, AC-CORE-031, AC-CORE-036
 
 Зависит от волны: T-CORE-004, T-CORE-003, T-AN-002, T-AN-004
 
@@ -435,7 +435,7 @@ AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008
 
 Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
 
-AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014
+AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONTEND-022
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
@@ -703,9 +703,9 @@ AC: AC-FRONTEND-009
 
 Неизвестная цель становится заглушкой и заменяется после появления сервиса. Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.
 
-Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md)
+Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
 
-AC: AC-CORE-023, AC-CORE-025
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035
 
 Зависит от волны: T-CORE-016, T-AN-017, T-MCP-001, T-MCP-002
 

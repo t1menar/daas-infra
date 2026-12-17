@@ -210,3 +210,29 @@ Then ответ 200, статус cancelled, строк job_commit этого jo
 Given job в статусе running
 When POST cancel
 Then ответ 409 и код JOB_NOT_CANCELLABLE, статус остаётся running
+
+### AC-CORE-033
+
+Given фикстура [alias-fixtures.md](../specs/demo-services/alias-fixtures.md): у shop/checkout и payments/billing алиас pay-api
+When отработал resolve для shop/inventory с target_alias pay-api
+Then target_service_id равен checkout, узла ambiguous нет, billing целью не стал
+
+### AC-CORE-034
+
+Given в shop алиаса ledger нет, он есть у payments/billing и audit/reporter, подсказка уверенности была high
+When отработал resolve для shop/inventory с target_alias ledger
+Then stub с stub_key alias:ledger, ambiguous=true, подпись неоднозначно, кандидаты ровно billing и reporter, target_service_id пустой, confidence=medium и не high
+
+### AC-CORE-035
+
+Given в shop алиаса fraud-api нет и он есть только у payments/billing
+When отработал resolve для shop/inventory с target_alias fraud-api
+Then target_service_id равен billing, ambiguous=false, список кандидатов пуст
+
+### AC-CORE-036
+
+Given в shop у checkout уже есть алиас pay-api
+When POST второго сервиса в shop с aliases ["pay-api"]
+Then ответ 409, код CONFLICT, details.field=aliases, вторая строка сервиса не создана
+Given тот же aliases ["pay-api"] у нового сервиса в тенанте ops
+Then ответ 202 и алиас записан

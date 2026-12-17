@@ -1177,8 +1177,10 @@ components:
           default: ""
         aliases:
           type: array
+          description: "Дополнительные алиасы. Уникальны внутри тенанта и не совпадают с именем другого сервиса этого тенанта. Такой же алиас в другом тенанте допустим. Конфликт даёт 409 CONFLICT и details.field=aliases."
           items:
             type: string
+            pattern: "^[a-z0-9][a-z0-9._-]{0,62}$"
         log_groups:
           type: array
           items:
@@ -1201,8 +1203,10 @@ components:
           type: string
         aliases:
           type: array
+          description: "Заменяет набор алиасов сервиса. Уникальность та же, что у создания: внутри тенанта. Конфликт даёт 409 CONFLICT и details.field=aliases."
           items:
             type: string
+            pattern: "^[a-z0-9][a-z0-9._-]{0,62}$"
         target_branch:
           type: string
           minLength: 1
@@ -1328,6 +1332,7 @@ components:
           type: string
         aliases:
           type: array
+          description: Алиасы сервиса. Уникальны в его тенанте, не глобально.
           items:
             type: string
         tenant_id:
@@ -1534,7 +1539,7 @@ components:
       additionalProperties: false
     Integration:
       type: object
-      required: [id, kind, sync_mode, method, endpoint, description_ru, confidence, ui_state, direction]
+      required: [id, kind, sync_mode, method, endpoint, description_ru, confidence, target_alias, ui_state, direction]
       properties:
         id:
           type: string
@@ -1568,6 +1573,10 @@ components:
         confidence:
           type: string
           enum: [high, medium, low]
+          description: Ранг low=1, medium=2, high=3. У ambiguous-цели ранг не выше 2.
+        target_alias:
+          type: string
+          description: Ключ поиска резолвера. Пустая строка значит искать только по отпечатку.
         ui_state:
           $ref: "#/components/schemas/UiState"
         peer_confirmed:
@@ -1591,7 +1600,7 @@ components:
       additionalProperties: false
     GraphNode:
       type: object
-      required: [id, kind, label, foreign, stale]
+      required: [id, kind, label, foreign, stale, ambiguous, candidates]
       properties:
         id:
           type: string
@@ -1616,6 +1625,28 @@ components:
           type: boolean
         stale:
           type: boolean
+        ambiguous:
+          type: boolean
+          description: true только у stub, когда алиас найден в нескольких чужих тенантах и цель не выбрана.
+        candidates:
+          type: array
+          items:
+            $ref: "#/components/schemas/AliasCandidate"
+      additionalProperties: false
+    AliasCandidate:
+      type: object
+      required: [service_id, service_name, tenant_id, tenant_name]
+      properties:
+        service_id:
+          type: string
+          format: uuid
+        service_name:
+          type: string
+        tenant_id:
+          type: string
+          format: uuid
+        tenant_name:
+          type: string
       additionalProperties: false
     GraphEdge:
       type: object

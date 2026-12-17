@@ -33,7 +33,8 @@
 - ребро `confirmed` сплошное, `assumed` пунктир и подпись «требует проверки»;
 - обе стрелки, если `bidirectional`;
 - бейдж из ненулевых счётчиков, формат `HTTP 7 · gRPC 3` (разделитель - средняя точка);
-- stub: пунктирная рамка и подпись «не инициализирован»;
+- stub с `ambiguous=false`: пунктирная рамка и подпись «не инициализирован»;
+- stub с `ambiguous=true`: пунктирная рамка, подпись «неоднозначно» и список кандидатов, у каждого имя сервиса и имя тенанта; цель из списка сама не выбирается;
 - `stale`: opacity 0.45 и подпись «документация может быть неактуальна»;
 - БД внутри compound-узла сервиса.
 
@@ -61,4 +62,4 @@
 
 На графе открыт `EventSource` на `/api/v1/events?tenant_id=`. `job.succeeded`, `graph.changed`, `resolver.stub.replaced` перезапрашивают граф. `job.failed` показывает строку статуса у узла. `EVENT_ID_EXPIRED` (если клиент сам восстановил Last-Event-ID и получил 409) делает refetch и открывает поток заново. Хранение id - `sessionStorage` ключ `daas.lastEventId`.
 
-AC: AC-FRONTEND-001 .. AC-FRONTEND-015, AC-FRONTEND-020, AC-FRONTEND-021.
+AC: AC-FRONTEND-001, AC-FRONTEND-002, AC-FRONTEND-003, AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-008, AC-FRONTEND-009, AC-FRONTEND-010, AC-FRONTEND-011, AC-FRONTEND-012, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONTEND-015, AC-FRONTEND-020, AC-FRONTEND-021, AC-FRONTEND-022.
