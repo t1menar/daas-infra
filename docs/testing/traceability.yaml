@@ -1,5 +1,5 @@
 # Матрица AC тега spec-v1.1. Нормативный файл для scripts/check_traceability.py.
-# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. У passed волны 7 в notes указаны PR, sha и тесты. Читать удобнее docs/testing/traceability.md.
+# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. У passed волн 7 и 8 в notes указаны PR, sha и тесты. Читать удобнее docs/testing/traceability.md.
 # Тег spec-v1.1 ещё не поставлен. spec_commit записывается коммитом тега, когда тег появится.
 spec_tag: spec-v1.1
 ac_count: 208
@@ -339,7 +339,8 @@ items:
   test_path: tests/integration/core/test_ac_core_023.py
   data: два stub, у каждого одна интеграция, и сервис-цель
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore023LinkOneStub)."
 - ac_id: AC-CORE-024
   summary: Удаление сервиса B даёт 404, у A цель становится заглушкой «не инициализирован»
   source: docs/acceptance/core.md
@@ -367,7 +368,8 @@ items:
   test_path: tests/integration/core/test_ac_core_025.py
   data: stub с отпечатком, который появляется у сервиса после init
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore025StubReplaced), internal/resolver/plan_test.go (TestPlanNewServiceReplacesStub, TestPlanMissingFingerprintCreatesStub)."
 - ac_id: AC-CORE-026
   summary: В профиле test 91 день без коммитов даёт stale/no_commits, archived даёт stale/archived; вне test DAAS_CLOCK_NOW
     не читается
@@ -481,7 +483,8 @@ items:
   test_path: tests/integration/core/test_ac_core_033.py
   data: alias-fixtures.md, shop/checkout и payments/billing с алиасом pay-api
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore033OwnAlias), internal/resolver/plan_test.go (TestPlanOwnAliasBeatsForeign)."
 - ac_id: AC-CORE-034
   summary: Алиас ledger в двух чужих тенантах даёт заглушку ambiguous, кандидаты billing и reporter, confidence не high
   source: docs/acceptance/core.md
@@ -495,7 +498,8 @@ items:
   test_path: tests/integration/core/test_ac_core_034.py
   data: shop без алиаса ledger, payments/billing и audit/reporter
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore034AmbiguousAlias), internal/resolver/plan_test.go (TestPlanAmbiguousAliasCapsHigh, TestPlanAmbiguousAliasKeepsLow)."
 - ac_id: AC-CORE-035
   summary: Единственный чужой алиас fraud-api ведёт на billing без ambiguous
   source: docs/acceptance/core.md
@@ -509,7 +513,8 @@ items:
   test_path: tests/integration/core/test_ac_core_035.py
   data: алиас fraud-api только у payments/billing
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore035ForeignAlias), internal/resolver/plan_test.go (TestPlanSingleForeignAlias)."
 - ac_id: AC-CORE-036
   summary: Повтор алиаса pay-api в том же тенанте даёт 409 CONFLICT, в другом тенанте алиас разрешён
   source: docs/acceptance/core.md
@@ -537,7 +542,8 @@ items:
   test_path: tests/integration/core/test_ac_core_037.py
   data: fingerprint http_host=shared:8080
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore037FingerprintScope), internal/resolver/plan_test.go (TestPlanFingerprintAmbiguous, TestPlanFingerprintOwnTenantWins, TestPlanGrpcAmbiguous)."
 - ac_id: AC-CORE-038
   summary: Поиск stack=go и префикса селектора payments- возвращает только подходящий сервис, пустой результат даёт 200
   source: docs/acceptance/core.md
@@ -891,7 +897,8 @@ items:
   test_path: tests/integration/core/test_ac_core_062.py
   data: ответ integrations с одной базой имени checkout
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Владелец AC - T-AN-010, тест исполняется в daas-analyzer. Реализовано в https://github.com/t1menar/daas-analyzer/pull/11, sha мёрджа 3be8e584c0357b7c0a2cb612b009a81963a005f0. Тесты: tests/test_integrations_db.py::test_ac_core_062_db_checkout_database_node."
 - ac_id: AC-CORE-063
   summary: Второй POST того же окна заменяет diff_gzip и статус файла; превышение порога файлов обнуляет diff_gzip
   source: docs/acceptance/core.md
@@ -919,8 +926,8 @@ items:
   test_path: tests/integration/core/test_ac_core_064.py
   data: broker direction out и in, fingerprint stock.reserved
   llm_mode: none
-  status: planned
-  notes: В файле приёмки этот заголовок стоит ниже AC-CORE-065. Смысл критерия от порядка заголовков не зависит.
+  status: passed
+  notes: "В файле приёмки этот заголовок стоит ниже AC-CORE-065. Смысл критерия от порядка заголовков не зависит. Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore064BrokerFanout), internal/resolver/plan_test.go (TestPlanBrokerEdgeAndFanout)."
 - ac_id: AC-CORE-065
   summary: Если inventory инициализирован раньше billing, ResolveJob billing снимает заглушку topic:stock.reserved и не дублирует
     ребро
@@ -935,7 +942,8 @@ items:
   test_path: tests/integration/core/test_ac_core_065.py
   data: init inventory раньше billing, stub topic:stock.reserved
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore065InventoryFirst), internal/resolver/plan_test.go (TestPlanConsumerReplacesProducerStub, TestPlanBrokerWithoutConsumer)."
 - ac_id: AC-CORE-066
   summary: Если billing инициализирован раньше inventory, ResolveJob inventory строит одно ребро producer к consumer
   source: docs/acceptance/core.md
@@ -949,7 +957,8 @@ items:
   test_path: tests/integration/core/test_ac_core_066.py
   data: consumer stock.reserved protocol rabbitmq уже есть, заглушки ещё нет
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore066BillingFirst)."
 - ac_id: AC-CORE-067
   summary: Второй consumer того же топика добавляет второе ребро и не дублирует ребро на первого
   source: docs/acceptance/core.md
@@ -963,7 +972,8 @@ items:
   test_path: tests/integration/core/test_ac_core_067.py
   data: producer inventory и consumer billing уже связаны, заглушка снята
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/12, sha мёрджа 71cf2266c952869e666eed857f0444edf7f79a36. Тесты: internal/resolver/db_test.go (TestDBACCore067SecondConsumer), internal/resolver/plan_test.go (TestPlanSecondConsumerDoesNotDuplicate, TestPlanRepeatedBrokerHasNoSecondInsert)."
 - ac_id: AC-ANALYZER-001
   summary: Повтор init после падения на шаге api не вызывает LLM для project_map и modules
   source: docs/acceptance/analyzer.md
@@ -1023,7 +1033,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_004.py
   data: 'три ответа documentation: 20 букв и 0.2, 19 букв и 0.2, 20 букв и 0.5'
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/12, sha мёрджа e63b431dd30bf37273ce38218358970f1647d10f. Тесты: tests/test_documentation.py::test_ac_analyzer_004_cyrillic_ratio_gates_the_section, tests/test_documentation_db.py::test_ac_analyzer_004_db_ratio_writes_only_allowed_sections."
 - ac_id: AC-ANALYZER-005
   summary: Ссылка на файл, которого нет в клоне, даёт SOURCE_REF_MISSING и откатывает транзакцию документации
   source: docs/acceptance/analyzer.md
@@ -1037,7 +1048,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_005.py
   data: source_ref на missing.go
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/12, sha мёрджа e63b431dd30bf37273ce38218358970f1647d10f. Тесты: tests/test_documentation.py::test_ac_analyzer_005_missing_file_does_not_write, tests/test_documentation.py::test_second_section_with_missing_file_rolls_back_the_batch, tests/test_documentation_db.py::test_ac_analyzer_005_db_missing_file_rolls_back."
 - ac_id: AC-ANALYZER-006
   summary: 'На миллионе токенов следующий вызов не стартует: TOKEN_BUDGET_EXCEEDED, последний успешный шаг сохранён'
   source: docs/acceptance/analyzer.md
@@ -1051,7 +1063,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_006.py
   data: сумма токенов шагов 1000000
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/12, sha мёрджа e63b431dd30bf37273ce38218358970f1647d10f. Тесты: tests/test_documentation.py::test_ac_analyzer_006_budget_keeps_previous_step, tests/test_documentation_db.py::test_ac_analyzer_006_db_budget_keeps_last_step."
 - ac_id: AC-ANALYZER-007
   summary: Четыре ответа 429 роли ANALYSIS и затем валидный FALLBACK завершают шаг, в журнале 4 и 1 вызов
   source: docs/acceptance/analyzer.md
@@ -1361,7 +1374,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_028.py
   data: ответ triage class=structural
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/11, sha мёрджа 3be8e584c0357b7c0a2cb612b009a81963a005f0. Тесты: tests/test_integrations.py::test_ac_analyzer_028_structural_calls_integrations_and_minimal_edit, tests/test_integrations_db.py::test_ac_analyzer_028_db_structural_persists_and_calls_minimal_edit."
 - ac_id: AC-ANALYZER-029
   summary: Невалидный end_line и body_md длиннее 20000 не коммитятся; длина 20000 при верных строках коммитится
   source: docs/acceptance/analyzer.md
@@ -1375,7 +1389,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_029.py
   data: три ответа minimal-edit
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/12, sha мёрджа e63b431dd30bf37273ce38218358970f1647d10f. Тесты: tests/test_documentation.py::test_ac_analyzer_029_line_and_length_commit_rules, tests/test_documentation_db.py::test_ac_analyzer_029_db_line_and_length."
 - ac_id: AC-ANALYZER-030
   summary: Три ответа embeddings 500 без режима deterministic дают EMBEDDING_FAILED
   source: docs/acceptance/analyzer.md
@@ -1459,7 +1474,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_035.py
   data: набор разделов без прежнего slug old, source=reanalyze
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/12, sha мёрджа e63b431dd30bf37273ce38218358970f1647d10f. Тесты: tests/test_documentation.py::test_reanalyze_marks_missing_sections_for_deletion, tests/test_documentation_db.py::test_ac_analyzer_035_db_reanalyze_deletes_missing_section_and_chunks, tests/test_documentation_db.py::test_init_keeps_section_missing_from_the_answer."
 - ac_id: AC-ANALYZER-036
   summary: При лимите двух одновременных вызовов третий не уходит в мок, и это не ответ 429 наружу
   source: docs/acceptance/analyzer.md
@@ -1517,7 +1533,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_040.py
   data: ответ integrations с одним http
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/11, sha мёрджа 3be8e584c0357b7c0a2cb612b009a81963a005f0. Тесты: tests/test_integrations.py::test_ac_analyzer_040_http_row_and_fingerprint_are_prepared, tests/test_integrations_db.py::test_ac_analyzer_040_db_writes_http_and_fingerprint."
 - ac_id: AC-ANALYZER-041
   summary: Блок mermaid с синтаксической ошибкой сохраняется в body_md, job из-за mermaid не падает
   source: docs/acceptance/analyzer.md
@@ -1531,7 +1548,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_041.py
   data: раздел documentation с битым блоком mermaid
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/11, sha мёрджа 3be8e584c0357b7c0a2cb612b009a81963a005f0. Тесты: tests/test_integrations.py::test_ac_analyzer_041_broken_mermaid_is_kept, tests/test_integrations_db.py::test_ac_analyzer_041_db_keeps_broken_mermaid."
 - ac_id: AC-ANALYZER-042
   summary: В workflow CI analyzer есть lint, unit с порогом 80 процентов и образ linux/amd64 и linux/arm64
   source: docs/acceptance/analyzer.md
@@ -1587,7 +1605,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_046.py
   data: mocks/llm-mock/fixtures/inventory/integrations.json
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/11, sha мёрджа 3be8e584c0357b7c0a2cb612b009a81963a005f0. Тесты: tests/test_integrations.py::test_ac_analyzer_046_inventory_broker_is_rabbitmq_producer, tests/test_integrations_db.py::test_ac_analyzer_046_db_inventory_broker_protocol."
 - ac_id: AC-ANALYZER-047
   summary: GIT_ASKPASS печатает токен core, ключа шифрования в окружении нет; без токена clone идёт без кредов
   source: docs/acceptance/analyzer.md
@@ -1731,14 +1750,14 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-004.spec.ts
   data: ответ графа на 20 узлов и daas-frontend/src/graph/fixtures/graph-500.json, viewport 1280 на 720
   llm_mode: mock
-  status: planned
+  status: passed
   extra_tests:
   - test_id: T-FRONTEND-004-02
     level: e2e-ui
     harness: process
     test_path: tests/e2e/ui/frontend/ac-frontend-004-layout.ts
     summary: Раскладка ELK фикстуры 500 узлов и 700 рёбер быстрее 3000 мс без браузера
-  notes: Второй файл измеряет раскладку 500 узлов без браузера. Оба файла обязательны для passed.
+  notes: "Второй файл измеряет раскладку 500 узлов без браузера. Оба файла обязательны для passed. Реализовано в https://github.com/t1menar/daas-frontend/pull/5, sha мёрджа 9233e7cdb991f7c8adc38497feb642fc7ca2b417. Тесты: src/graph/layout.test.ts, src/graph/canvas.test.ts, src/graph/state.test.tsx, src/graph/graph-500.test.ts, src/graph/graph-500.timing.test.ts (один воркер, без coverage, порог строго 3000 мс), src/screens/graph-screen.test.tsx, e2e/graph-canvas.pw.ts."
 - ac_id: AC-FRONTEND-005
   summary: Узел базы целиком лежит внутри bounding box своего сервиса
   source: docs/acceptance/frontend.md
@@ -1752,7 +1771,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-005.spec.ts
   data: узел database с parent_id сервиса, Playwright boundingBox
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/5, sha мёрджа 9233e7cdb991f7c8adc38497feb642fc7ca2b417. Тесты: src/graph/layout.test.ts, src/graph/canvas.test.ts, src/screens/graph-screen.test.tsx, e2e/graph-canvas.pw.ts (bounding box базы внутри сервиса)."
 - ac_id: AC-FRONTEND-006
   summary: Заглушка рисуется пунктирной рамкой и текстом «не инициализирован»
   source: docs/acceptance/frontend.md
@@ -1794,7 +1814,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-008.spec.ts
   data: badge http=7 и grpc=3
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/5, sha мёрджа 9233e7cdb991f7c8adc38497feb642fc7ca2b417. Тесты: src/graph/edges.test.ts, e2e/graph-canvas.pw.ts."
 - ac_id: AC-FRONTEND-009
   summary: Клик по ребру показывает тип, синхронность, направление, метод, эндпоинт, описание, уверенность и ссылки
   source: docs/acceptance/frontend.md
@@ -2103,7 +2124,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-030.spec.ts
   data: ребро bidirectional=true
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/5, sha мёрджа 9233e7cdb991f7c8adc38497feb642fc7ca2b417. Тесты: src/graph/edges.test.ts, e2e/graph-canvas.pw.ts."
 - ac_id: AC-FRONTEND-031
   summary: Ссылка с source=manual показывает бейдж «вручную»
   source: docs/acceptance/frontend.md
