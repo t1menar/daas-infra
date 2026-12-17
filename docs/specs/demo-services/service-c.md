@@ -28,4 +28,4 @@ c-billing/
 
 Тенант при заведении в e2e - `payments`, не `shop`.
 
-Когда e2e позже регистрирует сервис `fraud-detector` с отпечатком `http_host=fraud-detector.internal:8080`, резолвер заменяет заглушку. Это AC-E2E-004. Сам репозиторий fraud-detector в комплекте демо не обязателен: достаточно минимального сервиса-заглушки в том же тесте, с одним README и `daas-meta.json`. Его кладёт задача T-E2E-001 в `demo-services/fraud-detector`.
+Когда e2e регистрирует сервис `fraud-detector` в тенанте `payments`, `repo_url` `file:///demo/fraud-detector`, отпечаток `http_host=fraud-detector.internal:8080`, резолвер заменяет заглушку. Это AC-E2E-004. Дерево уже лежит в `demo-services/fraud-detector` (README и `daas-meta.json`). `scripts/init-demo-repos.sh` копирует его в `.demo-work`, анализатор клонирует `file:///demo/fraud-detector`.
