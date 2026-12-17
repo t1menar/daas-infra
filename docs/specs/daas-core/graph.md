@@ -44,7 +44,7 @@
 
 Интеграция `kind=db` резолвером не меняется: analyzer уже поставил `target_node_id` на узел database.
 
-Интеграция `kind=broker` ищет цель не по своему отпечатку. `direction=out` это producer, `direction=in` это consumer. Ребро создаёт producer: от него к каждому живому сервису с активной интеграцией того же `fingerprint`, того же `broker_protocol`, `kind=broker` и `direction=in`. Ноль таких сервисов даёт stub `topic:{fingerprint}` с подписью `не инициализирован`. Два и больше дают по ребру на каждого. У топика это fan-out, а не stub `ambiguous`. Случайный выбор здесь не нужен. Правило неоднозначности [ADR-0042](../../adr/0042-fingerprint-ambiguity.md) остаётся для алиаса и для отпечатков `http`, `grpc` и `db`. Свой сервис из кандидатов исключается. Отпечаток топика в списке `fingerprints` сервиса направление не задаёт.
+Интеграция `kind=broker` ищет цель не по своему отпечатку. `direction=out` это producer, `direction=in` это consumer. Ребро создаёт producer: от него к каждому живому сервису с активной интеграцией того же `fingerprint`, того же `broker_protocol`, `kind=broker` и `direction=in`. Ноль таких сервисов даёт stub `topic:{fingerprint}` с подписью `не инициализирован`. Два и больше consumer дают по ребру на каждого. У топика это fan-out, а не stub `ambiguous`. Несколько producer того же топика тоже не дают stub `ambiguous`: у каждого своя исходящая интеграция и свои рёбра. Случайный выбор здесь не нужен. Правило неоднозначности [ADR-0042](../../adr/0042-fingerprint-ambiguity.md) остаётся для алиаса и для отпечатков `http`, `grpc` и `db`. Свой сервис из кандидатов исключается. Отпечаток топика в списке `fingerprints` сервиса направление не задаёт.
 
 Если `target_alias` пустой и kind не `db` и не `broker`, работает только отпечаток:
 

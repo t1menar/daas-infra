@@ -57,4 +57,4 @@ EMBEDDING не имеет модели FALLBACK. Три транспорта, з
 
 ## Последствия
 
-Тесты мока обязаны уметь последовательность «429, затем 200» и «невалидный JSON, затем валидный». Это AC-INFRA-006 и AC-ANALYZER-007. Бюджет схемы проверяет AC-ANALYZER-052: 4 вызова ANALYSIS и 4 вызова FALLBACK со `schema_fail`, затем `LLM_SCHEMA`. AC-E2E-010 кладёт в скрипт те же 8 элементов.
+Тесты мока обязаны уметь последовательность «429, затем 200» и «невалидный JSON, затем валидный». Это AC-INFRA-006 и AC-ANALYZER-007. Бюджет схемы проверяет [AC-ANALYZER-052](../acceptance/analyzer.md): 4 невалидных ответа ANALYSIS, затем 4 невалидных ответа FALLBACK, затем job failed с кодом `LLM_SCHEMA` из [errors.md](../specs/daas-analyzer/errors.md). AC-E2E-010 кладёт в скрипт те же 8 элементов.

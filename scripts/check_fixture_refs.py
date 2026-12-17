@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Проверяет, что пути фикстур мока есть в demo-services и JSON проходит схему.
 
-Мини-резолвер в check_graph ищет алиас только по имени ключа фикстуры.
-Он не читает service_alias, не моделирует тенант и не выполняет шаг 2 ResolveJob.
-Для демо A/B/C и Boutique этого хватает. Проверка не заменяет AC-CORE-065, AC-CORE-066 и AC-CORE-067.
+Скрипт не учитывает service_alias, тенанты и второй шаг ResolveJob.
+Эти случаи покрываются AC-CORE-065, AC-CORE-066 и AC-CORE-067.
 """
 
 from __future__ import annotations

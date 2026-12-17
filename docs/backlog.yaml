@@ -2137,7 +2137,7 @@ tasks:
   - критерии AC из задачи выполнены
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-007.md
-  - пересчитан docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
+  - сверен docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'HTTP, gRPC-клиент billing и Postgres checkout. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
@@ -2167,7 +2167,7 @@ tasks:
   - критерии AC из задачи выполнены
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-008.md
-  - пересчитан docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
+  - сверен docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'HTTP резерва, топик stock.reserved и Postgres. Объём задачи не урезать. model_tier
     это класс работы: фактическую модель берёт оркестратор по разделу 14 engineering-standards.'
@@ -2197,7 +2197,7 @@ tasks:
   - критерии AC из задачи выполнены
   - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-009.md
-  - пересчитан docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
+  - сверен docs/specs/demo-services/init-shas.txt и scripts/check_fixture_refs.py зелёный
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'gRPC Charge, потребитель топика и клиент незаведённого fraud-detector. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор

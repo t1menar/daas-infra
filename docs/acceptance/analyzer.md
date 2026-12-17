@@ -316,6 +316,6 @@ Then clone не начат, job status=failed, error_code=GIT_CREDENTIAL, attemp
 
 ### AC-ANALYZER-052
 
-Given скрипт мока для одной схемы отдаёт schema_fail на 4 вызова role ANALYSIS и на 4 вызова role FALLBACK
+Given для одной схемы мок возвращает 4 невалидных ответа role ANALYSIS, затем 4 невалидных ответа role FALLBACK
 When шаг этой схемы выполняется
-Then job_step failed с кодом LLM_SCHEMA, в журнале ровно 8 вызовов: 4 ANALYSIS и 4 FALLBACK
+Then job failed с кодом LLM_SCHEMA из errors.md, в журнале 4 вызова ANALYSIS и 4 вызова FALLBACK

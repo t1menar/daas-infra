@@ -17,7 +17,9 @@
 2. В своём тенанте никого и во всех тенантах ровно один - межтенантное ребро.
 3. Иначе stub `ambiguous=true`, `stub_key` = `fingerprint:{kind}:{value}`, кандидаты списком, уверенность не выше ранга 2 (`high` становится `medium`).
 
-Интеграция `kind=broker` этим списком не разбирается. Несколько consumer одного топика и протокола получают по ребру. Это fan-out из [0052-resolve-job-scope.md](0052-resolve-job-scope.md). Stub `ambiguous` для топика не создаётся.
+Для брокерного топика несколько consumer одного топика и протокола дают fan-out: по ребру от producer к каждому consumer. Заглушка `ambiguous` для такого топика не создаётся. Это [0052-resolve-job-scope.md](0052-resolve-job-scope.md) и graph.md.
+
+Правило ambiguous для отпечатка применяется к синхронным целям `http` и `grpc`. `kind=db` резолвер не выбирает. Несколько producer одного топика graph.md не помечает как ambiguous: у каждого своя исходящая интеграция и свои рёбра к consumer.
 
 ## Альтернативы
 
