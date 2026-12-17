@@ -59,12 +59,12 @@ flowchart LR
 
 | ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-INFRA-000 | [#3](https://github.com/t1menar/daas-infra/issues/3) | CI проверок спеки daas-infra | daas-infra | 0 | T4 | open | | |
-| T-CORE-000 | [#4](https://github.com/t1menar/daas-infra/issues/4) | CI daas-core | daas-core | 0 | T4 | open | | |
-| T-AN-000 | [#5](https://github.com/t1menar/daas-infra/issues/5) | CI daas-analyzer | daas-analyzer | 0 | T4 | open | | |
-| T-FE-000 | [#6](https://github.com/t1menar/daas-infra/issues/6) | CI daas-frontend | daas-frontend | 0 | T4 | open | | |
-| T-CI-000 | [#7](https://github.com/t1menar/daas-infra/issues/7) | CI daas-ci-runner | daas-ci-runner | 1 | T4 | open | | |
-| T-MCP-000 | [#8](https://github.com/t1menar/daas-infra/issues/8) | CI daas-mcp | daas-mcp | 1 | T4 | open | | |
+| T-INFRA-000 | [#3](https://github.com/t1menar/daas-infra/issues/3) | CI проверок спеки daas-infra | daas-infra | 0 | T4 | done | https://github.com/t1menar/daas-infra/pull/83 | 9cc0d6d5a5448a6459ab454415a7ff5785116f25 |
+| T-CORE-000 | [#4](https://github.com/t1menar/daas-infra/issues/4) | CI daas-core | daas-core | 0 | T4 | done | https://github.com/t1menar/daas-core/pull/1 | 20aa4d3f6cf539291d9219296449666234c7910b |
+| T-AN-000 | [#5](https://github.com/t1menar/daas-infra/issues/5) | CI daas-analyzer | daas-analyzer | 0 | T4 | done | https://github.com/t1menar/daas-analyzer/pull/1 | f8fc26fcbfaa8d75095723a9bfa2efb81478dfe2 |
+| T-FE-000 | [#6](https://github.com/t1menar/daas-infra/issues/6) | CI daas-frontend | daas-frontend | 0 | T4 | done | https://github.com/t1menar/daas-frontend/pull/1 | 3ef424cbed10942c4334c7b7a3c9c6f302cec76f |
+| T-CI-000 | [#7](https://github.com/t1menar/daas-infra/issues/7) | CI daas-ci-runner | daas-ci-runner | 1 | T4 | done | https://github.com/t1menar/daas-ci-runner/pull/1 | a26441d57b5ded32145c9118a8f2769c59d31dcc |
+| T-MCP-000 | [#8](https://github.com/t1menar/daas-infra/issues/8) | CI daas-mcp | daas-mcp | 1 | T4 | done | https://github.com/t1menar/daas-mcp/pull/1 | d816ec52c8917716376fa0840757e7e18e2b8944 |
 
 ### T-INFRA-000. CI проверок спеки daas-infra
 
@@ -112,7 +112,7 @@ Lint, unit, образ, testdata/update.json проходит схему UpdateR
 
 Спека: [ci.md](ci.md), [specs/daas-ci-runner/overview.md](specs/daas-ci-runner/overview.md)
 
-AC: AC-CIRUNNER-004
+AC: AC-CIRUNNER-012
 
 Зависит от волны: T-INFRA-000, T-CORE-000, T-AN-000, T-FE-000
 
@@ -130,10 +130,10 @@ AC: AC-MCP-011
 
 | ID | Issue | Задача | Репо | Волна | Модель | Статус | PR | sha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-INFRA-001 | [#9](https://github.com/t1menar/daas-infra/issues/9) | Compose Postgres, Qdrant, RabbitMQ и Nginx | daas-infra | 2 | T4 | open | | |
-| T-CORE-001 | [#10](https://github.com/t1menar/daas-infra/issues/10) | Каркас core | daas-core | 2 | T4 | open | | |
-| T-AN-001 | [#11](https://github.com/t1menar/daas-infra/issues/11) | Каркас analyzer | daas-analyzer | 2 | T4 | open | | |
-| T-FE-001 | [#12](https://github.com/t1menar/daas-infra/issues/12) | Каркас frontend | daas-frontend | 2 | T4 | open | | |
+| T-INFRA-001 | [#9](https://github.com/t1menar/daas-infra/issues/9) | Compose Postgres, Qdrant, RabbitMQ и Nginx | daas-infra | 2 | T4 | done | https://github.com/t1menar/daas-infra/pull/87 | 3d84355f735bb8e47cf2e0d44eaccb0b86e23939 |
+| T-CORE-001 | [#10](https://github.com/t1menar/daas-infra/issues/10) | Каркас core | daas-core | 2 | T4 | done | https://github.com/t1menar/daas-core/pull/2 | 95a9aa581a95ff3e3528d59a38dff783fa8d9282 |
+| T-AN-001 | [#11](https://github.com/t1menar/daas-infra/issues/11) | Каркас analyzer | daas-analyzer | 2 | T4 | done | https://github.com/t1menar/daas-analyzer/pull/2 | 51079519f556ada1ddbe46b1e6d93b4c52fc435f |
+| T-FE-001 | [#12](https://github.com/t1menar/daas-infra/issues/12) | Каркас frontend | daas-frontend | 2 | T4 | done | https://github.com/t1menar/daas-frontend/pull/2 | 45b4c3f5a1dd8652800e056f63b0838b4e68957f |
 | T-INFRA-002 | [#13](https://github.com/t1menar/daas-infra/issues/13) | Профиль test и llm-mock | daas-infra | 3 | T3 | open | | |
 | T-CORE-002 | [#14](https://github.com/t1menar/daas-infra/issues/14) | Миграции PostgreSQL | daas-core | 3 | T3 | open | | |
 | T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | Конверт ошибок | daas-core | 3 | T3 | open | | |

@@ -7,7 +7,7 @@
 Если тега spec-v1.1 нет, приёмка читается из рабочего дерева и печатается
 предупреждение. Если тег есть, а spec_commit в матрице нет, это тоже
 предупреждение, и приёмка сверяется с тегом. Несовпадение заданного spec_commit
-с тегом - ошибка. AC-CIRUNNER-012 без строки в backlog.yaml - предупреждение.
+с тегом - ошибка. Каждый AC приёмки должен быть в backlog.yaml.
 """
 
 from __future__ import annotations
@@ -23,8 +23,6 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TAG = "spec-v1.1"
 EXPECTED_TOTAL = 208
-# Убрать, когда Разработчик добавит AC-CIRUNNER-012 в T-CI-000 в backlog.yaml.
-BACKLOG_DEFERRED = {"AC-CIRUNNER-012"}
 YAML_PATH = ROOT / "docs" / "testing" / "traceability.yaml"
 MD_PATH = ROOT / "docs" / "testing" / "traceability.md"
 BACKLOG_PATH = ROOT / "docs" / "backlog.yaml"
@@ -359,10 +357,7 @@ def check_items(
                 )
             expected = backlog.get(ac_id, [])
             if normalized != expected:
-                if ac_id in BACKLOG_DEFERRED and not expected:
-                    pass
-                else:
-                    errors.append(f"{ac_id}: задачи {normalized} не совпали с бэклогом {expected}")
+                errors.append(f"{ac_id}: задачи {normalized} не совпали с бэклогом {expected}")
         if level in LEVEL_PREFIX:
             check_test_ref(
                 ac_id,
@@ -407,11 +402,7 @@ def check_items(
         errors.append(f"{ac_id} есть в матрице и нет в приёмке")
     backlog_set = set(backlog)
     for ac_id in sorted(tag_set - backlog_set):
-        message = f"{ac_id} есть в приёмке и нет в backlog.yaml"
-        if ac_id in BACKLOG_DEFERRED:
-            warnings.append(f"{message}: backlog обновит Разработчик, это не ошибка")
-        else:
-            errors.append(message)
+        errors.append(f"{ac_id} есть в приёмке и нет в backlog.yaml")
     for ac_id in sorted(backlog_set - tag_set):
         errors.append(f"{ac_id} есть в backlog.yaml и нет в приёмке")
     policy = document.get("policy") if isinstance(document.get("policy"), dict) else {}

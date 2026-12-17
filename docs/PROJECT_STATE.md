@@ -23,7 +23,7 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 | Роль | Сейчас |
 | --- | --- |
 | Аналитик | спека утверждена, дальше только отдельный тег |
-| Разработчик | берёт первые issues по зависимостям |
+| Разработчик | S0 (волны 0-1) и волна 2 (S1) завершены; идёт волна 3 (T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003) |
 | Тестировщик | не больше 2 агентов, проверяет AC после реализации |
 | Архитектор TwoAndEight | утвердил спеку, режим моделей grok-4.7-temporary |
 
@@ -76,7 +76,6 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 
 Противоречия дизайна закрыты ADR.
 
-- Разработчик добавляет AC-CIRUNNER-012 в T-CI-000 вместо AC-CIRUNNER-004 в [backlog.yaml](backlog.yaml). После этого BACKLOG_DEFERRED в `scripts/check_traceability.py` удаляется.
 - Тестировщик вписывает `spec_commit` в матрицу [testing/traceability.yaml](testing/traceability.yaml).
 - PR с исправлением fetch тега в CI: https://github.com/t1menar/daas-infra/pull/86
 

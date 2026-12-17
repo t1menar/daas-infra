@@ -2,7 +2,7 @@
 
 Нормативный файл для скрипта - [traceability.yaml](traceability.yaml). Эта страница собрана из него и проверяется тем же скриптом. План прогона: [test-plan.md](test-plan.md).
 
-Тег `spec-v1.1` ещё не поставлен. Критерии взяты из `docs/acceptance` рабочего дерева. Номера issues взяты из `docs/backlog.yaml`. AC-CIRUNNER-012 в бэклоге появится правкой Разработчика. Коммит тега записывается в матрицу, когда тег поставлен.
+Тег `spec-v1.1` ещё не поставлен. Критерии взяты из `docs/acceptance` рабочего дерева. Номера issues взяты из `docs/backlog.yaml`. Коммит тега записывается в матрицу, когда тег поставлен.
 
 В матрице 208 AC. Статус каждой строки `planned`: кода тестов ещё нет. Идентификатор теста не совпадает с идентификатором задачи бэклога: `T-CORE-001` - задача, `T-CORE-001-01` - тест AC-CORE-001. Строки «изъят» в число AC не входят.
 
@@ -191,7 +191,7 @@ AC в модуле: 12.
 | AC-CIRUNNER-001 | Команда update на ветке main сначала читает сервис, затем last-documented-sha и ожидает заданный sha | T-CI-002 (#48) | integration | process | T-CIRUNNER-001-01 | tests/integration/ci-runner/test_ac_ci_runner_001.py | ответ core: ветка main и sha 0123456789abcdef0123456789abcdef01234567 | none | planned |
 | AC-CIRUNNER-002 | Тело update содержит status=modified и непустой diff_gzip_base64, core отвечает 202 | T-CI-002 (#48) | integration | process | T-CIRUNNER-002-01 | tests/integration/ci-runner/test_ac_ci_runner_002.py | diff одного изменённого файла | none | planned |
 | AC-CIRUNNER-003 | Текущая ветка develop при цели main не выполняет POST и завершается кодом 0 | T-CI-002 (#48) | integration | process | T-CIRUNNER-003-01 | tests/integration/ci-runner/test_ac_ci_runner_003.py | git-ветка develop, target_branch main | none | planned |
-| AC-CIRUNNER-004 | В examples/gitlab-ci.yml у job docs стоят allow_failure true и правило только на DAAS_TARGET_BRANCH | T-CI-000 (#7), T-CI-003 (#49) | contract | static | T-CIRUNNER-004-01 | tests/contract/ci-runner/test_ac_ci_runner_004.py | файл examples/gitlab-ci.yml | none | planned |
+| AC-CIRUNNER-004 | В examples/gitlab-ci.yml у job docs стоят allow_failure true и правило только на DAAS_TARGET_BRANCH | T-CI-003 (#49) | contract | static | T-CIRUNNER-004-01 | tests/contract/ci-runner/test_ac_ci_runner_004.py | файл examples/gitlab-ci.yml | none | planned |
 | AC-CIRUNNER-005 | Если core не слушает порт, команда update завершается кодом 4 | T-CI-002 (#48) | integration | process | T-CIRUNNER-005-01 | tests/integration/ci-runner/test_ac_ci_runner_005.py | закрытый порт core | none | planned |
 | AC-CIRUNNER-006 | Посторонний токен из окружения не попадает в stdout, заголовок Authorization не логируется | T-CI-002 (#48) | integration | process | T-CIRUNNER-006-01 | tests/integration/ci-runner/test_ac_ci_runner_006.py | токен только в окружении процесса | none | planned |
 | AC-CIRUNNER-007 | Несовпадение DAAS_TARGET_BRANCH и ветки сервиса даёт код 2, лог BRANCH_MISMATCH и не выполняет POST | T-CI-001 (#43) | integration | process | T-CIRUNNER-007-01 | tests/integration/ci-runner/test_ac_ci_runner_007.py | DAAS_TARGET_BRANCH=develop, сервис на main | none | planned |
@@ -274,8 +274,8 @@ AC в модуле: 14.
 - AC-ANALYZER-003: Критерий общий для задач tree-sitter и шага api. Статус passed ставится, когда тест зелёный целиком.
 - AC-ANALYZER-018: Исполняемый повтор reaper описан в AC-CORE-055. Сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm.
 - AC-FRONTEND-004: Второй файл измеряет раскладку 500 узлов без браузера. Оба файла обязательны для passed.
-- AC-CIRUNNER-004: Тот же AC указан у каркаса CI и у задачи примеров pipeline.
-- AC-CIRUNNER-012: Владелец AC - T-CI-000. Пока критерия нет в backlog.yaml, расхождение с бэклогом предупреждает и не роняет проверку.
+- AC-CIRUNNER-004: Владелец AC - T-CI-003.
+- AC-CIRUNNER-012: Владелец AC - T-CI-000.
 - AC-INFRA-014: Общий критерий лимитов памяти профиля test. Отдельный функциональный AC у задач демо A, B и C в бэклоге не указан.
 - AC-E2E-011: На часах профиля test коммит 2026-12-01 свежий. Stale в этом сценарии только из-за archived.
 - AC-E2E-014: Вне обязательного CI, метка запуска real-llm. Ключ только из окружения DAAS_LLM_API_KEY.
