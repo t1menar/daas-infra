@@ -28,6 +28,31 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 
 Зависимости приложений используют `condition: service_healthy`.
 
+## Память
+
+Финальный запуск: MacBook M1 Pro, 16 ГБ, arm64. У каждого сервиса в `compose.yaml` ровно один предел `deploy.resources.limits.memory`. Других лимитов нет.
+
+| Сервис | Память | Профиль |
+| --- | --- | --- |
+| postgres | 512m | всегда |
+| qdrant | 1024m | всегда |
+| rabbitmq | 384m | всегда |
+| nginx | 64m | всегда |
+| core | 256m | всегда |
+| analyzer | 1024m | всегда |
+| frontend | 64m | всегда |
+| mcp | 256m | всегда |
+| llm-mock | 128m | test |
+| llm-bridge | 128m | test |
+| ci-emulator | 64m | test |
+| demo-a | 64m | test |
+| demo-b | 64m | test |
+| demo-c | 64m | test |
+
+Сумма всегда включённых сервисов 3584m. Профиль `test` добавляет 512m. Вместе 4096m. Решение: [ADR-0039](../../adr/0039-compose-memory.md).
+
+`DAAS_LLM_MAX_CONCURRENCY` остаётся 2: на этом ноутбуке analyzer не держит больше двух ответов модели сразу.
+
 ## Nginx
 
 `deploy/nginx.conf`:
