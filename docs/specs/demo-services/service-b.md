@@ -14,7 +14,7 @@ b-inventory/
 ```
 
 - HTTP `POST /v1/reservations` на `:8080`, operationId `createReservation`.
-- После резерва публикация в топик `stock.reserved`.
+- После резерва публикация в топик `stock.reserved` брокера RabbitMQ (`kind=broker`, `broker_protocol=rabbitmq`).
 - База Postgres `inventory`.
 
 Ожидаемые исходящие: топик `stock.reserved` (broker, async) и база `inventory` (db, sync). Входящий HTTP от checkout появится, когда резолвер сопоставит хост `inventory:8080` с отпечатком этого сервиса.

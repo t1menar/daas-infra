@@ -57,9 +57,10 @@
 | `DAAS_UPDATE_DIFF_MAX_FILES` | int | `80` | core | порог числа файлов |
 | `DAAS_UPDATE_DIFF_MAX_UNCOMPRESSED_BYTES` | int | `5242880` | core | жёсткий предел распаковки |
 | `DAAS_UPDATE_DIFF_MAX_COMPRESSED_BYTES` | int | `1048576` | core | жёсткий предел тела gzip |
-| `DAAS_STALE_AFTER_DAYS` | int | `90` | analyzer | порог устаревания по дате коммита |
+| `DAAS_STALE_AFTER_DAYS` | int | `90` | core, analyzer | порог устаревания по дате коммита. Reaper core и подготовка git analyzer читают одно значение |
 | `DAAS_GIT_DEPLOY_TOKEN` | string | пусто | analyzer | общий токен, если у тенанта своего нет |
 | `DAAS_GIT_HTTP_TIMEOUT_SEC` | int | `60` | analyzer | таймаут ls-remote и HTTP API провайдера |
+| `DAAS_GITHUB_API_URL` | url | `https://api.github.com` | analyzer | база GitHub API. Тест подставляет локальный фикстурный сервер |
 | `DAAS_SSE_RETENTION_HOURS` | int | `24` | core | сколько хранить SSE-строки outbox |
 | `DAAS_SSE_HEARTBEAT_SEC` | int | `15` | core | период heartbeat в потоке |
 | `DAAS_JOB_HEARTBEAT_SEC` | int | `15` | analyzer | как часто писать `job.heartbeat_at` |

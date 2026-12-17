@@ -20,9 +20,13 @@ Then у Go-маршрута есть code_path из tree-sitter, а example.rs �
 
 ### AC-ANALYZER-004
 
-Given ответ documentation с долей кириллицы среди букв вне кода 0.2 и в тексте больше 20 букв
+Given ответ documentation с долей кириллицы 0.2 и ровно 20 буквами вне кода
 When валидация шага
 Then ошибка RUSSIAN_RATIO и раздел не записан
+Given 19 букв и доля 0.2
+Then проверка пропущена и раздел записан
+Given 20 букв и доля 0.5
+Then раздел записан
 
 ### AC-ANALYZER-005
 
@@ -38,15 +42,15 @@ Then job failed с TOKEN_BUDGET_EXCEEDED, последний успешный jo
 
 ### AC-ANALYZER-007
 
-Given мок на ANALYSIS отвечает 429 три раза, затем FALLBACK отвечает валидной схемой
+Given скрипт мока на роль ANALYSIS и схему project_map отвечает 429 на 4 вызова, затем роль FALLBACK отвечает валидной схемой
 When шаг project_map
-Then job_step succeeded и в журнале есть вызов модели FALLBACK
+Then job_step succeeded, в журнале 4 вызова ANALYSIS и 1 вызов FALLBACK
 
 ### AC-ANALYZER-008
 
-Given провайдер отвечает 401
+Given скрипт мока на роль ANALYSIS отвечает 401
 When шаг стартует
-Then код LLM_AUTH и модели FALLBACK в журнале нет
+Then код LLM_AUTH и вызова роли FALLBACK в журнале нет
 
 ### AC-ANALYZER-009
 
@@ -118,13 +122,13 @@ Then diagnose_report в GET job равен этому JSON и body_md разде
 
 ### AC-ANALYZER-020
 
-Given публичный GitHub-репозиторий с archived=true и доступный API
+Given DAAS_GITHUB_API_URL указывает на локальный фикстурный сервер, репозиторий example/archived-demo, ответ 200 с archived=true
 When init дошёл до git
-Then service.archived=true и archived_known=true
-Given API ответил 403
+Then service.archived=true и archived_known=true, запрос ушёл только на этот URL
+Given тот же сервер отвечает 403
 Then archived_known=false и init не падает по этой причине
 Given file:// демо с daas-meta.json
-Then дата берётся из файла, HTTP к api.github.com нет
+Then дата берётся из файла, HTTP к фикстурному API нет
 
 ### AC-ANALYZER-021
 
@@ -137,3 +141,139 @@ Then Authorization равен `Bearer sample-key` без второго Bearer
 Given update упал после triage
 When job стал failed
 Then last_documented_sha прежний, в DLQ есть конверт, паспорт по-прежнему отдаёт старый sha
+
+### AC-ANALYZER-023
+
+Given git clone возвращает ненулевой код
+When init
+Then job failed и error_code=GIT_CLONE
+
+### AC-ANALYZER-024
+
+Given ls-remote не содержит целевую ветку
+When init
+Then error_code=GIT_BRANCH_NOT_FOUND и last_commit_at не записан
+
+### AC-ANALYZER-025
+
+Given хост отверг креды
+When init
+Then error_code=GIT_AUTH
+
+### AC-ANALYZER-026
+
+Given target_branch пустой и source=default, ls-remote HEAD указывает на main
+When подготовка git
+Then target_branch=main и source остаётся default
+
+### AC-ANALYZER-027
+
+Given потолок шага project_map 80000 и ответ модели оценивается выше
+When шаг заканчивается
+Then error_code=STEP_TOKEN_CEILING, предыдущий успешный шаг на месте
+
+### AC-ANALYZER-028
+
+Given triage class=structural и перечислены разделы
+When update
+Then вызывается шаг integrations и minimal-edit этих разделов
+
+### AC-ANALYZER-029
+
+Given minimal-edit с end_line больше числа строк файла
+When валидация
+Then запись не коммитится
+Given body_md длиной 20001
+Then запись не коммитится
+Given body_md длиной 20000 и валидные строки
+Then запись коммитится
+
+### AC-ANALYZER-030
+
+Given embeddings три раза отвечают 500 и режима deterministic нет
+When шаг индексации
+Then error_code=EMBEDDING_FAILED
+
+### AC-ANALYZER-031
+
+Given embeddings вернули 1023 числа
+When проверка
+Then error_code=EMBEDDING_DIM_MISMATCH и точка не записана
+
+### AC-ANALYZER-032
+
+Given алиас коллекции сменился в середине full_rebuild
+When сверка
+Then job failed и error_code=INDEX_ALIAS_MOVED
+
+### AC-ANALYZER-033
+
+Given нет таблицы schema_migrations
+When старт analyzer
+Then код выхода не 0 и лог MIGRATIONS_MISSING
+
+### AC-ANALYZER-034
+
+Given провайдер не прислал usage, промпт и ответ вместе 40 символов
+When шаг пишет token_usage
+Then записано 10 и output.usage_estimated=true
+
+### AC-ANALYZER-035
+
+Given реанализ вернул набор разделов без прежнего slug old
+When транзакция init-пайплайна с source=reanalyze
+Then раздел old удалён вместе с его чанками
+
+### AC-ANALYZER-036
+
+Given DAAS_LLM_MAX_CONCURRENCY=2 и уже два активных вызова
+When третьему вызову нужно стартовать
+Then он ждёт внутри процесса и наружу не уходит HTTP 429 из-за этого ожидания
+
+### AC-ANALYZER-037
+
+Given пустое description сервиса и ответ project_map с description и stack
+When шаг succeeded
+Then description и stack записаны
+
+### AC-ANALYZER-038
+
+Given шаг modules вернул JSON по схеме
+When процесс перезапущен
+Then LLM modules не вызывается повторно при том же input_hash
+
+### AC-ANALYZER-040
+
+Given ответ integrations с одним http и fingerprint
+When шаг succeeded
+Then в integration и fingerprint есть эта строка
+
+### AC-ANALYZER-041
+
+Given в разделе блок mermaid с синтаксической ошибкой
+When шаг documentation сохраняет раздел
+Then body_md содержит этот блок, job не падает из-за mermaid
+
+### AC-ANALYZER-042
+
+Given репозиторий daas-analyzer
+When смотрят workflow CI
+Then есть lint, unit с порогом 80 процентов и образ linux/amd64 и linux/arm64
+
+### AC-ANALYZER-043
+
+Given нет DAAS_ANALYZER_DATABASE_URL
+When старт
+Then код выхода 1 и лог CONFIG_INVALID
+
+### AC-ANALYZER-044
+
+Given last_commit_at на 91 день старше now и archived=false
+When подготовка git закончилась, reaper ещё не бегал
+Then analyzer уже записал staleness=stale и staleness_reason=no_commits
+
+### AC-ANALYZER-046
+
+Given фикстура inventory с топиком stock.reserved
+When шаг integrations записал строку
+Then kind=broker и broker_protocol=rabbitmq

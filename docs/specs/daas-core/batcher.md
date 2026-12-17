@@ -47,4 +47,4 @@
 
 Действие: статус `queued`, `base_sha` копируется из текущего `last_documented_sha`, outbox `job.update` и SSE `job.queued`. Если активного update другого job нет, это разрешено индексом. Если другой update ещё `queued`, `running` или `waiting_llm`, этот job остаётся `batching` до их завершения, даже если окно вышло. Проверка повторяется на следующем тике.
 
-AC: AC-CORE-006, AC-CORE-007, AC-CORE-008, AC-CORE-009, AC-CORE-010, AC-CORE-011, AC-CORE-030.
+AC: AC-CORE-006, AC-CORE-007, AC-CORE-008, AC-CORE-009, AC-CORE-010, AC-CORE-011, AC-CORE-030, AC-CORE-056, AC-CORE-057, AC-CORE-058, AC-CORE-059.

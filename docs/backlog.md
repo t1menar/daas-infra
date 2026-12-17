@@ -6,6 +6,8 @@
 
 Статус, PR и sha сюда пишет бот-участник после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
 
+DoD каждой задачи включает README сервиса и сверку контракта с `docs/contracts`. У задачи есть хотя бы один AC-ID.
+
 Машиночитаемая копия: [backlog.yaml](backlog.yaml).
 
 ```mermaid
@@ -78,7 +80,7 @@ Lint, unit, образ amd64 и arm64, spec.lock и сверка DDL с routes.t
 
 Спека: [ci.md](ci.md), [specs/daas-core/packages.md](specs/daas-core/packages.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-CORE-052
 
 Зависит от волны: нет
 
@@ -88,7 +90,7 @@ Lint, unit, образ на две архитектуры, сверка пром
 
 Спека: [ci.md](ci.md), [specs/daas-analyzer/packages.md](specs/daas-analyzer/packages.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-ANALYZER-042
 
 Зависит от волны: нет
 
@@ -98,7 +100,7 @@ Lint, unit, образ, пути клиента есть в OpenAPI закреп
 
 Спека: [ci.md](ci.md), [specs/daas-frontend/overview.md](specs/daas-frontend/overview.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-FRONTEND-034
 
 Зависит от волны: нет
 
@@ -118,7 +120,7 @@ Lint, unit, образ, схемы инструментов совпадают �
 
 Спека: [ci.md](ci.md), [specs/daas-mcp/overview.md](specs/daas-mcp/overview.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-MCP-011
 
 Зависит от волны: T-INFRA-000, T-CORE-000, T-AN-000, T-FE-000
 
@@ -175,7 +177,7 @@ AC: AC-INFRA-001, AC-INFRA-003, AC-INFRA-013
 
 Спека: [specs/daas-core/overview.md](specs/daas-core/overview.md), [specs/daas-core/config.md](specs/daas-core/config.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-CORE-053
 
 Зависит от волны: T-CI-000, T-MCP-000
 
@@ -185,7 +187,7 @@ AC: нет отдельного AC, проверка из CI этапа
 
 Спека: [specs/daas-analyzer/overview.md](specs/daas-analyzer/overview.md), [specs/daas-analyzer/config.md](specs/daas-analyzer/config.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-ANALYZER-043, AC-ANALYZER-033
 
 Зависит от волны: T-CI-000, T-MCP-000
 
@@ -195,7 +197,7 @@ Vite, React, strict TypeScript, пустой маршрут графа и кли
 
 Спека: [specs/daas-frontend/overview.md](specs/daas-frontend/overview.md), [specs/daas-frontend/config.md](specs/daas-frontend/config.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-FRONTEND-035
 
 Зависит от волны: T-CI-000, T-MCP-000
 
@@ -215,7 +217,7 @@ golang-migrate применяет DDL спеки, тест сравнивает 
 
 Спека: [data/postgres-ddl.sql](data/postgres-ddl.sql), [adr/0016-golang-migrate.md](adr/0016-golang-migrate.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-CORE-054
 
 Зависит от волны: T-INFRA-001, T-CORE-001, T-AN-001, T-FE-001
 
@@ -325,7 +327,7 @@ AC: AC-ANALYZER-001, AC-ANALYZER-002
 
 Спека: [analyzer/prompts/project-map.md](analyzer/prompts/project-map.md), [contracts/llm/project_map.schema.json](contracts/llm/project_map.schema.json)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-ANALYZER-037
 
 Зависит от волны: T-CORE-005, T-CORE-011, T-AN-005, T-AN-006
 
@@ -365,7 +367,7 @@ AC: AC-FRONTEND-001, AC-FRONTEND-002
 
 Спека: [analyzer/prompts/modules.md](analyzer/prompts/modules.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-ANALYZER-038
 
 Зависит от волны: T-AN-007, T-CORE-007, T-CORE-006, T-FE-002
 
@@ -375,7 +377,7 @@ AC: нет отдельного AC, проверка из CI этапа
 
 Спека: [analyzer/prompts/api.md](analyzer/prompts/api.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-ANALYZER-003
 
 Зависит от волны: T-AN-007, T-CORE-007, T-CORE-006, T-FE-002
 
@@ -405,7 +407,7 @@ AC: AC-FRONTEND-003
 
 Спека: [analyzer/prompts/integrations.md](analyzer/prompts/integrations.md), [analyzer/skills/no-secrets.md](analyzer/skills/no-secrets.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-ANALYZER-040, AC-ANALYZER-046, AC-ANALYZER-028, AC-ANALYZER-041
 
 Зависит от волны: T-AN-008, T-AN-009, T-CORE-008, T-FE-003
 
@@ -522,7 +524,7 @@ AC: AC-CORE-006, AC-CORE-007, AC-CORE-008, AC-CORE-030
 
 Спека: [specs/daas-ci-runner/overview.md](specs/daas-ci-runner/overview.md), [specs/daas-ci-runner/config.md](specs/daas-ci-runner/config.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-CIRUNNER-007, AC-CIRUNNER-008, AC-CIRUNNER-009, AC-CIRUNNER-010, AC-CIRUNNER-011
 
 Зависит от волны: T-AN-012, T-AN-013, T-FE-006, T-FE-008
 
@@ -685,7 +687,7 @@ AC: AC-MCP-005, AC-MCP-006, AC-MCP-007, AC-MCP-008
 
 Спека: [specs/daas-frontend/screens.md](specs/daas-frontend/screens.md)
 
-AC: нет отдельного AC, проверка из CI этапа
+AC: AC-FRONTEND-023
 
 Зависит от волны: T-CORE-016, T-AN-017, T-MCP-001, T-MCP-002
 
@@ -768,7 +770,7 @@ archived или коммит старше порога дней ставит sta
 
 Спека: [adr/0020-archived-and-last-commit.md](adr/0020-archived-and-last-commit.md)
 
-AC: AC-CORE-026
+AC: AC-ANALYZER-044
 
 Зависит от волны: T-CORE-019, T-CORE-020, T-CORE-021, T-CORE-022
 
@@ -778,7 +780,7 @@ Heartbeat старше 90 секунд возвращает job в очеред�
 
 Спека: [adr/0028-rabbit-ack-and-reaper.md](adr/0028-rabbit-ack-and-reaper.md)
 
-AC: AC-ANALYZER-018
+AC: AC-CORE-026, AC-CORE-048, AC-CORE-055
 
 Зависит от волны: T-CORE-019, T-CORE-020, T-CORE-021, T-CORE-022
 
@@ -903,7 +905,7 @@ AC: AC-E2E-005, AC-E2E-007, AC-E2E-008
 
 Спека: [acceptance/e2e.md](acceptance/e2e.md)
 
-AC: AC-E2E-009
+AC: AC-E2E-009, AC-CORE-039
 
 Зависит от волны: T-INFRA-005, T-E2E-001, T-E2E-002, T-E2E-003
 

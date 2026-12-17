@@ -2,9 +2,9 @@
 
 ### AC-CIRUNNER-001
 
-Given core отдаёт sha 0123456789abcdef0123456789abcdef01234567
-When запущена команда update на целевой ветке
-Then первый запрос runner - GET last-documented-sha, и в его ответе этот sha
+Given core отдаёт сервис с target_branch main и sha 0123456789abcdef0123456789abcdef01234567
+When запущена команда update на ветке main
+Then первый запрос - GET /api/v1/services/{id}, второй после проверки ветки - GET last-documented-sha, в его ответе этот sha
 
 ### AC-CIRUNNER-002
 
@@ -35,3 +35,33 @@ Then код выхода 4
 Given в окружении лежит посторонний токен
 When команда пишет лог
 Then в stdout нет подстроки токена и нет заголовка Authorization
+
+### AC-CIRUNNER-007
+
+Given DAAS_TARGET_BRANCH=develop, а GET сервиса возвращает target_branch main
+When команда update
+Then код выхода 2 и в логе BRANCH_MISMATCH, POST не выполняется
+
+### AC-CIRUNNER-008
+
+Given last-documented-sha отвечает 409 SERVICE_NOT_READY
+When команда update
+Then код выхода 3
+
+### AC-CIRUNNER-009
+
+Given documented sha ещё null
+When команда собирает тело
+Then поля diff_gzip_base64 в JSON нет
+
+### AC-CIRUNNER-010
+
+Given git diff --name-status содержит A, M, D и R
+When тело собрано
+Then status файлов равны added, modified, deleted, renamed
+
+### AC-CIRUNNER-011
+
+Given файл examples/github-actions.yml
+When его читают
+Then в нём есть daas-ci-runner update и push в ветку из vars.DAAS_TARGET_BRANCH

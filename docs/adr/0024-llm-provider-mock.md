@@ -15,23 +15,27 @@
 
 Эмулятор - процесс `mocks/llm-mock` в `daas-infra`, образ в профиле compose `test`. HTTP-процесс моков `llm-mock`, `llm-bridge` и `ci-emulator` один и тот же: FastAPI и uvicorn. Другой фреймворк не подставляется. Контракт llm-mock: `POST /v1/chat/completions` и `POST /v1/embeddings`, разбор заголовков как у OpenAI.
 
-Выбор фикстуры chat:
+Analyzer на каждый chat шлёт заголовки `X-Daas-Model-Role` (`ANALYSIS`, `FAST`, `EMBEDDING`, `FALLBACK`) и `X-Daas-Fixture-Key` (имя сервиса, нижний регистр, например `checkout`).
 
-1. Имя схемы `response_format.json_schema.name`.
-2. Иначе заголовок `X-Daas-Schema`.
-3. Файл `{fixtures}/{name}.json` - один ответ.
-4. Файл `{fixtures}/{name}.sequence.json` - массив ответов, которые отдаются по порядку и запоминаются в памяти процесса по ключу `name`. После конца массива повторяется последний элемент.
-5. Нет файла - 404, тело ошибки OpenAI с `code=MOCK_FIXTURE_NOT_FOUND`.
+Выбор фикстуры chat, по порядку:
 
-Заголовок `X-Daas-Mock-Error` на один запрос, он сильнее фикстуры:
+1. Если для пары (role, schema, key) есть непроигранный элемент скрипта `POST /__mock/script`, берётся он.
+2. Файл `{fixtures}/{key}/{schema}.json`, если заголовок ключа не пуст и файл есть.
+3. Файл `{fixtures}/{schema}.json`.
+4. Файл `{fixtures}/{key}/{schema}.sequence.json` или `{fixtures}/{schema}.sequence.json`: массив объектов. Элемент либо тело JSON ответа, либо `{"error":"429","model_role":"ANALYSIS"}`. Элемент с `model_role` применяется только к этой роли. После конца массива повторяется последний элемент.
+5. Нет файла - 404, `code=MOCK_FIXTURE_NOT_FOUND`.
 
-| Значение | Поведение |
-| --- | --- |
-| `429` | HTTP 429 |
-| `500` | HTTP 500 |
-| `timeout` | сервер спит до обрыва клиента |
-| `invalid_json` | HTTP 200 и `content` не JSON |
-| `schema_fail` | HTTP 200 и JSON без обязательных полей схемы |
+`POST /__mock/script` заменяет очередь. Тело:
+
+```json
+{"items":[{"model_role":"ANALYSIS","schema":"project_map","error":"429"},{"model_role":"FALLBACK","schema":"project_map","fixture":"project_map"}]}
+```
+
+`error` одно из `401`, `403`, `429`, `500`, `timeout`, `invalid_json`, `schema_fail`. Следующий подходящий запрос снимает один элемент. `DELETE /__mock/script` очищает очередь.
+
+Заголовок `X-Daas-Mock-Error` по-прежнему сильнее файла и скрипта и действует на один запрос. Допустимые значения те же, плюс `401` и `403`.
+
+Фикстуры `fixtures/checkout`, `fixtures/inventory`, `fixtures/billing` и `fixtures/<имя сервиса Boutique>` обязательны для e2e на mock: их `integrations.json` различаются и содержат рёбра из спек демо и Online Boutique. Общий `fixtures/integrations.json` - запасной ответ, не граф стенда.
 
 Эмбеддинги всегда считаются детерминированным алгоритмом из [../data/qdrant.md](../data/qdrant.md), размерность 1024. Фикстур векторов нет. Тот же заголовок ошибки работает и для embeddings.
 

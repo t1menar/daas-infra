@@ -53,10 +53,14 @@ Then создаётся второй job в статусе batching, running job
 
 ### AC-CORE-009
 
-Given несжатый diff больше 524288 байт и меньше жёсткого предела
+Given несжатый diff равен 524288 байт
 When POST updates
+Then 202 и force_full_reanalysis=false
+Given несжатый diff равен 524289 байт и меньше жёсткого предела
 Then 202 и force_full_reanalysis=true
-Given gzip больше 1048576 байт
+Given gzip равен 1048576 байт
+Then 202
+Given gzip равен 1048577 байт
 Then 413 DIFF_TOO_LARGE и job нет
 
 ### AC-CORE-010
@@ -69,9 +73,9 @@ Then 409 SERVICE_NOT_READY
 
 ### AC-CORE-011
 
-Given сервис готов
-When CI шлёт валидный POST updates
-Then ответ 202 приходит без ожидания анализатора
+Given analyzer остановлен, сервис готов, ветка main
+When 100 валидных POST updates равномерно за 60 с
+Then каждый ответ 202, p95 времени ответа меньше 200 мс
 
 ### AC-CORE-012
 
@@ -107,7 +111,7 @@ Then первый элемент match_type=exact и service_name checkout
 
 Given в outbox есть sse-событие job.started
 When клиент открывает GET /api/v1/events
-Then поток содержит строку id, event job.started и JSON data, затем heartbeat без id
+Then заголовки Content-Type text/event-stream, Cache-Control no-cache, X-Accel-Buffering no, есть строка retry: 3000, кадр id и event job.started, heartbeat без id приходит не позже 16 с
 
 ### AC-CORE-018
 
@@ -117,39 +121,45 @@ Then 409 EVENT_ID_EXPIRED и тело JSON, не поток
 
 ### AC-CORE-019
 
-Given job failed и attempt меньше 5
-When POST retry
-Then статус queued и attempt увеличен на 1
+Given job failed и attempt равен 4
+When POST /api/v1/ops/jobs/{id}/retry
+Then ответ 202, статус queued, attempt равен 5
+Given job failed и attempt равен 5
+Then ответ 409 и код JOB_NOT_RETRYABLE
 Given job succeeded
-Then 409 JOB_NOT_RETRYABLE
+Then ответ 409 и код JOB_NOT_RETRYABLE
 
 ### AC-CORE-020
 
 Given сервис без активного reanalyze
-When POST reanalyze
-Then 202 и новый job kind reanalyze
+When POST /api/v1/ops/services/{id}/reanalyze
+Then ответ 202 и новый job kind reanalyze
+Given активный reanalyze уже есть
+Then ответ 409 и код CONFLICT
 
 ### AC-CORE-021
 
 Given сервис без активного diagnose
-When POST diagnose
-Then 202 и job kind diagnose
+When POST /api/v1/ops/jobs/{id}/diagnose
+Then ответ 202 и job kind diagnose
+Given активный diagnose уже есть
+Then ответ 409 и код CONFLICT
 
 ### AC-CORE-022
 
 Given открытая строка DLQ
-When POST retry
-Then статус retried и сообщение снова в daas.jobs
+When POST /api/v1/ops/dlq/{id}/retry
+Then ответ 202, статус retried и сообщение снова в daas.jobs
 When POST discard на другой открытой строке
-Then статус discarded и в брокер ничего не ушло
+Then ответ 200, статус discarded и в брокер ничего не ушло
 When повторный discard
 Then 409 CONFLICT
 
 ### AC-CORE-023
 
-Given stub и сервис-цель
-When POST link
-Then интеграции смотрят на сервис, stub удалён, если ссылок не осталось
+Given два stub, у каждого одна интеграция, и сервис-цель
+When POST /api/v1/ops/stubs/{id}/link только для первого
+Then ответ 200, интеграция первого смотрит на сервис, первый stub удалён, второй stub и его интеграция на месте
 
 ### AC-CORE-024
 
@@ -198,9 +208,11 @@ Then в базе по-прежнему не больше одного update в 
 
 ### AC-CORE-031
 
-Given в тенанте 250 сервисов
-When GET списка с limit 100
-Then в ответе 100 элементов и next_cursor равен id сотого, полный граф отдельным запросом содержит все узлы этих сервисов
+Given в тенанте 250 сервисов с возрастающими id
+When GET списка с limit 100 без cursor
+Then в ответе 100 элементов и next_cursor равен id сотого
+When GET с этим cursor
+Then 100 элементов с 101-го по 200-й, пересечения с первой страницей нет
 
 ### AC-CORE-032
 
@@ -236,3 +248,157 @@ When POST второго сервиса в shop с aliases ["pay-api"]
 Then ответ 409, код CONFLICT, details.field=aliases, вторая строка сервиса не создана
 Given тот же aliases ["pay-api"] у нового сервиса в тенанте ops
 Then ответ 202 и алиас записан
+
+### AC-CORE-037
+
+Given два сервиса в разных тенантах с одним fingerprint http_host=shared:8080 и вызывающий в третьем тенанте без своего совпадения, target_alias пустой
+When отработал resolve
+Then stub ambiguous=true, stub_key fingerprint:http_host:shared:8080, два кандидата, confidence=medium и не high
+Given тот же отпечаток есть и у сервиса в тенанте вызывающего
+Then ребро на сервис своего тенанта, ambiguous=false
+
+### AC-CORE-038
+
+Given сервис на stack Go и log selector payments-api, другой сервис на stack Go без такого selector
+When POST /search с stack=go и log_selector_prefix=payments-
+Then в items только первый сервис
+Given нет совпадений
+Then ответ 200 и items пустой
+
+### AC-CORE-039
+
+Given фикстура daas-core/tests/load/seed.sql, seed 2000, 2000 сервисов в 10 тенантах
+When k6 50 VU 5 минут бьёт GET списка, GET passport, GET graph и POST search
+Then p95 списка, паспорта и search меньше 500 мс, p95 graph меньше 2000 мс, доля ответов не 2xx меньше 1 процента
+
+### AC-CORE-040
+
+Given у сервиса manual-группа логов и auto-группа
+When PATCH /api/v1/ops/services/{id} передаёт другой список log_groups и непустой target_branch
+Then manual-группы заменены целиком, auto-группа на месте, target_branch_source=explicit
+
+### AC-CORE-041
+
+Given тенант с deploy_token_set=true
+When PATCH с clear_deploy_token=true
+Then ответ 200 и deploy_token_set=false
+When DELETE тенанта
+Then ответ 204, повторный GET даёт 404
+
+### AC-CORE-042
+
+Given repo_url http://example.com/a или repo_path ../x
+When POST сервиса
+Then 400 VALIDATION_ERROR
+
+### AC-CORE-043
+
+Given сервис удалён
+When повторный DELETE
+Then 404 SERVICE_NOT_FOUND
+
+### AC-CORE-044
+
+Given Postgres недоступен
+When GET /readyz
+Then 503 NOT_READY
+
+### AC-CORE-045
+
+Given любой ответ core, включая 404
+When смотрят заголовки
+Then есть X-Trace-Id в формате UUID
+
+### AC-CORE-046
+
+Given sse-события двух тенантов
+When GET /events?tenant_id= одного
+Then в потоке только его события и события с пустым tenant
+Given событие старше DAAS_SSE_RETENTION_HOURS и state=published
+When прошёл часовой цикл очистки
+Then строки больше нет
+
+### AC-CORE-047
+
+Given один и тот же payload доставлен в q.dlq дважды
+When приёмник записал dlq_message
+Then строка одна, второй раз только consumer_inbox с тем же sha256
+
+### AC-CORE-048
+
+Given job running, heartbeat старше 90 с, attempt равен 5
+When reaper сработал
+Then статус failed, код JOB_STALE, в outbox routing_key dlq.job
+
+### AC-CORE-049
+
+Given цепочка сервисов
+When GET /api/v1/services/{id}/impact?depth=3
+Then ответ 200, схема Impact, depth не больше 3
+
+### AC-CORE-050
+
+Given нет exact-совпадения и в Qdrant есть точка
+When POST /search
+Then первый элемент match_type=hybrid и score посчитан RRF с k=60
+
+### AC-CORE-051
+
+Given токен зашифрован ключом версии 1, в env задан предыдущий ключ как текущий после ротации записей нет
+When core читает ciphertext старой версии
+Then расшифровка идёт предыдущим ключом, ответ наружу ciphertext не содержит
+
+### AC-CORE-052
+
+Given репозиторий daas-core
+When смотрят workflow CI
+Then есть job lint, unit с порогом 80 процентов и сборка linux/amd64 и linux/arm64
+
+### AC-CORE-053
+
+Given процесс core без DAAS_DATABASE_URL
+When старт
+Then код выхода 1 и лог CONFIG_INVALID
+Given URL задан
+When GET /healthz
+Then 200 и status=ok
+
+### AC-CORE-054
+
+Given файл миграции 000001_init.up.sql
+When сравнивают с docs/data/postgres-ddl.sql без строк BEGIN и COMMIT
+Then тексты совпадают
+
+### AC-CORE-055
+
+Given heartbeat старше 90 секунд и attempt равен 1
+When reaper сработал
+Then job снова queued, attempt равен 2, в outbox новое сообщение exchange=daas.retry
+
+### AC-CORE-056
+
+Given 19 коммитов в одном batching
+When приходит 20-й sha
+Then в той же транзакции POST статус становится queued
+When приходит 21-й sha
+Then это новый job batching, в первом 20 коммитов
+
+### AC-CORE-057
+
+Given коммиты приходят каждую секунду дольше 120 с и число ещё меньше 20
+When created_at первого старше 120 с
+Then job переведён в queued, даже если тишина не наступила
+
+### AC-CORE-058
+
+Given target_branch сервиса main
+When POST updates с branch develop
+Then 409 BRANCH_MISMATCH и job_commit не создан
+
+### AC-CORE-059
+
+Given 81 файл в updates и размер diff ниже порога байт
+When POST updates
+Then 202 и force_full_reanalysis=true
+Given повтор того же sha, job уже succeeded
+Then 202, тот же job_id, idempotent_replay=true, status=succeeded

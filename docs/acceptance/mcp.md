@@ -46,10 +46,22 @@ Then nodes и edges совпадают с GET graph
 
 Given цепочка checkout, inventory, billing глубины 2
 When impact_analysis depth 3
-Then в ответе есть соседи и distance не больше 3, при обрезании лимита 200 truncated=true
+Then в ответе есть inventory и billing, distance не больше 3, truncated=false
 
 ### AC-MCP-009
 
 Given любой инструмент
 When смотрят журнал HTTP-клиента MCP за вызов
 Then нет методов кроме GET и одного POST на /api/v1/search
+
+### AC-MCP-010
+
+Given фикстура графа из 201 узла цепочкой
+When impact_analysis depth 5
+Then truncated=true и в items не больше 200 узлов
+
+### AC-MCP-011
+
+Given репозиторий daas-mcp
+When смотрят workflow CI
+Then есть lint, unit с порогом 80 процентов и образ linux/amd64 и linux/arm64

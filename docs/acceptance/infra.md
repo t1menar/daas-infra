@@ -4,7 +4,7 @@
 
 Given чистый docker на arm64
 When поднят compose без профиля
-Then postgres, qdrant, rabbitmq и nginx healthy, GET /healthz nginx возвращает 200
+Then не позже 120 с postgres, qdrant, rabbitmq и nginx healthy, GET /healthz nginx возвращает 200. Превышение 120 с - провал
 
 ### AC-INFRA-002
 
@@ -70,9 +70,9 @@ Then core ответил 202 и эмулятор вернул этот же ст
 
 ### AC-INFRA-012
 
-Given исходники A, B и C
-When их читает ревьюер по спеке демо
-Then в A есть HTTP, gRPC-клиент и Postgres, в B есть HTTP, топик и Postgres, в C есть gRPC-сервер, потребитель топика и клиент fraud-detector.internal
+Given каталоги demo-services/a-checkout, b-inventory и c-billing уже созданы задачами демо
+When тест выполняет `rg -n -e 'http://inventory:8080/v1/reservations' -e 'billing.Billing/Charge' -e 'stock.reserved' -e 'fraud-detector.internal:8080' demo-services`
+Then код выхода 0 и каждая из четырёх строк найдена хотя бы один раз
 
 ### AC-INFRA-013
 
@@ -85,3 +85,11 @@ Then postgres 512m, qdrant 1024m, rabbitmq 384m, nginx 64m, core 256m, analyzer 
 Given compose.yaml с профилем test
 When читают deploy.resources.limits.memory сервисов профиля
 Then llm-mock 128m, llm-bridge 128m, ci-emulator 64m, demo-a 64m, demo-b 64m, demo-c 64m
+
+### AC-INFRA-016
+
+Given заголовок X-Daas-Fixture-Key=checkout и схема integrations
+When POST /v1/chat/completions
+Then content взят из fixtures/checkout/integrations.json, а не из общего fixtures/integrations.json
+Given ключа нет в каталоге
+Then берётся общий файл схемы

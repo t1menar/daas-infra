@@ -24,6 +24,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-000.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Workflow docs.yml гоняет OpenAPI, AsyncAPI, JSON Schema, DDL, Mermaid, ссылки
@@ -45,10 +46,12 @@ tasks:
   spec_refs:
   - docs/ci.md
   - docs/specs/daas-core/packages.md
-  ac_ids: []
+  ac_ids:
+  - AC-CORE-052
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-000.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Lint, unit, образ amd64 и arm64, spec.lock и сверка DDL с routes.txt. Объём
@@ -70,10 +73,12 @@ tasks:
   spec_refs:
   - docs/ci.md
   - docs/specs/daas-analyzer/packages.md
-  ac_ids: []
+  ac_ids:
+  - AC-ANALYZER-042
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-000.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Lint, unit, образ на две архитектуры, сверка промптов с тегом спеки. Объём
@@ -95,10 +100,12 @@ tasks:
   spec_refs:
   - docs/ci.md
   - docs/specs/daas-frontend/overview.md
-  ac_ids: []
+  ac_ids:
+  - AC-FRONTEND-034
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-000.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Lint, unit, образ, пути клиента есть в OpenAPI закреплённого тега. Объём
@@ -129,6 +136,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CI-000.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Lint, unit, образ, testdata/update.json проходит схему UpdateRequest. Объём
@@ -154,10 +162,12 @@ tasks:
   spec_refs:
   - docs/ci.md
   - docs/specs/daas-mcp/overview.md
-  ac_ids: []
+  ac_ids:
+  - AC-MCP-011
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-MCP-000.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Lint, unit, образ, схемы инструментов совпадают с docs/contracts/mcp на теге.
@@ -187,6 +197,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Поднимается здоровый стек, /healthz отвечает, /api и /mcp маршрутизируются.
@@ -210,10 +221,12 @@ tasks:
   spec_refs:
   - docs/specs/daas-core/overview.md
   - docs/specs/daas-core/config.md
-  ac_ids: []
+  ac_ids:
+  - AC-CORE-053
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Модуль Go, slog, healthz и readyz, конфиг падает без обязательных env. Объём
@@ -237,10 +250,13 @@ tasks:
   spec_refs:
   - docs/specs/daas-analyzer/overview.md
   - docs/specs/daas-analyzer/config.md
-  ac_ids: []
+  ac_ids:
+  - AC-ANALYZER-043
+  - AC-ANALYZER-033
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Пакет Python, structlog, healthz, отказ если нет schema_migrations. Объём
@@ -264,10 +280,12 @@ tasks:
   spec_refs:
   - docs/specs/daas-frontend/overview.md
   - docs/specs/daas-frontend/config.md
-  ac_ids: []
+  ac_ids:
+  - AC-FRONTEND-035
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Vite, React, strict TypeScript, пустой маршрут графа и клиент API. Объём
@@ -298,9 +316,11 @@ tasks:
   - AC-INFRA-005
   - AC-INFRA-006
   - AC-INFRA-014
+  - AC-INFRA-016
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Мок отдаёт фикстуры по имени схемы, режимы ошибок и детерминированный вектор
@@ -326,10 +346,12 @@ tasks:
   spec_refs:
   - docs/data/postgres-ddl.sql
   - docs/adr/0016-golang-migrate.md
-  ac_ids: []
+  ac_ids:
+  - AC-CORE-054
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'golang-migrate применяет DDL спеки, тест сравнивает файлы после снятия BEGIN
@@ -356,9 +378,11 @@ tasks:
   - docs/specs/daas-core/errors.md
   ac_ids:
   - AC-CORE-028
+  - AC-CORE-044
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-010.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Любая ошибка HTTP имеет код, русское сообщение и details. Объём задачи не
@@ -388,6 +412,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-003.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Функция dense и sparse совпадает с моком и не ходит в сеть. Объём задачи
@@ -415,9 +440,12 @@ tasks:
   ac_ids:
   - AC-CORE-001
   - AC-CORE-002
+  - AC-CORE-041
+  - AC-CORE-045
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-004.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Создание и список тенантов, конфликт имени, секрет не возвращается. Объём
@@ -445,9 +473,11 @@ tasks:
   - docs/adr/0014-deploy-token-encryption.md
   ac_ids:
   - AC-CORE-005
+  - AC-CORE-051
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-003.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'AES-256-GCM, префикс версии, AAD равен id тенанта. Объём задачи не урезать.
@@ -477,9 +507,16 @@ tasks:
   - AC-ANALYZER-007
   - AC-ANALYZER-008
   - AC-ANALYZER-021
+  - AC-ANALYZER-023
+  - AC-ANALYZER-027
+  - AC-ANALYZER-030
+  - AC-ANALYZER-031
+  - AC-ANALYZER-034
+  - AC-ANALYZER-036
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Три транспорта, затем FALLBACK, 401 без смены модели, ключ нормализуется.
@@ -507,9 +544,13 @@ tasks:
   - docs/adr/0020-archived-and-last-commit.md
   ac_ids:
   - AC-ANALYZER-020
+  - AC-ANALYZER-024
+  - AC-ANALYZER-025
+  - AC-ANALYZER-026
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-004.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'ls-remote, default branch, API archived, daas-meta.json для file. Объём задачи
@@ -540,9 +581,12 @@ tasks:
   - AC-CORE-004
   - AC-CORE-031
   - AC-CORE-036
+  - AC-CORE-042
+  - AC-CORE-043
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-005.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'POST сервиса пишет manual-поля, job queued и outbox job.init. Список по 100.
@@ -569,9 +613,11 @@ tasks:
   - docs/adr/0010-outbox-ownership.md
   ac_ids:
   - AC-CORE-027
+  - AC-CORE-047
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-011.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Единственный публикатор читает pending и помечает published. Объём задачи
@@ -601,6 +647,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-005.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Шесть языков отдают символы, прочие файлы идут как unparsed. Объём задачи
@@ -631,6 +678,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-006.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Успешный шаг с тем же input_hash не вызывает модель. Объём задачи не урезать.
@@ -656,10 +704,12 @@ tasks:
   spec_refs:
   - docs/analyzer/prompts/project-map.md
   - docs/contracts/llm/project_map.schema.json
-  ac_ids: []
+  ac_ids:
+  - AC-ANALYZER-037
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-007.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Шаг пишет стек и описание, если описание было пустым. Объём задачи не урезать.
@@ -689,6 +739,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-007.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Список, тело и версии раздела. Объём задачи не урезать. model_tier это класс
@@ -714,9 +765,11 @@ tasks:
   - docs/specs/daas-core/catalog.md
   ac_ids:
   - AC-CORE-012
+  - AC-CORE-040
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-006.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Паспорт собирает manual и auto без значений env. Объём задачи не урезать.
@@ -744,9 +797,11 @@ tasks:
   ac_ids:
   - AC-FRONTEND-001
   - AC-FRONTEND-002
+  - AC-FRONTEND-024
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Селектор пишет localStorage, форма создаёт тенант. Объём задачи не урезать.
@@ -771,10 +826,12 @@ tasks:
   - T-FE-002
   spec_refs:
   - docs/analyzer/prompts/modules.md
-  ac_ids: []
+  ac_ids:
+  - AC-ANALYZER-038
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-008.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Чекпоинт modules сохраняет JSON каталогов. Объём задачи не урезать. model_tier
@@ -798,10 +855,12 @@ tasks:
   - T-FE-002
   spec_refs:
   - docs/analyzer/prompts/api.md
-  ac_ids: []
+  ac_ids:
+  - AC-ANALYZER-003
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-009.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Операции и контракты пишутся в Postgres. Объём задачи не урезать. model_tier
@@ -832,6 +891,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-008.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Одна линия на пару, бейдж, foreign и ui_state. Объём задачи не урезать. model_tier
@@ -860,6 +920,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-003.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Форма шлёт ветку, ссылки и группы логов и открывает граф после 202. Объём
@@ -885,10 +946,15 @@ tasks:
   spec_refs:
   - docs/analyzer/prompts/integrations.md
   - docs/analyzer/skills/no-secrets.md
-  ac_ids: []
+  ac_ids:
+  - AC-ANALYZER-040
+  - AC-ANALYZER-046
+  - AC-ANALYZER-028
+  - AC-ANALYZER-041
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-010.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Интеграции, отпечатки и key_env без значений. Объём задачи не урезать. model_tier
@@ -916,9 +982,12 @@ tasks:
   - AC-ANALYZER-004
   - AC-ANALYZER-005
   - AC-ANALYZER-006
+  - AC-ANALYZER-029
+  - AC-ANALYZER-035
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-011.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Русский текст, живые source_ref, потолок токенов. Объём задачи не урезать.
@@ -947,9 +1016,11 @@ tasks:
   - AC-FRONTEND-004
   - AC-FRONTEND-005
   - AC-FRONTEND-008
+  - AC-FRONTEND-030
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-004.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Ортогональная раскладка один раз, БД внутри сервиса, бейдж на ребре. Объём
@@ -980,9 +1051,12 @@ tasks:
   - AC-FRONTEND-013
   - AC-FRONTEND-014
   - AC-FRONTEND-022
+  - AC-FRONTEND-031
+  - AC-FRONTEND-033
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-005.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Заглушка, пунктир предполагаемой связи, чужой тенант, приглушённое устаревание.
@@ -1011,9 +1085,11 @@ tasks:
   - docs/adr/0032-chunk-step-offsets.md
   ac_ids:
   - AC-ANALYZER-013
+  - AC-ANALYZER-032
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-012.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'План границ или детерминированная нарезка, upsert точек. Объём задачи не
@@ -1040,9 +1116,11 @@ tasks:
   - docs/adr/0028-rabbit-ack-and-reaper.md
   ac_ids:
   - AC-ANALYZER-017
+  - AC-ANALYZER-018
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-013.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Ack после чекпоинта, heartbeat, отмена job уважается. Объём задачи не урезать.
@@ -1071,9 +1149,11 @@ tasks:
   - AC-FRONTEND-010
   - AC-FRONTEND-011
   - AC-FRONTEND-021
+  - AC-FRONTEND-029
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-006.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Таб документации рендерит markdown и не даёт его редактировать. Объём задачи
@@ -1103,6 +1183,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-008.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Битая диаграмма показывает ошибку и не роняет панель. Объём задачи не урезать.
@@ -1133,6 +1214,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-013.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'last-documented-sha и POST updates отвечают 202 сразу. Объём задачи не урезать.
@@ -1162,9 +1244,11 @@ tasks:
   - AC-CORE-007
   - AC-CORE-008
   - AC-CORE-030
+  - AC-CORE-049
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-014.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Окно 30 секунд, максимум 20 коммитов и 120 секунд, одно активное обновление.
@@ -1190,10 +1274,16 @@ tasks:
   spec_refs:
   - docs/specs/daas-ci-runner/overview.md
   - docs/specs/daas-ci-runner/config.md
-  ac_ids: []
+  ac_ids:
+  - AC-CIRUNNER-007
+  - AC-CIRUNNER-008
+  - AC-CIRUNNER-009
+  - AC-CIRUNNER-010
+  - AC-CIRUNNER-011
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CI-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Команда update читает env и пишет JSON-логи без секретов. Объём задачи не
@@ -1223,6 +1313,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-014.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Класс cosmetic не переписывает разделы и двигает sha. Объём задачи не урезать.
@@ -1249,9 +1340,14 @@ tasks:
   - docs/adr/0021-diff-size-full-reanalysis.md
   ac_ids:
   - AC-CORE-009
+  - AC-CORE-056
+  - AC-CORE-057
+  - AC-CORE-058
+  - AC-CORE-059
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-015.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Свыше порога ставится полный реанализ, сверх жёсткого gzip ответ 413. Объём
@@ -1283,6 +1379,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-015.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Точечная правка в одной транзакции с outbox, сбой оставляет прежний sha.
@@ -1312,6 +1409,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-016.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Меняются только чанки с новым content_hash. Объём задачи не урезать. model_tier
@@ -1344,6 +1442,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CI-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Runner спрашивает sha, шлёт gzip diff и пропускает нецелевую ветку. Объём
@@ -1373,6 +1472,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CI-003.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Пример GitLab содержит allow_failure и правило целевой ветки. Объём задачи
@@ -1404,6 +1504,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-006.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'POST /emulate/push пересылает тот же контракт в core. Объём задачи не урезать.
@@ -1432,9 +1533,11 @@ tasks:
   ac_ids:
   - AC-CORE-017
   - AC-CORE-018
+  - AC-CORE-046
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-017.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Кадры id event data, Last-Event-ID и 409 на протухший id. Объём задачи не
@@ -1464,6 +1567,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-010.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'job.succeeded перезапрашивает граф без перезагрузки страницы. Объём задачи
@@ -1491,9 +1595,12 @@ tasks:
   - docs/adr/0011-hybrid-search-rrf.md
   ac_ids:
   - AC-CORE-016
+  - AC-CORE-038
+  - AC-CORE-050
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-016.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Точные поля Postgres впереди RRF dense и sparse. Объём задачи не урезать.
@@ -1525,6 +1632,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-017.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Новая коллекция, сверка count, запрет смешивать источники векторов. Объём
@@ -1556,6 +1664,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-MCP-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Семь инструментов, только чтение и POST search. Объём задачи не урезать.
@@ -1584,9 +1693,11 @@ tasks:
   - AC-MCP-002
   - AC-MCP-003
   - AC-MCP-004
+  - AC-MCP-010
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-MCP-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Ответы совпадают с GET и POST core. Объём задачи не урезать. model_tier это
@@ -1619,6 +1730,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-MCP-003.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'impact_analysis обходит граф не глубже заданного depth. Объём задачи не урезать.
@@ -1643,10 +1755,12 @@ tasks:
   - T-MCP-002
   spec_refs:
   - docs/specs/daas-frontend/screens.md
-  ac_ids: []
+  ac_ids:
+  - AC-FRONTEND-023
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-012.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Поиск выбранного тенанта показывает exact выше hybrid. Объём задачи не урезать.
@@ -1676,6 +1790,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-009.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Клик по линии открывает тип, направление, метод и уверенность. Объём задачи
@@ -1708,9 +1823,11 @@ tasks:
   - AC-CORE-033
   - AC-CORE-034
   - AC-CORE-035
+  - AC-CORE-037
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-018.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Неизвестная цель становится заглушкой и заменяется после появления сервиса.
@@ -1740,6 +1857,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-019.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'DELETE сервиса оставляет зависимым stub. Объём задачи не урезать. model_tier
@@ -1771,6 +1889,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-020.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Retry, reanalyze, diagnose и cancel по допустимым статусам. Объём задачи
@@ -1800,6 +1919,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-021.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Приём q.dlq, retry публикует снова, discard только меняет статус. Объём задачи
@@ -1829,6 +1949,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-022.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'PATCH заменяет manual-массивы и не трогает auto. Link переназначает цель.
@@ -1854,10 +1975,11 @@ tasks:
   spec_refs:
   - docs/adr/0020-archived-and-last-commit.md
   ac_ids:
-  - AC-CORE-026
+  - AC-ANALYZER-044
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-021.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'archived или коммит старше порога дней ставит staleness=stale. Объём задачи
@@ -1883,10 +2005,13 @@ tasks:
   spec_refs:
   - docs/adr/0028-rabbit-ack-and-reaper.md
   ac_ids:
-  - AC-ANALYZER-018
+  - AC-CORE-026
+  - AC-CORE-048
+  - AC-CORE-055
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-CORE-024.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Heartbeat старше 90 секунд возвращает job в очередь или закрывает пятую попытку.
@@ -1917,6 +2042,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-AN-019.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'До 8 раундов инструментов, отчёт в diagnose_report, разделы не переписываются.
@@ -1946,9 +2072,14 @@ tasks:
   - AC-FRONTEND-017
   - AC-FRONTEND-018
   - AC-FRONTEND-019
+  - AC-FRONTEND-025
+  - AC-FRONTEND-026
+  - AC-FRONTEND-027
+  - AC-FRONTEND-028
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-011.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Jobs, DLQ, заглушки, правка паспорта и тенанта без редактора markdown. Объём
@@ -1979,6 +2110,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-007.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'HTTP, gRPC-клиент billing и Postgres checkout. Объём задачи не урезать. model_tier
@@ -2008,6 +2140,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-008.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'HTTP резерва, топик stock.reserved и Postgres. Объём задачи не урезать. model_tier
@@ -2037,6 +2170,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-009.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'gRPC Charge, потребитель топика и клиент незаведённого fraud-detector. Объём
@@ -2069,6 +2203,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-004.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Chat completions кладёт inbox и ждёт до дедлайна, embeddings считает сам.
@@ -2100,6 +2235,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-INFRA-005.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Первый валидный ответ побеждает, плохая схема остаётся в inbox. Объём задачи
@@ -2130,9 +2266,14 @@ tasks:
   - AC-E2E-002
   - AC-E2E-003
   - AC-E2E-004
+  - AC-E2E-010
+  - AC-E2E-011
+  - AC-E2E-012
+  - AC-E2E-013
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-E2E-001.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Граф демо, чужой тенант, заглушка и её замена. Объём задачи не урезать. model_tier
@@ -2158,9 +2299,11 @@ tasks:
   - docs/specs/demo-services/online-boutique.md
   ac_ids:
   - AC-E2E-006
+  - AC-E2E-014
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-E2E-002.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Десять сервисов на закреплённом коммите и ожидаемые gRPC-рёбра. Объём задачи
@@ -2192,6 +2335,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-E2E-003.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Новый sha меняет раздел, поиск находит checkout, impact видит соседей. Объём
@@ -2218,9 +2362,11 @@ tasks:
   - docs/acceptance/e2e.md
   ac_ids:
   - AC-E2E-009
+  - AC-CORE-039
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-E2E-004.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: '100 разных sha получают 202, активное обновление одно. Объём задачи не урезать.
@@ -2250,6 +2396,7 @@ tasks:
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
+  - README описывает запуск и слои, контракт сверен с docs/contracts
   - статус записан в PR и docs/status/T-FE-007.md
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'Версии раздела группируются по sha, новая группа сверху. Объём задачи не

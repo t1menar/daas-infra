@@ -48,6 +48,7 @@
 2. Если кандидатов один, выставить `target_service_id` и узел сервиса. Stub с этим `stub_key` удалить, если на него больше никто не ссылается. Outbox SSE `resolver.stub.replaced`.
 3. Если кандидатов нет, создать или найти stub. `stub_key` равен `{fingerprint.kind}:{fingerprint.value}`. Подпись узла: `не инициализирован`. `ambiguous=false`. `target_service_id` пустой.
 4. Уверенность пересчитать по ADR-0030. Резолвер не повышает `low` до `high` только из-за появления соседа: `high` остаётся правилам контракта и точного хоста. Совпадение отпечатка без контракта даёт `medium`.
+5. Если отпечаток `kind+value` найден у нескольких живых сервисов, действует то же правило, что для алиаса, [ADR-0042](../../adr/0042-fingerprint-ambiguity.md). Сначала сервисы тенанта источника. Один в своём тенанте - ребро на него, чужие не смотрят. Ноль в своём и ровно один во всех - межтенантное ребро. Два и больше оставшихся - stub `ambiguous=true`, `stub_key` = `fingerprint:{kind}:{value}`, подпись `неоднозначно`, кандидаты в `graph_node_candidate`, случайный выбор запрещён, уверенность не выше ранга 2.
 
 Ручная связка `POST /ops/stubs/{id}/link` делает то же, что шаг 2, но цель задана телом, даже если отпечаток не совпал. После связки `confidence` остаётся прежним, `peer_confirmed` не включается. Это ручная привязка узла, не подтверждение контракта.
 
@@ -59,4 +60,4 @@
 
 `GET /services/{id}/impact` и MCP используют один метод `Impact(serviceID, depth)`. Глубина по умолчанию `DAAS_IMPACT_DEPTH`. Обход BFS в обе стороны, лимит 200 узлов, `truncated` если упёрлись. [../../adr/0034-impact-analysis-bfs.md](../../adr/0034-impact-analysis-bfs.md).
 
-AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035.
+AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037.

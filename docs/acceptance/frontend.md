@@ -23,15 +23,17 @@ Then POST содержит target_branch, links и log_groups, пустая ве
 Given ответ графа на 20 узлов
 When экран графа открыт
 Then ELK вызывается один раз, рёбра ортогональные, повторный drag не вызывает ELK
-Given фикстура на 500 узлов без браузера
-When вызывают функцию раскладки
-Then она завершается и возвращает координаты всем узлам
+Given фикстура daas-frontend/src/graph/fixtures/graph-500.json, 500 узлов и 700 рёбер, seed 500
+When функцию раскладки вызывают на раннере CI без браузера
+Then она возвращает координаты всем 500 узлам быстрее 3000 мс
+When тот же JSON открыт в Playwright
+Then первая отрисовка быстрее 5 с, long task во время pan короче 50 мс
 
 ### AC-FRONTEND-005
 
 Given узел database с parent_id сервиса
 When граф нарисован
-Then узел БД визуально внутри сервиса
+Then bounding box узла БД целиком внутри bounding box узла сервиса, проверка Playwright boundingBox
 
 ### AC-FRONTEND-006
 
@@ -55,7 +57,7 @@ Then на линии виден текст со счётчиками HTTP и gRP
 
 Given клик по ребру
 When список загружен
-Then видны тип, sync или async, направление, метод, эндпоинт, русское описание и уверенность
+Then видны тип, sync или async, направление, метод, эндпоинт, русское описание, уверенность, ссылка на контракт и ссылка на файл со строками
 
 ### AC-FRONTEND-010
 
@@ -85,7 +87,7 @@ Then у узла billing класс foreign-tenant и имя тенанта
 
 Given узел stale=true
 When граф открыт
-Then узел приглушён и виден текст «документация может быть неактуальна»
+Then computed opacity узла равна 0.45, виден текст «документация может быть неактуальна», в панели узла то же предупреждение
 
 ### AC-FRONTEND-015
 
@@ -119,9 +121,9 @@ Then PATCH содержит links и не содержит body_md
 
 ### AC-FRONTEND-020
 
-Given открыт граф и приходит SSE job.succeeded
+Given открыт граф и приходит SSE job.succeeded, graph.changed или resolver.stub.replaced
 When событие получено
-Then граф запрашивается снова без полной перезагрузки страницы
+Then повторный GET graph уходит не позже 2 с и страница не перезагружается целиком
 
 ### AC-FRONTEND-021
 
@@ -134,3 +136,87 @@ Then на экране нет поля редактирования markdown
 Given узел stub с ambiguous=true и кандидатами billing/payments и reporter/audit
 When граф нарисован
 Then рамка пунктирная, виден текст «неоднозначно», видны оба имени сервиса и оба имени тенанта, ни один кандидат не подставлен целью ребра
+
+### AC-FRONTEND-023
+
+Given exact-попадание и hybrid-попадание
+When открыт экран /search и отправлен запрос
+Then exact выше hybrid, клик по строке открывает сервис на графе
+
+### AC-FRONTEND-024
+
+Given API ответил 409 CONFLICT на имя тенанта
+When форма тенанта показала ошибку
+Then текст error.message виден под полем имени
+
+### AC-FRONTEND-025
+
+Given экран /admin/tenants/:id
+When вводят новый токен и сохраняют
+Then PATCH содержит deploy_token
+When включают «стереть токен»
+Then PATCH содержит clear_deploy_token=true
+When удаляют тенант
+Then уходит DELETE
+
+### AC-FRONTEND-026
+
+Given карточка сервиса в админке
+When один клик удаления
+Then DELETE не уходит
+When второй клик не позже 5 с
+Then уходит DELETE
+
+### AC-FRONTEND-027
+
+Given job batching
+When открыта карточка
+Then кнопка cancel видна, retry скрыта
+Given job running
+Then cancel скрыта
+Given job failed
+Then видны retry, reanalyze и diagnose
+
+### AC-FRONTEND-028
+
+Given SSE job.failed и last_documented_sha равен 0123456789abcdef0123456789abcdef01234567
+When граф показывает статус
+Then видна строка «актуальна на sha 0123456789abcdef0123456789abcdef01234567»
+Given sha ещё null
+Then видна строка «документация ещё не построена»
+
+### AC-FRONTEND-029
+
+Given Last-Event-ID протух и сервер ответил 409 EVENT_ID_EXPIRED
+When клиент обработал ответ
+Then граф запрошен заново и EventSource открыт без этого Last-Event-ID
+
+### AC-FRONTEND-030
+
+Given ребро bidirectional=true
+When оно нарисовано
+Then на линии две стрелки, по одной в каждый конец
+
+### AC-FRONTEND-031
+
+Given ссылка source=manual
+When открыт таб Ссылки
+Then у неё бейдж «вручную»
+
+### AC-FRONTEND-033
+
+Given markdown со ссылкой #overview
+When открыт таб Документация
+Then клик прокручивает к якорю slug overview
+
+### AC-FRONTEND-034
+
+Given репозиторий daas-frontend
+When смотрят workflow CI
+Then есть lint, unit и образ linux/amd64 и linux/arm64
+
+### AC-FRONTEND-035
+
+Given собран каркас
+When открыт маршрут /
+Then страница отвечает 200 и нет необработанного исключения в консоли на пустом графе

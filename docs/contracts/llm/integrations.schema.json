@@ -64,6 +64,12 @@
               "low"
             ]
           },
+          "broker_protocol": {
+            "enum": ["kafka", "rabbitmq", "other"]
+          },
+          "api_style": {
+            "enum": ["graphql", "websocket"]
+          },
           "code_path": {
             "type": "string"
           },

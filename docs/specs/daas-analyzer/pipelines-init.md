@@ -38,7 +38,7 @@
 - `modules` не имеют отдельной таблицы: JSON чекпоинта достаточен, в паспорт не дублируется;
 - `api` пишет `api_operation` и сырой текст контракта в `api_contract`, если файл распарсился;
 - `integrations` пишет fingerprints, databases, brokers, key_env auto и integrations. `confidence` берётся из `confidence_hint` ответа. Резолвер затем применяет таблицу [ADR-0030](../../adr/0030-confidence-ui-mapping.md) и не поднимает `low` до `high` только из-за того, что цель нашлась;
-- `documentation` пишет разделы и версии `source=init`, проверяет кириллицу и файлы, см. [errors.md](errors.md);
+- `documentation` пишет разделы и версии `source=init`, проверяет кириллицу и файлы, см. [errors.md](errors.md). Синтаксис Mermaid анализатор не отклоняет: блок сохраняется как есть, ошибку парсера показывает UI;
 - `chunks` режет текст по [../../adr/0032-chunk-step-offsets.md](../../adr/0032-chunk-step-offsets.md), пишет `doc_chunk`, job `kind=index` и брокерную строку `job.index`.
 
 В конце успешного шестого шага, в той же транзакции: `last_documented_sha` = HEAD, job init `succeeded`, SSE `job.succeeded`, и job `kind=resolve` со строкой `job.resolve`, если активного resolve нет. Если активный resolve есть, ему ставится `rerun_requested=true`.

@@ -1539,7 +1539,7 @@ components:
       additionalProperties: false
     Integration:
       type: object
-      required: [id, kind, sync_mode, method, endpoint, description_ru, confidence, target_alias, ui_state, direction]
+      required: [id, kind, broker_protocol, api_style, sync_mode, method, endpoint, description_ru, confidence, target_alias, ui_state, direction]
       properties:
         id:
           type: string
@@ -1547,6 +1547,14 @@ components:
         kind:
           type: string
           enum: [http, grpc, broker, db]
+        broker_protocol:
+          type: [string, "null"]
+          enum: [kafka, rabbitmq, other, null]
+          description: Обязателен при kind=broker. Kafka и RabbitMQ не отдельные kind.
+        api_style:
+          type: [string, "null"]
+          enum: [graphql, websocket, null]
+          description: Только при kind=http. Пусто значит обычный HTTP. GraphQL и WebSocket не отдельные kind.
         sync_mode:
           type: string
           enum: [sync, async]
@@ -1699,6 +1707,16 @@ components:
           items:
             type: string
             enum: [doc, code]
+        stack:
+          type: string
+          description: Точное имя технологии из service_stack.name, без учёта регистра.
+        log_selector_prefix:
+          type: string
+          description: Префикс service_log_group.selector, сравнение без учёта регистра.
+        database_name:
+          type: string
+        broker_name:
+          type: string
         limit:
           type: integer
           minimum: 1

@@ -114,7 +114,13 @@ counter = 0
    - `service_key_env.name`
    - `service_link.title`
    - `doc_section.slug`
-   Фильтр `tenant_id` и `service_id` применяется, если клиент их передал. Каждое точное попадание получает `match_type=exact` и идёт в начало выдачи.
+   Фильтры паспорта применяются до exact и до гибрида, все переданные складываются через AND:
+   - `stack` равен `service_stack.name`;
+   - `log_selector_prefix` является префиксом `service_log_group.selector`;
+   - `database_name` равен `service_database.name`;
+   - `broker_name` равен `service_broker_resource.name`;
+   - `tenant_id` и `service_ids`, если клиент их передал.
+   Пример: `stack=go` и `log_selector_prefix=payments-` оставляет сервисы на Go с группой логов, чей selector начинается с `payments-`. Пустой результат фильтров - пустой `items`, это не ошибка. Каждое точное попадание получает `match_type=exact` и идёт в начало выдачи.
 2. Два запроса в коллекцию алиаса `docs_active` с одним и тем же payload-фильтром (`org_id` всегда равен организации по умолчанию, плюс переданные `tenant_id`, `service_id`, `kind`):
    - nearest по `dense`, limit `DAAS_RRF_DENSE_LIMIT`;
    - nearest по `sparse`, limit `DAAS_RRF_SPARSE_LIMIT`.
