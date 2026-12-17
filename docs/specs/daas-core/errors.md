@@ -19,6 +19,7 @@
 | `JOB_NOT_CANCELLABLE` | 409 | cancel не из `batching` или `queued` |
 | `DIFF_TOO_LARGE` | 413 | gzip больше `DAAS_UPDATE_DIFF_MAX_COMPRESSED_BYTES` |
 | `NOT_READY` | 503 | readyz |
+| `TOKEN_DECRYPT_FAILED` | 500 | ни текущий, ни предыдущий ключ не открыл ciphertext |
 | `INTERNAL` | 500 | всё прочее |
 
 `details.field` заполняется для `VALIDATION_ERROR`, если ошибка в одном поле.

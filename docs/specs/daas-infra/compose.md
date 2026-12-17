@@ -79,6 +79,6 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 
 Перед профилем test хост запускает `scripts/init-demo-repos.sh`. Профиль монтирует `./.demo-work` в `/demo` контейнера analyzer, режим rw. Analyzer клонирует `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing` и остальные пути из [ADR-0048](../../adr/0048-demo-file-urls.md). В отслеживаемый каталог `demo-services` тест не коммитит.
 
-Сервисы `demo-a`, `demo-b`, `demo-c` собираются из этих каталогов (`Dockerfile` в каждом). Слушают только сеть `daas`: `demo-a:8080/healthz`, `demo-b:8080/healthz`, `demo-c:9090/healthz` отвечают 200 телом `ok`. Наружу порты не публикуются. Это процессы для AC-INFRA-002, не замена git-клона.
+Сервисы `demo-a`, `demo-b`, `demo-c` собирают задачи T-INFRA-007, T-INFRA-008 и T-INFRA-009 из `demo-services/a-checkout`, `b-inventory` и `c-billing`. В каждом каталоге лежит `Dockerfile`: база `alpine:3.20`, `USER daas` uid 10001, `httpd` отдаёт файл `/srv/healthz` телом `ok`. Порты внутри сети `daas`: `demo-a:8080`, `demo-b:8080`, `demo-c:9090`. Наружу порты не публикуются. Это процессы для AC-INFRA-002, не замена git-клона.
 
 AC: AC-INFRA-001, AC-INFRA-002, AC-INFRA-003, AC-INFRA-004, AC-INFRA-013, AC-INFRA-014.

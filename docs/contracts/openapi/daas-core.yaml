@@ -1197,8 +1197,8 @@ components:
           pattern: "^[a-z0-9][a-z0-9-]{0,62}$"
         repo_url:
           type: string
-          pattern: '^(?!.*\.\.)(https://\S+|file:///demo/[A-Za-z0-9._/-]+)$'
-          description: "https URL или file:///demo/... . Подстрока .. запрещена. file только для профиля test."
+          pattern: '^(https://[^\s]+|file:///demo/[A-Za-z0-9._/-]+)$'
+          description: "https без пробелов или file:///demo/.... Подстрока .. этим pattern не ловится: core отклоняет её кодом VALIDATION_ERROR из errors.md. file только для профиля test."
         repo_path:
           type: string
           default: ""

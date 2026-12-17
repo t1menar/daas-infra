@@ -30,7 +30,10 @@ copy_repo() {
   git -C "$dest" -c commit.gpgsign=false commit -m init >/dev/null
 }
 
-mapfile -t repos < <(
+repos=()
+while IFS= read -r rel; do
+  repos+=("$rel")
+done < <(
   cd "$ROOT/demo-services"
   printf '%s\n' a-checkout b-inventory c-billing fraud-detector
   find boutique load -mindepth 1 -maxdepth 1 -type d | sort

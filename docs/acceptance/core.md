@@ -290,6 +290,9 @@ Then ответ 204, повторный GET даёт 404
 Given repo_url http://example.com/a или repo_path ../x
 When POST сервиса
 Then 400 VALIDATION_ERROR
+Given repo_url https://github.com/example/../checkout или file:///demo/a/../b
+When POST сервиса
+Then 400 VALIDATION_ERROR и details.field=repo_url
 
 ### AC-CORE-043
 
