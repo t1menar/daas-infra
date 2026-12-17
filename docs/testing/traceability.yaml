@@ -1,5 +1,5 @@
 # Матрица AC тега spec-v1.1. Нормативный файл для scripts/check_traceability.py.
-# Статус planned: кода тестов ещё нет. Читать удобнее docs/testing/traceability.md.
+# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. Читать удобнее docs/testing/traceability.md.
 # Тег spec-v1.1 ещё не поставлен. spec_commit записывается коммитом тега, когда тег появится.
 spec_tag: spec-v1.1
 ac_count: 208
@@ -54,7 +54,7 @@ items:
   test_path: tests/integration/core/test_ac_core_003.py
   data: тенант shop, repo_url https://github.com/example/checkout
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-004
   summary: Без target_branch ветка пустая и source=default; с main source=explicit
   source: docs/acceptance/core.md
@@ -68,7 +68,7 @@ items:
   test_path: tests/integration/core/test_ac_core_004.py
   data: два POST сервиса, одно тело без ветки и одно с main
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-005
   summary: Deploy-токен пишется ciphertext с префиксом v1:, GET тенанта не показывает sample-token
   source: docs/acceptance/core.md
@@ -393,7 +393,7 @@ items:
   test_path: tests/integration/core/test_ac_core_027.py
   data: outbox, вставленный analyzer в той же транзакции
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-028
   summary: POST тенанта без имени даёт 400 VALIDATION_ERROR и details.field=name
   source: docs/acceptance/core.md
@@ -449,7 +449,7 @@ items:
   test_path: tests/integration/core/test_ac_core_031.py
   data: тенант с 250 сервисами с возрастающими id
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-032
   summary: Cancel job в batching удаляет его job_commit; cancel running даёт 409 JOB_NOT_CANCELLABLE
   source: docs/acceptance/core.md
@@ -519,7 +519,7 @@ items:
   test_path: tests/integration/core/test_ac_core_036.py
   data: shop/checkout уже с pay-api, новый сервис в shop и в ops
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-037
   summary: Один http_host в двух чужих тенантах даёт ambiguous; совпадение в своём тенанте снимает ambiguous
   source: docs/acceptance/core.md
@@ -604,7 +604,7 @@ items:
   test_path: tests/integration/core/test_ac_core_042.py
   data: repo_url http://example.com/a, repo_path ../x, URL с /../
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-043
   summary: Повторный DELETE уже удалённого сервиса даёт 404 SERVICE_NOT_FOUND
   source: docs/acceptance/core.md
@@ -618,7 +618,7 @@ items:
   test_path: tests/integration/core/test_ac_core_043.py
   data: сервис уже удалён
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-044
   summary: 'Недоступный Postgres: GET /readyz возвращает 503 NOT_READY'
   source: docs/acceptance/core.md
@@ -674,7 +674,7 @@ items:
   test_path: tests/integration/core/test_ac_core_047.py
   data: один и тот же payload дважды
   llm_mode: none
-  status: planned
+  status: passed
 - ac_id: AC-CORE-048
   summary: Heartbeat старше 90 с при attempt 5 переводит job в failed с кодом JOB_STALE и routing_key dlq.job
   source: docs/acceptance/core.md
@@ -971,7 +971,7 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_001.py
   data: init упал после успешного шага modules, то же сообщение снова
   llm_mode: mock
-  status: planned
+  status: passed
 - ac_id: AC-ANALYZER-002
   summary: Повтор шага modules с тем же input_hash не обращается к клиенту LLM
   source: docs/acceptance/analyzer.md
@@ -985,7 +985,7 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_002.py
   data: job_step modules уже succeeded
   llm_mode: mock
-  status: planned
+  status: passed
 - ac_id: AC-ANALYZER-003
   summary: Go-маршрут получает code_path из tree-sitter, файл example.rs уходит в LLM как unparsed
   source: docs/acceptance/analyzer.md
@@ -1003,7 +1003,7 @@ items:
   data: репозиторий на Go и файл example.rs
   llm_mode: mock
   status: planned
-  notes: Критерий общий для задач tree-sitter и шага api. Статус passed ставится, когда тест зелёный целиком.
+  notes: Критерий общий для задач tree-sitter и шага api. Владелец AC - T-AN-009. Статус passed ставится, когда тест зелёный целиком.
 - ac_id: AC-ANALYZER-004
   summary: Доля кириллицы 0.2 при 20 буквах даёт RUSSIAN_RATIO; 19 букв проверку пропускают; доля 0.5 пишет раздел
   source: docs/acceptance/analyzer.md
