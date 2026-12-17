@@ -33,9 +33,9 @@ Then job.resolve завершается не позже 10 с, заглушка 
 
 ### AC-E2E-005
 
-Given тест копирует demo-services/a-checkout во временный git, делает commit A с README и запоминает его sha, документация checkout построена на этом sha, фикстура mock для ключа checkout отдаёт triage local и minimal_edit раздела `overview`
-When тест меняет README, делает commit B, шлёт sha commit B через эмулятор, несжатый diff меньше 524288 байт и файлов меньше 80
-Then job update succeeded не позже 60 с, slug `overview` изменился, last documented sha равен sha commit B
+Given repo_url checkout равен file:///demo/a-checkout, тест в этом каталоге делает commit A и запоминает sha, документация построена на этом sha, фикстура mock для ключа checkout отдаёт triage local и minimal_edit раздела `overview`
+When тест меняет README, делает commit B в том же каталоге, шлёт sha commit B через эмулятор, несжатый diff меньше 524288 байт и файлов меньше 80
+Then job update succeeded не позже 60 с, slug `overview` изменился, last documented sha равен sha commit B из git rev-parse
 
 ### AC-E2E-006
 

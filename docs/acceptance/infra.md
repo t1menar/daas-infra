@@ -93,3 +93,13 @@ When POST /v1/chat/completions
 Then content взят из fixtures/checkout/integrations.json, а не из общего fixtures/integrations.json
 Given ключа нет в каталоге
 Then берётся общий файл схемы
+
+### AC-INFRA-018
+
+Given профиль test
+When analyzer смотрит /demo/a-checkout и demo-a, demo-b, demo-c запущены
+Then каталог виден, POST сервиса с repo_url file:///demo/a-checkout отвечает 202
+When POST с repo_url file:///tmp/secret
+Then 400 VALIDATION_ERROR
+When GET http://demo-a:8080/healthz, http://demo-b:8080/healthz и http://demo-c:9090/healthz из сети daas
+Then каждый ответ 200 и тело ok

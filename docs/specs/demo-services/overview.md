@@ -1,6 +1,6 @@
 # Демо-сервисы A, B и C
 
-Каталог `daas-infra/demo-services`. На профиле `test` core хранит ровно такие `repo_url`: `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`. Хост `demo.local` в этом профиле не используется.
+Каталог `daas-infra/demo-services` смонтирован в analyzer как `/demo`. На профиле `test` core хранит ровно такие `repo_url`: `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`. Хост `demo.local` в этом профиле не используется. Процессы `demo-a`, `demo-b` и `demo-c` отвечают на `/healthz` и описаны в [../daas-infra/compose.md](../daas-infra/compose.md).
 
 Ожидаемый граф после инициализации:
 

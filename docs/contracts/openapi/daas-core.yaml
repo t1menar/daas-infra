@@ -22,6 +22,28 @@ tags:
   - name: events
   - name: health
 paths:
+  /internal/tenants/{tenantId}/git-credential:
+    get:
+      tags: [health]
+      operationId: getGitCredential
+      summary: Токен git для analyzer внутри сети compose
+      description: Nginx этот путь не публикует. Ответ не логируется.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Токен или null
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token]
+                properties:
+                  token:
+                    type: [string, "null"]
+                additionalProperties: false
+        "404":
+          $ref: "#/components/responses/NotFound"
   /healthz:
     get:
       tags: [health]
@@ -1162,7 +1184,8 @@ components:
           pattern: "^[a-z0-9][a-z0-9-]{0,62}$"
         repo_url:
           type: string
-          pattern: "^https://"
+          pattern: "^(https://[^\\s]+|file:///demo/[A-Za-z0-9._/-]+)$"
+          description: "https URL или file:///demo/... без последовательности .. . file только для профиля test."
         repo_path:
           type: string
           default: ""

@@ -10,8 +10,8 @@ Qdrant - перестраиваемый поисковый индекс. Ист�
 
 | Физическая коллекция | Источник вектора | Когда |
 | --- | --- | --- |
-| `docs_bge_m3_1024` | модель `timeweb/bge-m3` | `LLM_PROVIDER=real` или bridge-режим `remote` |
-| `docs_det_v1_1024` | детерминированный алгоритм ниже | `LLM_PROVIDER=mock` или bridge-режим `deterministic` |
+| `docs_bge_m3_1024` | модель `timeweb/bge-m3` | `DAAS_LLM_PROVIDER=real` или bridge-режим `remote` |
+| `docs_det_v1_1024` | детерминированный алгоритм ниже | `DAAS_LLM_PROVIDER=mock` или bridge-режим `deterministic` |
 
 Алиас чтения и записи текущей поисковой коллекции: `docs_active`.
 
@@ -121,7 +121,7 @@ counter = 0
    - `broker_name` равен `service_broker_resource.name`;
    - `tenant_id` и `service_ids`, если клиент их передал.
    Пример: `stack=go` и `log_selector_prefix=payments-` оставляет сервисы на Go с группой логов, чей selector начинается с `payments-`. Пустой результат фильтров - пустой `items`, это не ошибка. Каждое точное попадание получает `match_type=exact` и идёт в начало выдачи.
-2. Два запроса в коллекцию алиаса `docs_active` с одним и тем же payload-фильтром (`org_id` всегда равен организации по умолчанию, плюс переданные `tenant_id`, `service_id`, `kind`):
+2. Два запроса в коллекцию алиаса `docs_active` с тем же фильтром, что и шаг 1: `org_id` организации по умолчанию, плюс переданные `tenant_id`, `service_ids`, `kinds` и фильтры паспорта:
    - nearest по `dense`, limit `DAAS_RRF_DENSE_LIMIT`;
    - nearest по `sparse`, limit `DAAS_RRF_SPARSE_LIMIT`.
 3. RRF. Ранг начинается с 1. Если точка есть только в одном списке, второе слагаемое отсутствует:

@@ -22,7 +22,7 @@
 6. Выбор job в транзакции с блокировкой сервиса:
    - есть job `update` в `batching`: дописать sha, сдвинуть `head_sha`, поставить `last_input_at=now()`;
    - иначе создать новый job `batching` с `last_input_at=now()`.
-7. Если `force_full_reanalysis=false`, записать в `diff_gzip` байты gzip после base64-декода, без распаковки. Иначе оставить `diff_gzip` пустым. Поле `committed_at` валидируется как дата и в базу не пишется: дату коммита ставит analyzer из git.
+7. Diff не склеивается. Runner каждый раз шлёт полный diff от `last_documented_sha` до нового head, поэтому `diff_gzip` заменяется целиком байтами последнего gzip. Если этот POST или любой предыдущий в том же job выставил `force_full_reanalysis`, флаг остаётся true и `diff_gzip` становится NULL. Файлы: `INSERT` в `job_file` с `ON CONFLICT (job_id, path) DO UPDATE SET status, old_path`. Последний статус пути побеждает. На закрытии окна порог пересчитывается по сохранённому `diff_gzip` и числу строк `job_file`. Поле `committed_at` валидируется как дата и в базу не пишется.
 8. Ответ 202, `status=batching`, если это не replay.
 
 Пример первого POST и ответа:

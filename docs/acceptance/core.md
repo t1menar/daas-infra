@@ -402,3 +402,34 @@ When POST updates
 Then 202 и force_full_reanalysis=true
 Given повтор того же sha, job уже succeeded
 Then 202, тот же job_id, idempotent_replay=true, status=succeeded
+
+### AC-CORE-060
+
+Given тенант с deploy-токеном
+When analyzer вызывает GET http://core:8080/internal/tenants/{id}/git-credential
+Then ответ 200, token равен исходному plaintext, в логе core этой строки нет
+When тот же путь запрошен через Nginx на порту 8080
+Then 404
+
+### AC-CORE-061
+
+Given ciphertext записан ключом, который теперь лежит в DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS, и deploy_token_key_version=0
+When GET git-credential
+Then token расшифрован, в базе ciphertext переписан и deploy_token_key_version=1
+Given version=1 и текущий ключ
+Then предыдущий ключ не используется
+
+### AC-CORE-062
+
+Given шаг integrations вернул одну БД имени checkout
+When транзакция шага закоммитилась
+Then есть graph_node kind=service этого сервиса и kind=database с label checkout db и owner_service_id
+Then интеграция kind=db имеет target_node_id этого узла и пустой target_service_id
+
+### AC-CORE-063
+
+Given batching job уже хранит diff_gzip первого POST и файл README.md status=modified
+When второй POST того же окна шлёт новый gzip и тот же path со status=deleted
+Then diff_gzip равен байтам второго gzip, у README.md одна строка job_file и status=deleted
+Given второй POST превысил порог файлов
+Then force_full_reanalysis=true и diff_gzip NULL

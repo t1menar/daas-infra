@@ -330,7 +330,7 @@ components:
     IndexJob:
       type: object
       additionalProperties: false
-      required: [job_id, service_id, embedding_source, full_rebuild, upserts, deletes, trace_id]
+      required: [job_id, service_id, attempt, embedding_source, full_rebuild, upserts, deletes, trace_id]
       properties:
         job_id:
           type: string
@@ -338,6 +338,10 @@ components:
         service_id:
           type: string
           format: uuid
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 5
         embedding_source:
           type: string
           enum: [bge_m3, det_v1]

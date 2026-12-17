@@ -6,7 +6,7 @@
 
 1. Clone целевой ветки на `head_sha`.
 2. Если `force_full_reanalysis` или `base_sha` пустой, выполнить пайплайн init и выйти.
-3. Иначе собрать список файлов из `job_file`. Если diff в базе нет, посчитать его локально: `git diff base..head`.
+3. Иначе собрать список файлов из `job_file`. Если diff в базе нет, посчитать его локально. Клон update использует то же углубление истории, что init: пока нет `base_sha`, до пяти `git fetch --deepen=200`, затем `--unshallow`. Потом `git diff base..head`.
 
 ## Triage
 

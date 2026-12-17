@@ -15,4 +15,4 @@ Cloud agent пишет сюда файл `<TASK-ID>.md` и не правит bac
 
 `status`: `open`, `in_progress`, `done`.
 
-После мёрджа бот-участник переносит эти поля в [../backlog.md](../backlog.md) и [../PROJECT_STATE.md](../PROJECT_STATE.md).
+После мёрджа Разработчик переносит эти поля в [../backlog.md](../backlog.md) и [../PROJECT_STATE.md](../PROJECT_STATE.md).

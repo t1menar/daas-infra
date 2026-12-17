@@ -10,7 +10,7 @@
 
 ## search_docs
 
-Вход: `query` (string, 1..500), необязательные `tenant_id`, `service_id`, `limit` (1..50, дефолт 20).
+Вход: `query` (string, 1..500), необязательные `tenant_id`, `service_ids` (массив UUID), `kinds` (`doc` или `code`), `stack`, `log_selector_prefix`, `database_name`, `broker_name`, `limit` (1..50, дефолт 20). Поля совпадают с `SearchRequest` в OpenAPI. Одиночного `service_id` нет.
 
 Выход: `{ "items": [ { "match_type", "score", "service_id", "service_name", "kind", "title", "snippet", "section_slug", "path" } ] }`.
 

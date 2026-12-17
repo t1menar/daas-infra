@@ -16,7 +16,7 @@ Use case лежат в `internal/identity` и `internal/catalog`. Контрак
 Вход: тело `ServiceCreate`.
 
 1. Проверить, что тенант жив.
-2. `repo_url` обязан начинаться с `https://`. `repo_path` не содержит `..`.
+2. `repo_url` обязан быть `https://` без пробелов или `file:///demo/...` без `..`. `repo_path` не содержит `..`.
 3. В этом тенанте алиас не совпадает с именем или алиасом другого сервиса. Иначе `409 CONFLICT`, `details.field=aliases`. Тот же алиас в другом тенанте допустим. В `service_alias` пишется `tenant_id` сервиса.
 4. Пустой `target_branch` сохраняется пустым, `target_branch_source=default`. Непустой сохраняется как есть, source `explicit`.
 5. В одной транзакции: сервис, manual-строки ссылок, логов и env, job `init` со статусом `queued`, брокерная строка `job.init` и отдельная SSE-строка `job.queued`. Форма строк: [../../contracts/events.md](../../contracts/events.md).
@@ -32,7 +32,7 @@ Patch не ставит job. Полный реанализ после смены
 
 ## DeleteService
 
-`deleted_at=now()`. Узел сервиса удаляется. Интеграции, где сервис был целью, получают `target_service_id=NULL`. В той же транзакции создаётся outbox `job.resolve` для каждого сервиса-источника таких интеграций. Резолвер поставит stub. Ответ 204. Повторный DELETE - `SERVICE_NOT_FOUND`.
+`deleted_at=now()`. В той же транзакции удаляются строки `service_alias` этого сервиса, чтобы имя алиаса можно было занять снова. Узел сервиса удаляется. Интеграции, где сервис был целью, получают `target_service_id=NULL`. В той же транзакции создаётся outbox `job.resolve` для каждого сервиса-источника таких интеграций. Резолвер поставит stub. Ответ 204. Повторный DELETE - `SERVICE_NOT_FOUND`.
 
 ## Паспорт
 

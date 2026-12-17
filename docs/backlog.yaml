@@ -311,12 +311,14 @@ tasks:
   spec_refs:
   - docs/specs/mocks/llm-mock.md
   - docs/adr/0024-llm-provider-mock.md
+  - docs/adr/0048-demo-file-urls.md
   ac_ids:
   - AC-INFRA-002
   - AC-INFRA-005
   - AC-INFRA-006
   - AC-INFRA-014
   - AC-INFRA-016
+  - AC-INFRA-018
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -471,9 +473,12 @@ tasks:
   spec_refs:
   - docs/specs/daas-core/crypto.md
   - docs/adr/0014-deploy-token-encryption.md
+  - docs/adr/0046-git-credential-endpoint.md
   ac_ids:
   - AC-CORE-005
   - AC-CORE-051
+  - AC-CORE-060
+  - AC-CORE-061
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -542,11 +547,13 @@ tasks:
   spec_refs:
   - docs/adr/0019-target-branch.md
   - docs/adr/0020-archived-and-last-commit.md
+  - docs/adr/0046-git-credential-endpoint.md
   ac_ids:
   - AC-ANALYZER-020
   - AC-ANALYZER-024
   - AC-ANALYZER-025
   - AC-ANALYZER-026
+  - AC-ANALYZER-047
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -888,6 +895,7 @@ tasks:
   ac_ids:
   - AC-CORE-014
   - AC-CORE-015
+  - AC-CORE-049
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1032,8 +1040,8 @@ tasks:
 - id: T-FE-005
   title: Стили узлов и рёбер
   repo: daas-frontend
-  stage: S1
-  wave: 8
+  stage: S4
+  wave: 14
   model_tier: T3
   labels:
   - task
@@ -1078,7 +1086,7 @@ tasks:
   - T-AN-010
   - T-AN-011
   - T-FE-004
-  - T-FE-005
+  - T-CORE-018
   spec_refs:
   - docs/analyzer/prompts/chunks.md
   - docs/adr/0015-chunk-id-format.md
@@ -1111,12 +1119,13 @@ tasks:
   - T-AN-010
   - T-AN-011
   - T-FE-004
-  - T-FE-005
+  - T-CORE-018
   spec_refs:
   - docs/adr/0028-rabbit-ack-and-reaper.md
   ac_ids:
   - AC-ANALYZER-017
   - AC-ANALYZER-018
+  - AC-ANALYZER-048
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1142,7 +1151,7 @@ tasks:
   - T-AN-010
   - T-AN-011
   - T-FE-004
-  - T-FE-005
+  - T-CORE-018
   spec_refs:
   - docs/specs/daas-frontend/screens.md
   ac_ids:
@@ -1175,7 +1184,7 @@ tasks:
   - T-AN-010
   - T-AN-011
   - T-FE-004
-  - T-FE-005
+  - T-CORE-018
   spec_refs:
   - docs/specs/daas-frontend/screens.md
   ac_ids:
@@ -1244,7 +1253,7 @@ tasks:
   - AC-CORE-007
   - AC-CORE-008
   - AC-CORE-030
-  - AC-CORE-049
+  - AC-CORE-063
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1802,17 +1811,15 @@ tasks:
 - id: T-CORE-018
   title: Резолвер отпечатков
   repo: daas-core
-  stage: S3
-  wave: 14
+  stage: S1
+  wave: 8
   model_tier: T2
   labels:
   - task
   - svc:core
   depends_on:
-  - T-CORE-016
-  - T-AN-017
-  - T-MCP-001
-  - T-MCP-002
+  - T-CORE-008
+  - T-AN-010
   spec_refs:
   - docs/specs/daas-core/graph.md
   - docs/adr/0041-alias-tenant-scope.md
@@ -1824,6 +1831,7 @@ tasks:
   - AC-CORE-034
   - AC-CORE-035
   - AC-CORE-037
+  - AC-CORE-062
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1849,7 +1857,7 @@ tasks:
   - T-MCP-003
   - T-FE-012
   - T-FE-009
-  - T-CORE-018
+  - T-FE-005
   spec_refs:
   - docs/adr/0023-admin-mutations.md
   ac_ids:
@@ -1878,7 +1886,7 @@ tasks:
   - T-MCP-003
   - T-FE-012
   - T-FE-009
-  - T-CORE-018
+  - T-FE-005
   spec_refs:
   - docs/specs/daas-core/ops.md
   ac_ids:
@@ -1911,7 +1919,7 @@ tasks:
   - T-MCP-003
   - T-FE-012
   - T-FE-009
-  - T-CORE-018
+  - T-FE-005
   spec_refs:
   - docs/specs/daas-core/ops.md
   ac_ids:
@@ -1941,7 +1949,7 @@ tasks:
   - T-MCP-003
   - T-FE-012
   - T-FE-009
-  - T-CORE-018
+  - T-FE-005
   spec_refs:
   - docs/adr/0022-manual-passport-fields.md
   ac_ids:

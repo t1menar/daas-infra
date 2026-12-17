@@ -43,6 +43,7 @@ daas-core/
   internal/sse/handler.go
   migrations/000001_init.up.sql
   migrations/000001_init.down.sql
+  contracts/routes.txt
   .golangci.yml
   Dockerfile
   README.md

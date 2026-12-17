@@ -58,9 +58,12 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 `deploy/nginx.conf`:
 
 - `/` -> `frontend:80`
-- `/api/` -> `core:8080`
-- `/mcp/` -> `mcp:8080`
-- `/bridge/` включается файлом `deploy/nginx-bridge.conf`, который монтируется только в профиле `test`
+- `location = /api/healthz` проксирует на `http://core:8080/healthz` без префикса `/api`
+- `location /api/` проксирует на `http://core:8080` и сохраняет URI, потому что маршруты core уже начинаются с `/api/v1`
+- `location = /mcp/healthz` проксирует на `http://mcp:8080/healthz`
+- `location /mcp/` проксирует на `http://mcp:8080` и сохраняет URI
+- `/bridge/` включается файлом `deploy/nginx-bridge.conf`, который монтируется только в профиле `test`. `location = /bridge/healthz` проксирует на `http://llm-bridge:8091/healthz`
+- `/internal/` наружу не публикуется
 - `/healthz` отдаёт `ok` самим Nginx
 
 Для `/api/v1/events`: `proxy_buffering off`, `proxy_read_timeout 3600s`.
@@ -72,5 +75,9 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 ## Мост
 
 Профиль `test` монтирует каталог хоста `${DAAS_BRIDGE_HOST_DIR:-./.bridge}` в `/bridge` контейнера llm-bridge. В README сказано, что на MacBook это `~/Projects/daas/bridge`. Каталог `.bridge` в `.gitignore`.
+
+Тот же профиль монтирует `./demo-services` в `/demo` контейнера analyzer, режим rw. Analyzer клонирует `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`.
+
+Сервисы `demo-a`, `demo-b`, `demo-c` собираются из этих каталогов (`Dockerfile` в каждом). Слушают только сеть `daas`: `demo-a:8080/healthz`, `demo-b:8080/healthz`, `demo-c:9090/healthz` отвечают 200 телом `ok`. Наружу порты не публикуются. Это процессы для AC-INFRA-002, не замена git-клона.
 
 AC: AC-INFRA-001, AC-INFRA-002, AC-INFRA-003, AC-INFRA-004, AC-INFRA-013, AC-INFRA-014.

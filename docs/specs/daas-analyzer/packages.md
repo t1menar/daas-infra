@@ -27,6 +27,7 @@ daas-analyzer/
   src/daas_analyzer/prompts/*.md
   src/daas_analyzer/skills/*.md
   tests/
+  testdata/project_map.json
   requirements.in
   requirements.lock
   ruff.toml

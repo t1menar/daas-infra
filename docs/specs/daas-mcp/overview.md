@@ -18,6 +18,7 @@ daas-mcp/
   src/daas_mcp/tools/get_dependencies.py
   src/daas_mcp/tools/get_graph.py
   src/daas_mcp/tools/impact_analysis.py
+  src/daas_mcp/schemas/*.json
   tests/
   Dockerfile
   README.md

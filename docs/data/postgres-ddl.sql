@@ -60,7 +60,6 @@ CREATE TABLE tenant (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   deleted_at timestamptz,
-  CONSTRAINT tenant_name_unique UNIQUE (org_id, name),
   CONSTRAINT tenant_name_chk CHECK (char_length(name) BETWEEN 1 AND 120),
   CONSTRAINT tenant_token_pair_chk CHECK (
     (deploy_token_ciphertext IS NULL AND deploy_token_key_version IS NULL)
@@ -92,9 +91,14 @@ CREATE TABLE service (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   deleted_at timestamptz,
-  CONSTRAINT service_name_unique UNIQUE (tenant_id, name),
   CONSTRAINT service_name_chk CHECK (name ~ '^[a-z0-9][a-z0-9-]{0,62}$'),
-  CONSTRAINT service_repo_url_chk CHECK (repo_url ~ '^https://'),
+  CONSTRAINT service_repo_url_chk CHECK (
+    (
+      repo_url ~ '^https://[^[:space:]]+$'
+      OR repo_url ~ '^file:///demo/[A-Za-z0-9._/-]+$'
+    )
+    AND repo_url !~ '\.\.'
+  ),
   CONSTRAINT service_repo_path_chk CHECK (repo_path !~ '^\./' AND repo_path !~ '\.\.'),
   CONSTRAINT service_sha_chk CHECK (
     last_documented_sha IS NULL OR last_documented_sha ~ '^[0-9a-f]{40}$'
@@ -128,8 +132,16 @@ CREATE TRIGGER service_set_updated_at
 BEFORE UPDATE ON service
 FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
+CREATE UNIQUE INDEX tenant_name_active_uidx
+  ON tenant (org_id, name)
+  WHERE deleted_at IS NULL;
+
 CREATE INDEX service_tenant_active_idx
   ON service (tenant_id)
+  WHERE deleted_at IS NULL;
+
+CREATE UNIQUE INDEX service_name_active_uidx
+  ON service (tenant_id, name)
   WHERE deleted_at IS NULL;
 
 CREATE UNIQUE INDEX service_id_tenant_uidx
@@ -722,7 +734,8 @@ GRANT UPDATE (
 
 GRANT UPDATE (
   status, heartbeat_at, error_code, error_message, token_usage, triage,
-  llm_request_id, started_at, finished_at, diagnose_report, rerun_requested
+  llm_request_id, started_at, finished_at, diagnose_report, rerun_requested,
+  attempt
 ) ON job TO daas_analyzer;
 
 COMMIT;

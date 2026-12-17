@@ -29,7 +29,8 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 
 `service` - корень паспорта.
 
-- `repo_url` только `https://`.
+- `repo_url` это `https://` без пробелов или `file:///demo/...` без `..`.
+- Имена `tenant.name` и `service.name` уникальны только среди строк с `deleted_at IS NULL`: индексы `tenant_name_active_uidx` и `service_name_active_uidx`. Удалённый сервис в той же транзакции теряет строки `service_alias`.
 - `repo_path` - подкаталог монорепо, пустая строка значит корень. Запрещены `..` и префикс `./`.
 - `target_branch` пустой, пока анализатор не резолвил default branch. `target_branch_source`: `explicit` (пользователь задал ветку) или `default`.
 - `archived` и `archived_known` заполняет анализатор. Пока API провайдера недоступен, `archived=false` и `archived_known=false`. Дата последнего коммита - `last_commit_at`.
@@ -46,7 +47,7 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 | `service_broker_resource` | очередь или топик |
 | `service_log_group` | группа логов, `source` = `manual` или `auto` |
 | `service_link` | ссылка, `source` и `kind` |
-| `service_key_env` | имя переменной и описание, без значения |
+| `service_key_env` | имя переменной и описание, без значения. Уникальность `(service_id, name)` без `source`. Auto-вставка при занятом имени делает `ON CONFLICT DO NOTHING` и не затирает manual |
 | `fingerprint` | enum `fingerprint_kind`: `http_host`, `grpc_service`, `topic`, `db` |
 
 Ручные строки (`source=manual`) создаются формой «добавить сервис» и правкой в админке. Анализатор пишет только `source=auto` и не обновляет ручные. См. [ADR-0022](../adr/0022-manual-passport-fields.md) и [ADR-0031](../adr/0031-no-secret-env-values.md).
@@ -130,7 +131,7 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 
 SSE-строка: `sse_event` задан, `routing_key` и `exchange` пусты, `state=published` уже при INSERT. В брокер она не идёт. `Last-Event-ID` равен `outbox.id`.
 
-Повтор доставки job: `exchange=daas.retry`, `routing_key` равен исходному ключу (`job.init` и остальные, не `dlq.job`), `expiration_ms` одно из 10000, 30000, 120000, 600000, 1800000, payload - исходное сообщение без конверта. Очередь `q.retry` dead-letter-ит его в `daas.jobs` с тем же ключом.
+Повтор доставки job: `exchange=daas.retry`, `routing_key` равен исходному ключу (`job.init` и остальные, не `dlq.job`), `expiration_ms` одно из 10000, 30000, 120000, 600000, payload - исходное сообщение без конверта. Очередь `q.retry` dead-letter-ит его в `daas.jobs` с тем же ключом. Число 1800000 относится только к `consumer_timeout`, не к паузе retry.
 
 `consumer_inbox` - идемпотентность потребителя, ключ `(consumer, message_id)`.
 

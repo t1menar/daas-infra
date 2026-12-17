@@ -17,12 +17,14 @@
 - Предыдущий ключ: `DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS`, может быть пустым. Его версия считается 0 и используется только для расшифровки.
 - AAD: 16 байт UUID тенанта в бинарном виде.
 - Nonce: 12 случайных байт на каждую запись.
-- В колонке `deploy_token_ciphertext` строка `v1:` + base64(nonce || ciphertext || tag). Tag последние 16 байт plaintext GCM.
-- `deploy_token_key_version` равен числу в префиксе.
+- В колонке `deploy_token_ciphertext` строка `v1:` + base64(nonce || ciphertext || tag). Префикс `v1:` - версия формата AES-GCM, он не меняется при смене ключа. Tag последние 16 байт.
+- `deploy_token_key_version` - версия ключа, не число из префикса. `1` значит `DAAS_TOKEN_ENCRYPTION_KEY`, `0` значит `DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS`.
 
-Ротация: оператор меняет местами ключи в env и перезапускает core. Core при чтении токена для clone, если версия строки не равна 1, расшифровывает старым ключом и сразу записывает ciphertext версии 1. Отдельной ручки «перешифровать все» нет: ленивая ротация при следующем clone. Админка не показывает токен и не возвращает ciphertext.
+Ротация: оператор кладёт старый текущий ключ в `DAAS_TOKEN_ENCRYPTION_KEY_PREVIOUS`, новый ключ в `DAAS_TOKEN_ENCRYPTION_KEY` и перезапускает core. Существующие строки остаются `deploy_token_key_version=0` до первого чтения. `Decrypt` при версии 0 или при ошибке текущего ключа пробует предыдущий. Успех предыдущим ключом в той же транзакции переписывает ciphertext с версией 1. Отдельной ручки «перешифровать все» нет.
 
-Пустой токен тенанта - колонки NULL. Тогда analyzer берёт `DAAS_GIT_DEPLOY_TOKEN`. Если и он пуст, clone без учётных данных.
+Clone делает analyzer. Ключи шифрования есть только у core. Analyzer вызывает `GET http://core:8080/internal/tenants/{tenantId}/git-credential` в сети compose. Nginx путь `/internal/` не публикует. Ответ `{"token":"<plaintext>"}` или `{"token":null}`. Токен в логи не пишется.
+
+Пустой токен тенанта - колонки NULL и `token: null`. Тогда analyzer берёт `DAAS_GIT_DEPLOY_TOKEN`. Если и он пуст, clone без учётных данных.
 
 ## Альтернативы
 

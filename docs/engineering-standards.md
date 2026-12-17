@@ -90,6 +90,27 @@ domain-модель не импортирует транспорт и драйв
 
 `trace_id` генерирует core (UUID) на входящем HTTP и кладёт в заголовок `X-Trace-Id`. В outbox payload поле `trace_id` копируется. Анализатор пишет его в лог.
 
+## 7.1. Dockerfile
+
+Каждый сервисный образ:
+
+- multi-stage: сборка и runtime разделены;
+- runtime не от root: `USER daas` с uid 10001;
+- `HEALTHCHECK` бьёт в `/healthz` этого процесса;
+- базовый runtime: Go `alpine:3.20`, Python `python:3.12-slim`.
+
+Версии tree-sitter в `daas-analyzer/requirements.lock` фиксированы и не плавают:
+
+| Пакет | Версия |
+| --- | --- |
+| tree-sitter | 0.23.2 |
+| tree-sitter-go | 0.23.4 |
+| tree-sitter-python | 0.23.6 |
+| tree-sitter-javascript | 0.23.1 |
+| tree-sitter-typescript | 0.23.2 |
+| tree-sitter-java | 0.23.5 |
+| tree-sitter-kotlin | 1.0.0 |
+
 ## 8. Линтеры и форматтеры
 
 Версии фиксируются в репозитории сервиса при первой задаче каркаса. Спека задаёт набор.
@@ -157,13 +178,13 @@ SQL: миграция применяется на чистом PostgreSQL 16 в 
 4. Фиксация агентом, без правки общих файлов бэклога:
    - блок статуса в описании PR по [.github/pull_request_template.md](../.github/pull_request_template.md);
    - файл `docs/status/<TASK-ID>.md` в репозитории задачи (для задач `daas-infra` тоже там).
-5. После мёрджа бот-участник (Аналитик, Разработчик или Тестировщик) маленьким прямым коммитом в `main` `daas-infra` переносит статус, PR и sha в `docs/backlog.md`, `docs/backlog.yaml` и `docs/PROJECT_STATE.md` и закрывает issue.
+5. После мёрджа Разработчик маленьким прямым коммитом в `main` `daas-infra` переносит статус, PR и sha в `docs/backlog.md`, `docs/backlog.yaml` и `docs/PROJECT_STATE.md` и закрывает issue. Аналитик и Тестировщик этот коммит не делают.
 
 Порядок в шаблоне issue: [.github/ISSUE_TEMPLATE/task.yml](../.github/ISSUE_TEMPLATE/task.yml).
 
 ## 15. Общие файлы и конфликты
 
-`docs/PROJECT_STATE.md`, `docs/backlog.md` и `docs/backlog.yaml` правят только боты-участники: Аналитик, Разработчик, Тестировщик. Коммит маленький и идёт прямо в `main` `daas-infra`, отдельным от продуктового PR.
+`docs/PROJECT_STATE.md`, `docs/backlog.md` и `docs/backlog.yaml` после мёрджа правит только Разработчик. Коммит маленький и идёт прямо в `main` `daas-infra`, отдельным от продуктового PR.
 
 Cloud agent эти три файла не меняет. Статус он пишет в PR и в `docs/status/<TASK-ID>.md`.
 

@@ -4,7 +4,7 @@
 
 Срока нет. Список ниже полный, его не сокращают ради скорости. Одновременно не больше 4 агентов, чтобы изменения оставались согласованными. Волна ждёт, пока предыдущая влита.
 
-Статус, PR и sha сюда пишет бот-участник после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
+Статус, PR и sha сюда пишет Разработчик после мёрджа. Cloud agent пишет их в PR и в `docs/status/<TASK-ID>.md`.
 
 DoD каждой задачи включает README сервиса и сверку контракта с `docs/contracts`. У задачи есть хотя бы один AC-ID.
 
@@ -27,7 +27,7 @@ flowchart LR
   W5 --> W6
   W7["Волна 7: T-AN-008, T-AN-009, T-CORE-008, T-FE-003"]
   W6 --> W7
-  W8["Волна 8: T-AN-010, T-AN-011, T-FE-004, T-FE-005"]
+  W8["Волна 8: T-AN-010, T-AN-011, T-FE-004, T-CORE-018"]
   W7 --> W8
   W9["Волна 9: T-AN-012, T-AN-013, T-FE-006, T-FE-008"]
   W8 --> W9
@@ -39,7 +39,7 @@ flowchart LR
   W11 --> W12
   W13["Волна 13: T-CORE-016, T-AN-017, T-MCP-001, T-MCP-002"]
   W12 --> W13
-  W14["Волна 14: T-MCP-003, T-FE-012, T-FE-009, T-CORE-018"]
+  W14["Волна 14: T-MCP-003, T-FE-012, T-FE-009, T-FE-005"]
   W13 --> W14
   W15["Волна 15: T-CORE-019, T-CORE-020, T-CORE-021, T-CORE-022"]
   W14 --> W15
@@ -155,7 +155,7 @@ AC: AC-MCP-011
 | T-AN-010 | Шаг integrations | daas-analyzer | 8 | T2 | open | | |
 | T-AN-011 | Шаг documentation | daas-analyzer | 8 | T2 | open | | |
 | T-FE-004 | Холст графа ELK | daas-frontend | 8 | T2 | open | | |
-| T-FE-005 | Стили узлов и рёбер | daas-frontend | 8 | T3 | open | | |
+| T-FE-005 | Стили узлов и рёбер | daas-frontend | 14 | T3 | open | | |
 | T-AN-012 | Шаг chunks и запись Qdrant | daas-analyzer | 9 | T2 | open | | |
 | T-AN-013 | Потребитель очереди init | daas-analyzer | 9 | T2 | open | | |
 | T-FE-006 | Панель документации | daas-frontend | 9 | T3 | open | | |
@@ -207,7 +207,7 @@ AC: AC-FRONTEND-035
 
 Спека: [specs/mocks/llm-mock.md](specs/mocks/llm-mock.md), [adr/0024-llm-provider-mock.md](adr/0024-llm-provider-mock.md)
 
-AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006, AC-INFRA-014
+AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006, AC-INFRA-014, AC-INFRA-016, AC-INFRA-018
 
 Зависит от волны: T-INFRA-001, T-CORE-001, T-AN-001, T-FE-001
 
@@ -257,7 +257,7 @@ AES-256-GCM, префикс версии, AAD равен id тенанта. Об
 
 Спека: [specs/daas-core/crypto.md](specs/daas-core/crypto.md), [adr/0014-deploy-token-encryption.md](adr/0014-deploy-token-encryption.md)
 
-AC: AC-CORE-005
+AC: AC-CORE-005, AC-CORE-051, AC-CORE-060, AC-CORE-061
 
 Зависит от волны: T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003
 
@@ -277,7 +277,7 @@ ls-remote, default branch, API archived, daas-meta.json для file. Объём 
 
 Спека: [adr/0019-target-branch.md](adr/0019-target-branch.md), [adr/0020-archived-and-last-commit.md](adr/0020-archived-and-last-commit.md)
 
-AC: AC-ANALYZER-020
+AC: AC-ANALYZER-020, AC-ANALYZER-024, AC-ANALYZER-025, AC-ANALYZER-026, AC-ANALYZER-047
 
 Зависит от волны: T-INFRA-002, T-CORE-002, T-CORE-010, T-AN-003
 
@@ -449,7 +449,7 @@ AC: AC-FRONTEND-006, AC-FRONTEND-007, AC-FRONTEND-013, AC-FRONTEND-014, AC-FRONT
 
 AC: AC-ANALYZER-013
 
-Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-FE-005
+Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
 ### T-AN-013. Потребитель очереди init
 
@@ -457,9 +457,9 @@ Ack после чекпоинта, heartbeat, отмена job уважаетс�
 
 Спека: [adr/0028-rabbit-ack-and-reaper.md](adr/0028-rabbit-ack-and-reaper.md)
 
-AC: AC-ANALYZER-017
+AC: AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048
 
-Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-FE-005
+Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
 ### T-FE-006. Панель документации
 
@@ -469,7 +469,7 @@ AC: AC-ANALYZER-017
 
 AC: AC-FRONTEND-010, AC-FRONTEND-011, AC-FRONTEND-021
 
-Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-FE-005
+Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
 ### T-FE-008. Проверка Mermaid
 
@@ -479,7 +479,7 @@ AC: AC-FRONTEND-010, AC-FRONTEND-011, AC-FRONTEND-021
 
 AC: AC-FRONTEND-012
 
-Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-FE-005
+Зависит от волны: T-AN-010, T-AN-011, T-FE-004, T-CORE-018
 
 ## S2. Обновления и CI runner
 
@@ -514,7 +514,7 @@ AC: AC-CORE-010, AC-CORE-011
 
 Спека: [adr/0013-idempotency-and-batching.md](adr/0013-idempotency-and-batching.md)
 
-AC: AC-CORE-006, AC-CORE-007, AC-CORE-008, AC-CORE-030
+AC: AC-CORE-006, AC-CORE-007, AC-CORE-008, AC-CORE-030, AC-CORE-063
 
 Зависит от волны: T-AN-012, T-AN-013, T-FE-006, T-FE-008
 
@@ -629,7 +629,7 @@ AC: AC-FRONTEND-020
 | T-MCP-003 | Инструменты API, зависимостей, графа и impact | daas-mcp | 14 | T3 | open | | |
 | T-FE-012 | Экран поиска | daas-frontend | 14 | T3 | open | | |
 | T-FE-009 | Список интеграций ребра | daas-frontend | 14 | T3 | open | | |
-| T-CORE-018 | Резолвер отпечатков | daas-core | 14 | T2 | open | | |
+| T-CORE-018 | Резолвер отпечатков | daas-core | 8 | T2 | open | | |
 
 ### T-CORE-016. Гибридный поиск
 
@@ -707,9 +707,9 @@ AC: AC-FRONTEND-009
 
 Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
 
-AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-062
 
-Зависит от волны: T-CORE-016, T-AN-017, T-MCP-001, T-MCP-002
+Зависит от волны: T-CORE-008, T-AN-010
 
 ## S4. Админка, резолвер, диагност
 
@@ -732,7 +732,7 @@ DELETE сервиса оставляет зависимым stub. Объём з�
 
 AC: AC-CORE-024
 
-Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-CORE-018
+Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-FE-005
 
 ### T-CORE-020. Операции job в админке
 
@@ -742,7 +742,7 @@ Retry, reanalyze, diagnose и cancel по допустимым статусам.
 
 AC: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-032
 
-Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-CORE-018
+Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-FE-005
 
 ### T-CORE-021. DLQ
 
@@ -752,7 +752,7 @@ AC: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-032
 
 AC: AC-CORE-022
 
-Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-CORE-018
+Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-FE-005
 
 ### T-CORE-022. Правка ручного паспорта и связка заглушки
 
@@ -762,7 +762,7 @@ PATCH заменяет manual-массивы и не трогает auto. Link �
 
 AC: AC-CORE-029
 
-Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-CORE-018
+Зависит от волны: T-MCP-003, T-FE-012, T-FE-009, T-FE-005
 
 ### T-AN-021. Расчёт устаревания
 

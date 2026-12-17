@@ -277,3 +277,19 @@ Then analyzer уже записал staleness=stale и staleness_reason=no_commi
 Given фикстура inventory с топиком stock.reserved
 When шаг integrations записал строку
 Then kind=broker и broker_protocol=rabbitmq
+
+### AC-ANALYZER-047
+
+Given core отдал token sample-token на внутреннем GET
+When analyzer клонирует
+Then GIT_ASKPASS печатает sample-token, в окружении analyzer нет DAAS_TOKEN_ENCRYPTION_KEY
+Given token null и DAAS_GIT_DEPLOY_TOKEN пуст
+Then clone идёт без кредов
+
+### AC-ANALYZER-048
+
+Given воркер уже подтвердил RabbitMQ и git оборвался по таймауту, attempt равен 1
+When обработка ошибки закончилась
+Then job status=queued, attempt=2, outbox exchange=daas.retry
+Given код GIT_AUTH
+Then job status=failed, attempt не вырос, outbox routing_key=dlq.job и sse_event=job.failed
