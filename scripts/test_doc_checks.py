@@ -243,5 +243,67 @@ class FixtureNegativeTests(unittest.TestCase):
         self.assertTrue(any("больше end_line" in item for item in errors), errors)
 
 
+def local_tag_sha(name: str) -> str | None:
+    proc = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"{name}^{{commit}}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.strip()
+
+
+def run_traceability() -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_traceability.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+class TraceabilityTagTests(unittest.TestCase):
+    """Локальный тег spec-v1.1 создаётся и удаляется. На origin он не уходит."""
+
+    def setUp(self) -> None:
+        self.tag = "spec-v1.1"
+        self.saved = local_tag_sha(self.tag)
+        if self.saved is not None:
+            subprocess.run(["git", "tag", "-d", self.tag], cwd=ROOT, check=True, capture_output=True)
+
+    def tearDown(self) -> None:
+        subprocess.run(
+            ["git", "tag", "-d", self.tag],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if self.saved is not None:
+            subprocess.run(["git", "tag", self.tag, self.saved], cwd=ROOT, check=True, capture_output=True)
+
+    def test_without_tag_warns_and_passes(self) -> None:
+        proc = run_traceability()
+        output = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, output)
+        self.assertIn("тег spec-v1.1 не найден в репозитории", proc.stdout)
+        self.assertIn("check_traceability: ok", proc.stdout)
+
+    def test_local_tag_without_spec_commit_warns_and_passes(self) -> None:
+        subprocess.run(["git", "tag", self.tag, "HEAD"], cwd=ROOT, check=True, capture_output=True)
+        proc = run_traceability()
+        output = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, output)
+        self.assertIn("поле spec_commit в матрице отсутствует", proc.stdout)
+        self.assertIn("docs/acceptance сверены с тегом", proc.stdout)
+        self.assertIn("check_traceability: ok", proc.stdout)
+        self.assertNotIn("не найден в репозитории", proc.stdout)
+        self.assertNotIn("spec_commit None", proc.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

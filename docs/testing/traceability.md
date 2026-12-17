@@ -1,10 +1,10 @@
-# Матрица трассировки AC, тег spec-v1.0
+# Матрица трассировки AC, тег spec-v1.1
 
 Нормативный файл для скрипта - [traceability.yaml](traceability.yaml). Эта страница собрана из него и проверяется тем же скриптом. План прогона: [test-plan.md](test-plan.md).
 
-Тег `spec-v1.0`, коммит `95d3278ab1b2dfa1509241699e6b233b986696ac`. Критерии взяты из `docs/acceptance` на этом теге. Номера issues взяты из `docs/backlog.yaml` на текущем main: на самом теге поля `issue` ещё нет, набор AC тот же.
+Тег `spec-v1.1` ещё не поставлен. Критерии взяты из `docs/acceptance` рабочего дерева. Номера issues взяты из `docs/backlog.yaml`. AC-CIRUNNER-012 в бэклоге появится правкой Разработчика. Коммит тега записывается в матрицу, когда тег поставлен.
 
-В матрице 207 AC. Статус каждой строки `planned`: кода тестов ещё нет. Идентификатор теста не совпадает с идентификатором задачи бэклога: `T-CORE-001` - задача, `T-CORE-001-01` - тест AC-CORE-001.
+В матрице 208 AC. Статус каждой строки `planned`: кода тестов ещё нет. Идентификатор теста не совпадает с идентификатором задачи бэклога: `T-CORE-001` - задача, `T-CORE-001-01` - тест AC-CORE-001. Строки «изъят» в число AC не входят.
 
 Уровни: `contract`, `integration`, `e2e-api`, `e2e-ui`, `load`, `docs-quality`. Стенды: `static`, `testcontainers`, `process`, `compose`, `k6`. Режимы LLM: `none`, `mock`, `bridge`, `real`.
 
@@ -184,7 +184,7 @@ AC в модуле: 34.
 
 ### CIRUNNER
 
-AC в модуле: 11.
+AC в модуле: 12.
 
 | AC | Суть | Задачи | Уровень | Стенд | Тест | Файл | Данные | LLM | Статус |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -199,6 +199,7 @@ AC в модуле: 11.
 | AC-CIRUNNER-009 | Пока documented sha ещё null, поля diff_gzip_base64 в теле нет | T-CI-001 (#43) | integration | process | T-CIRUNNER-009-01 | tests/integration/ci-runner/test_ac_ci_runner_009.py | ответ last-documented-sha с пустым sha | none | planned |
 | AC-CIRUNNER-010 | Статусы git A, M, D и R становятся added, modified, deleted и renamed | T-CI-001 (#43) | integration | process | T-CIRUNNER-010-01 | tests/integration/ci-runner/test_ac_ci_runner_010.py | git diff --name-status с четырьмя статусами | none | planned |
 | AC-CIRUNNER-011 | В examples/github-actions.yml есть daas-ci-runner update и push в ветку из vars.DAAS_TARGET_BRANCH | T-CI-001 (#43) | contract | static | T-CIRUNNER-011-01 | tests/contract/ci-runner/test_ac_ci_runner_011.py | файл examples/github-actions.yml | none | planned |
+| AC-CIRUNNER-012 | В workflow CI daas-ci-runner есть job lint, job unit с порогом 80% statements пакетов internal и job сборки образа linux/amd64 и linux/arm64 | T-CI-000 (#7) | contract | static | T-CIRUNNER-012-01 | tests/contract/ci-runner/test_ac_ci_runner_012.py | репозиторий daas-ci-runner, каталог .github/workflows | none | planned |
 
 ### MCP
 
@@ -271,16 +272,17 @@ AC в модуле: 14.
 - AC-CORE-026: Ветка «профиль не равен test» идёт на testcontainers без профиля test.
 - AC-CORE-064: В файле приёмки этот заголовок стоит ниже AC-CORE-065. Смысл критерия от порядка заголовков не зависит.
 - AC-ANALYZER-003: Критерий общий для задач tree-sitter и шага api. Статус passed ставится, когда тест зелёный целиком.
-- AC-ANALYZER-018: Исполняемый повтор reaper описан в AC-CORE-055. Этот тест проверяет только отсутствие своего reaper у analyzer.
+- AC-ANALYZER-018: Исполняемый повтор reaper описан в AC-CORE-055. Сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm.
 - AC-FRONTEND-004: Второй файл измеряет раскладку 500 узлов без браузера. Оба файла обязательны для passed.
 - AC-CIRUNNER-004: Тот же AC указан у каркаса CI и у задачи примеров pipeline.
+- AC-CIRUNNER-012: Владелец AC - T-CI-000. Пока критерия нет в backlog.yaml, расхождение с бэклогом предупреждает и не роняет проверку.
 - AC-INFRA-014: Общий критерий лимитов памяти профиля test. Отдельный функциональный AC у задач демо A, B и C в бэклоге не указан.
 - AC-E2E-011: На часах профиля test коммит 2026-12-01 свежий. Stale в этом сценарии только из-за archived.
 - AC-E2E-014: Вне обязательного CI, метка запуска real-llm. Ключ только из окружения DAAS_LLM_API_KEY.
 
 ## Сводка покрытия
 
-Число AC в матрице: 207. Число AC на теге spec-v1.0: 207.
+Число AC в матрице: 208. Число AC на теге spec-v1.1: 208.
 
 Считаются критерии, не файлы. Дополнительный файл есть только у AC-FRONTEND-004.
 
@@ -291,11 +293,11 @@ AC в модуле: 14.
 | CORE | 67 | 2 | 63 | 0 | 0 | 2 | 0 |
 | ANALYZER | 50 | 1 | 48 | 1 | 0 | 0 | 0 |
 | FRONTEND | 34 | 1 | 0 | 0 | 33 | 0 | 0 |
-| CIRUNNER | 11 | 2 | 9 | 0 | 0 | 0 | 0 |
+| CIRUNNER | 12 | 3 | 9 | 0 | 0 | 0 | 0 |
 | MCP | 11 | 1 | 10 | 0 | 0 | 0 | 0 |
 | INFRA | 20 | 5 | 11 | 4 | 0 | 0 | 0 |
 | E2E | 14 | 0 | 0 | 8 | 3 | 1 | 2 |
-| Итого | 207 | 12 | 141 | 13 | 36 | 3 | 2 |
+| Итого | 208 | 13 | 141 | 13 | 36 | 3 | 2 |
 
 ### По модулям и режиму LLM
 
@@ -304,19 +306,19 @@ AC в модуле: 14.
 | CORE | 67 | 0 | 0 | 0 |
 | ANALYZER | 14 | 35 | 1 | 0 |
 | FRONTEND | 1 | 33 | 0 | 0 |
-| CIRUNNER | 11 | 0 | 0 | 0 |
+| CIRUNNER | 12 | 0 | 0 | 0 |
 | MCP | 11 | 0 | 0 | 0 |
 | INFRA | 10 | 6 | 4 | 0 |
 | E2E | 0 | 13 | 0 | 1 |
-| Итого | 114 | 87 | 5 | 1 |
+| Итого | 115 | 87 | 5 | 1 |
 
 ### По стендам
 
 | Стенд | AC |
 | --- | --- |
-| static | 12 |
+| static | 13 |
 | testcontainers | 111 |
 | process | 18 |
 | compose | 64 |
 | k6 | 2 |
-| Итого | 207 |
+| Итого | 208 |

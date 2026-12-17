@@ -240,6 +240,8 @@ Given шаг modules вернул JSON по схеме
 When процесс перезапущен
 Then LLM modules не вызывается повторно при том же input_hash
 
+AC-ANALYZER-039: изъят. Номер пропущен при нумерации, критерия с этим номером не было, номер не переиспользуется.
+
 ### AC-ANALYZER-040
 
 Given ответ integrations с одним http и fingerprint
@@ -269,6 +271,8 @@ Then код выхода 1 и лог CONFIG_INVALID
 Given DAAS_PROFILE=test и DAAS_CLOCK_NOW на 91 день позже last_commit_at, archived=false
 When подготовка git закончилась, reaper ещё не бегал
 Then analyzer уже записал staleness=stale и staleness_reason=no_commits
+
+AC-ANALYZER-045: изъят. Номер пропущен при нумерации, критерия с этим номером не было, номер не переиспользуется.
 
 ### AC-ANALYZER-046
 

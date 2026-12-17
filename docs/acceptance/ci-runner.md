@@ -65,3 +65,9 @@ Then status файлов равны added, modified, deleted, renamed
 Given файл examples/github-actions.yml
 When его читают
 Then в нём есть daas-ci-runner update и push в ветку из vars.DAAS_TARGET_BRANCH
+
+### AC-CIRUNNER-012
+
+Given репозиторий daas-ci-runner
+When смотрят workflow CI в .github/workflows
+Then есть job lint, job unit с порогом 80% statements пакетов internal и job сборки образа linux/amd64 и linux/arm64
