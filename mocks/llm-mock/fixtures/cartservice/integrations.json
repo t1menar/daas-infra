@@ -1,0 +1,35 @@
+{
+  "integrations": [
+    {
+      "kind": "db",
+      "sync_mode": "sync",
+      "method": "query",
+      "endpoint": "redis",
+      "description_ru": "Хранит корзину.",
+      "fingerprint": "redis",
+      "confidence_hint": "medium",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    }
+  ],
+  "databases": [
+    {
+      "engine": "redis",
+      "name": "redis",
+      "description_ru": "Корзина."
+    }
+  ],
+  "brokers": [],
+  "fingerprints": [
+    {
+      "kind": "db",
+      "value": "redis"
+    },
+    {
+      "kind": "grpc_service",
+      "value": "hipstershop.CartService"
+    }
+  ],
+  "key_env": []
+}

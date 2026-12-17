@@ -1,0 +1,61 @@
+{
+  "integrations": [
+    {
+      "kind": "http",
+      "sync_mode": "sync",
+      "method": "POST",
+      "endpoint": "http://inventory:8080/v1/reservations",
+      "description_ru": "Резервирует товар.",
+      "fingerprint": "inventory:8080",
+      "confidence_hint": "high",
+      "code_path": "internal/client/inventory.go",
+      "code_start": 1,
+      "code_end": 12,
+      "target_alias": "inventory"
+    },
+    {
+      "kind": "grpc",
+      "sync_mode": "sync",
+      "method": "Charge",
+      "endpoint": "billing.Billing/Charge",
+      "description_ru": "Списывает оплату.",
+      "fingerprint": "billing.Billing",
+      "confidence_hint": "high",
+      "code_path": "internal/client/billing.go",
+      "code_start": 1,
+      "code_end": 12,
+      "target_alias": "billing"
+    },
+    {
+      "kind": "db",
+      "sync_mode": "sync",
+      "method": "query",
+      "endpoint": "checkout",
+      "description_ru": "Хранит заказ.",
+      "fingerprint": "checkout",
+      "confidence_hint": "high",
+      "code_path": "internal/store/db.go",
+      "code_start": 1,
+      "code_end": 12
+    }
+  ],
+  "databases": [
+    {
+      "engine": "postgresql",
+      "name": "checkout",
+      "description_ru": "Заказы."
+    }
+  ],
+  "brokers": [],
+  "fingerprints": [
+    {
+      "kind": "http_host",
+      "value": "checkout:8080"
+    },
+    {
+      "kind": "db",
+      "value": "checkout"
+    }
+  ],
+  "key_env": []
+}

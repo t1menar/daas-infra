@@ -42,7 +42,11 @@
 
 Пример неоднозначности. В `shop` алиаса `ledger` нет, он есть у `payments/billing` и `audit/reporter`. Stub `alias:ledger`, `ambiguous=true`, кандидаты оба сервиса, `confidence=medium`.
 
-Если `target_alias` пустой, работает только отпечаток:
+Интеграция `kind=db` резолвером не меняется: analyzer уже поставил `target_node_id` на узел database.
+
+Интеграция `kind=broker` ищет цель не по своему отпечатку. `direction=out` это producer, `direction=in` это consumer. Ребро создаёт только producer. Цель - другой живой сервис с активной интеграцией того же `fingerprint`, `kind=broker` и `direction=in`. Один такой сервис даёт ребро producer к нему. Ноль даёт stub `topic:{fingerprint}` с подписью `не инициализирован`. Два и больше дают stub `ambiguous=true` по [ADR-0042](../../adr/0042-fingerprint-ambiguity.md), случайный выбор запрещён. Свой сервис из кандидатов исключается. Отпечаток топика в списке `fingerprints` сервиса направление не задаёт.
+
+Если `target_alias` пустой и kind не `db` и не `broker`, работает только отпечаток:
 
 1. Найти сервис с тем же fingerprint `kind+value`, не удалённый, не равный источнику.
 2. Если кандидатов один, выставить `target_service_id` и узел сервиса. Stub с этим `stub_key` удалить, если на него больше никто не ссылается. Outbox SSE `resolver.stub.replaced`.
@@ -60,4 +64,4 @@
 
 `GET /services/{id}/impact` и MCP используют один метод `Impact(serviceID, depth)`. Глубина по умолчанию `DAAS_IMPACT_DEPTH`. Обход BFS в обе стороны, лимит 200 узлов, `truncated` если упёрлись. [../../adr/0034-impact-analysis-bfs.md](../../adr/0034-impact-analysis-bfs.md).
 
-AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037.
+AC: AC-CORE-014, AC-CORE-015, AC-CORE-016, AC-CORE-023, AC-CORE-024, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064.

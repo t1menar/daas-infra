@@ -67,6 +67,9 @@
           "broker_protocol": {
             "enum": ["kafka", "rabbitmq", "other"]
           },
+          "role": {
+            "enum": ["producer", "consumer"]
+          },
           "api_style": {
             "enum": ["graphql", "websocket"]
           },
@@ -91,7 +94,20 @@
           "contract_ref": {
             "type": "string"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": { "const": "broker" }
+              },
+              "required": ["kind"]
+            },
+            "then": {
+              "required": ["role", "broker_protocol"]
+            }
+          }
+        ]
       }
     },
     "databases": {

@@ -5,9 +5,9 @@
       "method": "POST",
       "path_or_name": "/v1/orders",
       "summary_ru": "Создать заказ.",
-      "code_path": "internal/api/orders.go",
-      "code_start": 20,
-      "code_end": 80
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
     }
   ],
   "contracts": [

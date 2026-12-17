@@ -1,6 +1,6 @@
 # Демо-сервисы A, B и C
 
-Каталог `daas-infra/demo-services` смонтирован в analyzer как `/demo`, режим rw. Коммиты в него делает сценарий e2e на хосте. Analyzer только клонирует. На профиле `test` core хранит ровно такие `repo_url`: `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`. Хост `demo.local` в этом профиле не используется. Процессы `demo-a`, `demo-b` и `demo-c` отвечают на `/healthz` и описаны в [../daas-infra/compose.md](../daas-infra/compose.md).
+Каталог `daas-infra/demo-services` хранит исходники без `.git`. Хост перед стендом запускает `scripts/init-demo-repos.sh`, и профиль test монтирует `./.demo-work` как `/demo`. На профиле `test` core хранит ровно такие `repo_url`: `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`. Сервис fraud-detector для AC-E2E-004 регистрируется в тенанте payments с `file:///demo/fraud-detector`. Хост `demo.local` в этом профиле не используется. Процессы `demo-a`, `demo-b` и `demo-c` отвечают на `/healthz` и описаны в [../daas-infra/compose.md](../daas-infra/compose.md).
 
 Ожидаемый граф после инициализации:
 

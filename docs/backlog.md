@@ -70,7 +70,7 @@ Workflow docs.yml гоняет OpenAPI, AsyncAPI, JSON Schema, DDL, Mermaid, с�
 
 Спека: [ci.md](ci.md)
 
-AC: AC-INFRA-004
+AC: AC-INFRA-004, AC-INFRA-020
 
 Зависит от волны: нет
 
@@ -207,7 +207,7 @@ AC: AC-FRONTEND-035
 
 Спека: [specs/mocks/llm-mock.md](specs/mocks/llm-mock.md), [adr/0024-llm-provider-mock.md](adr/0024-llm-provider-mock.md), [adr/0048-demo-file-urls.md](adr/0048-demo-file-urls.md)
 
-AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006, AC-INFRA-014, AC-INFRA-016, AC-INFRA-018
+AC: AC-INFRA-002, AC-INFRA-005, AC-INFRA-006, AC-INFRA-014, AC-INFRA-016, AC-INFRA-018, AC-INFRA-019, AC-INFRA-021
 
 Зависит от волны: T-INFRA-001, T-CORE-001, T-AN-001, T-FE-001
 
@@ -437,7 +437,7 @@ AC: AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030
 
 Спека: [specs/daas-core/graph.md](specs/daas-core/graph.md), [adr/0041-alias-tenant-scope.md](adr/0041-alias-tenant-scope.md), [specs/demo-services/alias-fixtures.md](specs/demo-services/alias-fixtures.md)
 
-AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037
+AC: AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064
 
 Зависит от волны: T-CORE-008, T-AN-010
 
@@ -636,7 +636,7 @@ AC: AC-FRONTEND-020
 
 Спека: [data/qdrant.md](data/qdrant.md), [adr/0011-hybrid-search-rrf.md](adr/0011-hybrid-search-rrf.md)
 
-AC: AC-CORE-016, AC-CORE-038, AC-CORE-050
+AC: AC-CORE-016, AC-CORE-038, AC-CORE-050, AC-CORE-039
 
 Зависит от волны: T-CI-003, T-INFRA-006, T-CORE-017, T-FE-010
 
@@ -825,7 +825,7 @@ HTTP, gRPC-клиент billing и Postgres checkout. Объём задачи н
 
 Спека: [specs/demo-services/service-a.md](specs/demo-services/service-a.md)
 
-AC: AC-INFRA-012, AC-INFRA-014
+AC: AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 
@@ -835,7 +835,7 @@ HTTP резерва, топик stock.reserved и Postgres. Объём зада�
 
 Спека: [specs/demo-services/service-b.md](specs/demo-services/service-b.md)
 
-AC: AC-INFRA-012, AC-INFRA-014
+AC: AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 
@@ -845,7 +845,7 @@ gRPC Charge, потребитель топика и клиент незавед�
 
 Спека: [specs/demo-services/service-c.md](specs/demo-services/service-c.md)
 
-AC: AC-INFRA-012, AC-INFRA-014
+AC: AC-INFRA-014
 
 Зависит от волны: T-AN-021, T-CORE-024, T-AN-019, T-FE-011
 
@@ -875,7 +875,7 @@ AC: AC-INFRA-008, AC-INFRA-009
 
 Спека: [acceptance/e2e.md](acceptance/e2e.md), [specs/demo-services/overview.md](specs/demo-services/overview.md)
 
-AC: AC-E2E-001, AC-E2E-002, AC-E2E-003, AC-E2E-004, AC-E2E-010, AC-E2E-011, AC-E2E-012, AC-E2E-013
+AC: AC-E2E-001, AC-E2E-002, AC-E2E-003, AC-E2E-004, AC-E2E-010, AC-E2E-011, AC-E2E-012, AC-E2E-013, AC-INFRA-012
 
 Зависит от волны: T-INFRA-007, T-INFRA-008, T-INFRA-009, T-INFRA-004
 
@@ -905,7 +905,7 @@ AC: AC-E2E-005, AC-E2E-007, AC-E2E-008
 
 Спека: [acceptance/e2e.md](acceptance/e2e.md)
 
-AC: AC-E2E-009, AC-CORE-039
+AC: AC-E2E-009
 
 Зависит от волны: T-INFRA-005, T-E2E-001, T-E2E-002, T-E2E-003
 

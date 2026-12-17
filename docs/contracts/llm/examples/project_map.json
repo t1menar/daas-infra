@@ -11,7 +11,7 @@
     }
   ],
   "entrypoints": [
-    "cmd/checkout/main.go"
+    "README.md"
   ],
   "unparsed_files": []
 }

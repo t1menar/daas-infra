@@ -365,6 +365,7 @@ CREATE TABLE integration (
   fingerprint text NOT NULL DEFAULT '',
   target_alias text NOT NULL DEFAULT '',
   broker_protocol text,
+  direction text NOT NULL DEFAULT 'out',
   api_style text,
   peer_confirmed boolean NOT NULL DEFAULT false,
   commit_sha text,
@@ -382,6 +383,10 @@ CREATE TABLE integration (
   CONSTRAINT integration_broker_protocol_chk CHECK (
     (kind = 'broker' AND broker_protocol IN ('kafka', 'rabbitmq', 'other'))
     OR (kind <> 'broker' AND broker_protocol IS NULL)
+  ),
+  CONSTRAINT integration_direction_chk CHECK (
+    (kind = 'broker' AND direction IN ('out', 'in'))
+    OR (kind <> 'broker' AND direction = 'out')
   ),
   CONSTRAINT integration_api_style_chk CHECK (
     (kind = 'http' AND (api_style IS NULL OR api_style IN ('graphql', 'websocket')))

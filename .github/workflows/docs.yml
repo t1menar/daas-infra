@@ -50,3 +50,9 @@ jobs:
         run: python3 scripts/check_docs.py
       - name: Backlog sync
         run: python3 scripts/render_backlog.py --check
+      - name: Demo fixtures and git shas
+        run: |
+          python3 scripts/check_fixture_refs.py
+          work="$(mktemp -d)"
+          bash scripts/init-demo-repos.sh "$work"
+          diff -u docs/specs/demo-services/init-shas.txt "$work/init-shas.txt"

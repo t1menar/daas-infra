@@ -39,10 +39,10 @@ Then job update succeeded не позже 60 с, slug `overview` изменил�
 
 ### AC-E2E-006
 
-Given тенант boutique и десять сервисов Online Boutique на коммите 5b608cb1dfe317d05e4f1bb8c99b7618452fde87, фикстуры мока по именам сервисов
+Given тенант boutique и десять сервисов из file:///demo/boutique/{имя}, repo_path пустой, ключ фикстуры равен имени сервиса, список рёбер взят с пина 5b608cb1dfe317d05e4f1bb8c99b7618452fde87
 When init всех запущен
 Then каждый init succeeded, все десять укладываются в 10 минут, иначе провал
-Then есть 7 gRPC-рёбер frontend (cart, productcatalog, currency, recommendation, ad, checkout, shipping) и 6 gRPC-рёбер checkoutservice (cart, productcatalog, currency, shipping, payment, email), ребро recommendation -> productcatalog, узел БД redis у cartservice, уверенность этих рёбер не ниже medium
+Then есть 7 gRPC-рёбер frontend к cartservice, productcatalogservice, currencyservice, recommendationservice, adservice, checkoutservice и shippingservice, 6 gRPC-рёбер checkoutservice к cartservice, productcatalogservice, currencyservice, shippingservice, paymentservice и emailservice, ребро recommendationservice к productcatalogservice, у cartservice узел database с label redis db, уверенность этих рёбер не ниже medium
 
 ### AC-E2E-007
 
@@ -60,22 +60,22 @@ Then в ответе есть inventory и billing
 
 ### AC-E2E-009
 
-Given 10 сервисов демо и boutique уже инициализированы на mock, временные git-клоны
-When за 60 с равномерно, по 10 реальных коммитов на сервис, шлются 100 POST updates
+Given десять сервисов svc-01..svc-10 с repo_url file:///demo/load/svc-01 .. file:///demo/load/svc-10, фикстуры мока по этим именам, init уже succeeded
+When за 60 с равномерно, по 10 реальных коммитов в каждый из этих десяти клонов .demo-work, шлются 100 POST updates
 Then каждый ответ 202, p95 меньше 200 мс
 Then через 180 с после последнего POST каждый принятый job в succeeded или failed, в DLQ нет сообщений этих job
 
 ### AC-E2E-010
 
-Given mock-скрипт заставляет шаг documentation вернуть 500 после повторов
+Given mock-скрипт ставит для роли ANALYSIS и схемы documentation ошибку schema_fail
 When init checkout
-Then не позже 90 с job failed, last_documented_sha прежний, в /admin/dlq есть строка, паспорт показывает «актуальна на sha» этого sha либо «документация ещё не построена», если sha ещё null
+Then не позже 90 с job failed с кодом LLM_SCHEMA, attempt не вырос, last_documented_sha прежний, в /admin/dlq есть строка, паспорт показывает «актуальна на sha» этого sha либо «документация ещё не построена», если sha ещё null
 When из админки POST retry и скрипт мока больше не ошибается
 Then не позже 60 с тот же сервис succeeded
 
 ### AC-E2E-011
 
-Given daas-meta.json демо с archived=true
+Given тест в подготовленном клоне .demo-work заменил daas-meta.json на archived=true и сделал новый коммит, init идёт с этого sha
 When init завершился не позже 60 с и открыт граф в Playwright
 Then узел stale, opacity 0.45 и виден текст «документация может быть неактуальна»
 
@@ -97,4 +97,4 @@ Then у каждого раздела доля кириллицы вне код�
 
 Given DAAS_LLM_PROVIDER=real, ключ задан, один сервис checkout из демо
 When init
-Then job succeeded, сумма token_usage не больше 200000, у каждого раздела доля кириллицы не меньше 0.5
+Then job succeeded, сумма token_usage не больше 200000, у каждого раздела доля кириллицы не меньше 0.5, в паспорте непустые stack и databases, среди интеграций есть http на inventory, grpc на billing и db checkout

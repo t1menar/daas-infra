@@ -1,0 +1,7 @@
+{
+  "class": "local",
+  "reason_ru": "Меняется обзор сервиса.",
+  "affected_sections": [
+    "overview"
+  ]
+}

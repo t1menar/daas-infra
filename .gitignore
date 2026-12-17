@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 .bridge/
+.demo-work/
 *.pem
 *.key
 __pycache__/

@@ -103,3 +103,25 @@ When POST с repo_url file:///tmp/secret
 Then 400 VALIDATION_ERROR
 When GET http://demo-a:8080/healthz, http://demo-b:8080/healthz и http://demo-c:9090/healthz из сети daas
 Then каждый ответ 200 и тело ok
+
+### AC-INFRA-019
+
+Given исходники в demo-services без каталога .git
+When хост запускает scripts/init-demo-repos.sh
+Then в .demo-work у a-checkout, b-inventory, c-billing, fraud-detector, десяти boutique и svc-01..svc-10 есть коммит, и sha совпадают с docs/specs/demo-services/init-shas.txt
+
+### AC-INFRA-020
+
+Given фикстуры mocks/llm-mock/fixtures
+When python3 scripts/check_fixture_refs.py
+Then код выхода 0: каждый путь существует в каталоге своего ключа, end_line не больше числа строк, JSON проходит схему
+
+### AC-INFRA-021
+
+Given POST /__mock/script с одним элементом model_role ANALYSIS, schema documentation, error schema_fail
+When два POST /v1/chat/completions этой роли и схемы
+Then первый ответ schema_fail, второй берёт фикстуру
+When DELETE /__mock/script
+Then очередь пуста
+Given заголовок X-Daas-Mock-Error равен 401, затем 403
+Then мок отвечает этими кодами, а следующий запрос без заголовка снова отдаёт фикстуру

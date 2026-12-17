@@ -1,8 +1,6 @@
 # Google Online Boutique
 
-Репозиторий: `https://github.com/GoogleCloudPlatform/microservices-demo`.
-
-Пин: тег `v0.10.7`, коммит `5b608cb1dfe317d05e4f1bb8c99b7618452fde87`. E2E клонирует этот коммит. Смена пина делается только PR аналитика.
+Список рёбер снят с `https://github.com/GoogleCloudPlatform/microservices-demo`, тег `v0.10.7`, коммит `5b608cb1dfe317d05e4f1bb8c99b7618452fde87`. Обязательный e2e этот репозиторий не клонирует и в него не коммитит. У каждого сервиса свой каталог `demo-services/boutique/{имя}`, `repo_url` равен `file:///demo/boutique/{имя}`, `repo_path` пустой. Ключ фикстуры мока равен имени сервиса.
 
 Регистрируются 10 сервисов, `loadgenerator` не регистрируется.
 

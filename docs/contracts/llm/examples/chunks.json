@@ -8,9 +8,9 @@
   ],
   "code_chunks": [
     {
-      "path": "cmd/checkout/main.go",
+      "path": "README.md",
       "start_line": 1,
-      "end_line": 40
+      "end_line": 12
     }
   ]
 }

@@ -2,7 +2,7 @@
   "modules": [
     {
       "name": "api",
-      "path": "internal/api",
+      "path": "README.md",
       "summary_ru": "HTTP-обработчики заказа.",
       "depends_on": [
         "store"

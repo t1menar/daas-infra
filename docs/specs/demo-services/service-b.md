@@ -19,4 +19,4 @@ b-inventory/
 
 Ожидаемые исходящие: топик `stock.reserved` (broker, async) и база `inventory` (db, sync). Входящий HTTP от checkout появится, когда резолвер сопоставит хост `inventory:8080` с отпечатком этого сервиса.
 
-Отпечаток себя: `http_host=inventory:8080`, `topic=stock.reserved`, `db=inventory`.
+Отпечаток себя: `http_host=inventory:8080`, `db=inventory`. Топик `stock.reserved` не является отпечатком inventory: интеграция broker имеет `role=producer`, а отпечаток потребителя держит billing.

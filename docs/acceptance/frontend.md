@@ -26,8 +26,10 @@ Then ELK вызывается один раз, рёбра ортогональн
 Given фикстура daas-frontend/src/graph/fixtures/graph-500.json, 500 узлов и 700 рёбер, seed 500
 When функцию раскладки вызывают на раннере CI без браузера
 Then она возвращает координаты всем 500 узлам быстрее 3000 мс
-When тот же JSON открыт в Playwright
-Then первая отрисовка быстрее 5 с, long task во время pan короче 50 мс
+When тот же JSON открыт в Playwright, viewport 1280 на 720
+Then от navigationStart до момента, когда у всех 500 узлов есть ненулевые координаты в DOM, проходит меньше 5 с
+When pan на 200 px за 1 с и окно наблюдения 3 с от начала pan
+Then PerformanceObserver longtask записал не больше 2 записей. Запись long task короче 50 мс браузер не отдаёт, поэтому ноль записей тоже успех
 
 ### AC-FRONTEND-005
 

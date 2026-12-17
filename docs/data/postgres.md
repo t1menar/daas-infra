@@ -69,6 +69,7 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 `integration` - одна связь:
 
 - `kind`: `http`, `grpc`, `broker`, `db`
+- `direction`: у брокера `out` (producer) или `in` (consumer). У остальных kind всегда `out`. Ребро брокера идёт от `out` к `in`
 - `sync_mode`: `sync` или `async`
 - `confidence`: `high`, `medium`, `low`
 - `peer_confirmed` - вторую сторону описал тот же контракт или тот же отпечаток

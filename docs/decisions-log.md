@@ -64,3 +64,6 @@
 | 2026-12-17 | ADR-0021 | Порог батча считает последний diff целиком | Повторный POST заменяет diff, порог берёт этот diff и число строк job_file | нет | [ADR-0021](adr/0021-diff-size-full-reanalysis.md) |
 | 2026-12-17 | ADR-0006 | /internal/ отвечает 404, frontend слушает 8080 | Иначе внутренний путь попадает в UI, а nginx frontend не стартует без root | нет | [ADR-0006](adr/0006-nginx-edge-proxy.md) |
 | 2026-12-17 | ADR-0014 | Если не открыл ни один ключ, ответ 500 TOKEN_DECRYPT_FAILED и строка не меняется | Иначе analyzer мог бы клонировать чужим env-токеном | нет | [ADR-0014](adr/0014-deploy-token-encryption.md) |
+| 2026-12-17 | ADR-0049 | Ребро брокера идёт от producer к consumer | Отпечаток топика у издателя давал обратное направление | нет | [ADR-0049](adr/0049-broker-edge-direction.md) |
+| 2026-12-17 | ADR-0048 | Демо-клоны готовит init-demo-repos.sh в .demo-work с фиксированным автором и датой | Иначе file:///demo не git и sha теста не стабилен | нет | [ADR-0048](adr/0048-demo-file-urls.md) |
+| 2026-12-17 | ADR-0050 | Ошибочный Mermaid сохраняется, ошибку показывает UI | Иначе одна диаграмма роняет init. Нужно подтверждение архитектора | да | [ADR-0050](adr/0050-mermaid-saved-as-is.md) |

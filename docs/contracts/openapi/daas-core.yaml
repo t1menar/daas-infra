@@ -1597,6 +1597,7 @@ components:
         direction:
           type: string
           enum: [out, in]
+          description: "out это исходящий вызов или producer. in это consumer. Ребро брокера идёт от out к in."
         method:
           type: string
         endpoint:

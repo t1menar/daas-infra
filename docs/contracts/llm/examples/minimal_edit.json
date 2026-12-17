@@ -6,9 +6,9 @@
       "body_md": "Сервис checkout создаёт заказ через POST /v1/orders.",
       "source_refs": [
         {
-          "path": "internal/api/orders.go",
-          "start_line": 20,
-          "end_line": 80
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 12
         }
       ]
     }

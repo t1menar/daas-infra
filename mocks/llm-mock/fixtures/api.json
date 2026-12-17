@@ -1,0 +1,14 @@
+{
+  "operations": [
+    {
+      "kind": "http",
+      "method": "GET",
+      "path_or_name": "/healthz",
+      "summary_ru": "Проверка живости.",
+      "code_path": "README.md",
+      "code_start": 1,
+      "code_end": 12
+    }
+  ],
+  "contracts": []
+}

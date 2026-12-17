@@ -23,6 +23,7 @@ tasks:
   - docs/ci.md
   ac_ids:
   - AC-INFRA-004
+  - AC-INFRA-020
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -321,6 +322,8 @@ tasks:
   - AC-INFRA-014
   - AC-INFRA-016
   - AC-INFRA-018
+  - AC-INFRA-019
+  - AC-INFRA-021
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1612,6 +1615,7 @@ tasks:
   - AC-CORE-016
   - AC-CORE-038
   - AC-CORE-050
+  - AC-CORE-039
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -1837,6 +1841,7 @@ tasks:
   - AC-CORE-034
   - AC-CORE-035
   - AC-CORE-037
+  - AC-CORE-064
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -2119,7 +2124,6 @@ tasks:
   spec_refs:
   - docs/specs/demo-services/service-a.md
   ac_ids:
-  - AC-INFRA-012
   - AC-INFRA-014
   dod:
   - CI репозитория зелёный
@@ -2149,7 +2153,6 @@ tasks:
   spec_refs:
   - docs/specs/demo-services/service-b.md
   ac_ids:
-  - AC-INFRA-012
   - AC-INFRA-014
   dod:
   - CI репозитория зелёный
@@ -2179,7 +2182,6 @@ tasks:
   spec_refs:
   - docs/specs/demo-services/service-c.md
   ac_ids:
-  - AC-INFRA-012
   - AC-INFRA-014
   dod:
   - CI репозитория зелёный
@@ -2284,6 +2286,7 @@ tasks:
   - AC-E2E-011
   - AC-E2E-012
   - AC-E2E-013
+  - AC-INFRA-012
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены
@@ -2376,7 +2379,6 @@ tasks:
   - docs/acceptance/e2e.md
   ac_ids:
   - AC-E2E-009
-  - AC-CORE-039
   dod:
   - CI репозитория зелёный
   - критерии AC из задачи выполнены

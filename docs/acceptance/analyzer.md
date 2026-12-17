@@ -110,9 +110,7 @@ Then сообщение RabbitMQ уже ack, а шаг ещё не succeeded
 
 ### AC-ANALYZER-018
 
-Given heartbeat старше 90 секунд и attempt равен 1
-When reaper сработал
-Then job снова queued, attempt равен 2, в outbox новое сообщение
+Этот критерий не прогоняется отдельно. Повтор reaper описан в AC-CORE-055. Analyzer reaper не содержит и перестаёт писать heartbeat, когда job уже не running и не waiting_llm.
 
 ### AC-ANALYZER-019
 
@@ -138,15 +136,15 @@ Then Authorization равен `Bearer sample-key` без второго Bearer
 
 ### AC-ANALYZER-022
 
-Given update упал после triage
+Given после triage minimal-edit получил постоянную ошибку LLM_SCHEMA
 When job стал failed
-Then last_documented_sha прежний, в DLQ есть конверт, паспорт по-прежнему отдаёт старый sha
+Then last_documented_sha прежний, attempt не вырос, в DLQ есть конверт, паспорт по-прежнему отдаёт старый sha
 
 ### AC-ANALYZER-023
 
-Given git clone возвращает ненулевой код
+Given repo_url file:///demo/missing и каталога нет, git завершился не по таймауту
 When init
-Then job failed и error_code=GIT_CLONE
+Then job failed, error_code=GIT_CLONE, attempt не вырос
 
 ### AC-ANALYZER-024
 
@@ -156,9 +154,9 @@ Then error_code=GIT_BRANCH_NOT_FOUND и last_commit_at не записан
 
 ### AC-ANALYZER-025
 
-Given хост отверг креды
+Given в PATH подложен скрипт git из testdata/git-reject-auth, он пишет в stderr Authentication failed и выходит с кодом 128
 When init
-Then error_code=GIT_AUTH
+Then error_code=GIT_AUTH и attempt не вырос
 
 ### AC-ANALYZER-026
 
@@ -168,9 +166,9 @@ Then target_branch=main и source остаётся default
 
 ### AC-ANALYZER-027
 
-Given потолок шага project_map 80000 и ответ модели оценивается выше
+Given потолок шага project_map 80000, провайдер не прислал usage, промпт и ответ вместе 320004 символа
 When шаг заканчивается
-Then error_code=STEP_TOKEN_CEILING, предыдущий успешный шаг на месте
+Then оценка ceil(320004/4) равна 80001, error_code=STEP_TOKEN_CEILING, предыдущий успешный шаг на месте
 
 ### AC-ANALYZER-028
 
@@ -226,9 +224,9 @@ Then раздел old удалён вместе с его чанками
 
 ### AC-ANALYZER-036
 
-Given DAAS_LLM_MAX_CONCURRENCY=2 и уже два активных вызова
-When третьему вызову нужно стартовать
-Then он ждёт внутри процесса и наружу не уходит HTTP 429 из-за этого ожидания
+Given DAAS_LLM_MAX_CONCURRENCY=2 и мок считает одновременные запросы
+When analyzer держит два вызова и третий готов стартовать
+Then мок не видит третий запрос, пока один из двух не завершился, и analyzer не отвечает клиенту кодом 429
 
 ### AC-ANALYZER-037
 

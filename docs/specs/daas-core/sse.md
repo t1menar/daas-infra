@@ -11,7 +11,7 @@
 5. Держать соединение. Раз в секунду дочитывать новые id. Раз в `DAAS_SSE_HEARTBEAT_SEC` писать событие `heartbeat` без строки `id`.
 6. Обрыв клиента завершает handler без ошибки в логе уровня error.
 
-Очистка: раз в час удалять строки `outbox` с непустым `sse_event` и `created_at` старше `DAAS_SSE_RETENTION_HOURS`. Брокерные строки со `state=pending` не удалять. Опубликованные брокерные строки старше того же срока тоже удалять: повторная доставка из таблицы не делается.
+Очистка: use case `SweepPublishedOnce` удаляет строки `outbox` с непустым `sse_event` и `created_at` старше `DAAS_SSE_RETENTION_HOURS`. Его вызывает цикл раз в `DAAS_SSE_CLEAN_INTERVAL_SEC` секунд, по умолчанию 3600. Тест вызывает use case напрямую и час не ждёт. Брокерные строки со `state=pending` не удалять. Опубликованные брокерные строки старше того же срока тоже удалять: повторная доставка из таблицы не делается.
 
 Payload `data` всегда объект с полями `event_id`, `event_type`, `occurred_at`, `tenant_id`, `service_id`, `payload`.
 

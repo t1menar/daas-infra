@@ -1,0 +1,12 @@
+{
+  "integrations": [],
+  "databases": [],
+  "brokers": [],
+  "fingerprints": [
+    {
+      "kind": "grpc_service",
+      "value": "hipstershop.AdService"
+    }
+  ],
+  "key_env": []
+}

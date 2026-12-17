@@ -57,6 +57,7 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 
 `deploy/nginx.conf`:
 
+- На хосте опубликован порт `8080:80`. k6 и браузер ходят на `http://127.0.0.1:8080`
 - `/` -> `frontend:8080`. Контейнер frontend слушает 8080, не 80
 - `location /internal/ { return 404; }` стоит раньше `location /`, поэтому внутренний git-credential не попадает в frontend
 - `location = /api/healthz` проксирует на `http://core:8080/healthz` без префикса `/api`
@@ -76,7 +77,7 @@ test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /r
 
 Профиль `test` монтирует каталог хоста `${DAAS_BRIDGE_HOST_DIR:-./.bridge}` в `/bridge` контейнера llm-bridge. В README сказано, что на MacBook это `~/Projects/daas/bridge`. Каталог `.bridge` в `.gitignore`.
 
-Тот же профиль монтирует `./demo-services` в `/demo` контейнера analyzer, режим rw. Коммиты в этот каталог делает сценарий e2e на хосте. Analyzer коммиты не создаёт: он клонирует `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing`.
+Перед профилем test хост запускает `scripts/init-demo-repos.sh`. Профиль монтирует `./.demo-work` в `/demo` контейнера analyzer, режим rw. Analyzer клонирует `file:///demo/a-checkout`, `file:///demo/b-inventory`, `file:///demo/c-billing` и остальные пути из [ADR-0048](../../adr/0048-demo-file-urls.md). В отслеживаемый каталог `demo-services` тест не коммитит.
 
 Сервисы `demo-a`, `demo-b`, `demo-c` собираются из этих каталогов (`Dockerfile` в каждом). Слушают только сеть `daas`: `demo-a:8080/healthz`, `demo-b:8080/healthz`, `demo-c:9090/healthz` отвечают 200 телом `ok`. Наружу порты не публикуются. Это процессы для AC-INFRA-002, не замена git-клона.
 

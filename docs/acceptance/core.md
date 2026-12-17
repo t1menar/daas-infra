@@ -267,8 +267,8 @@ Then ответ 200 и items пустой
 
 ### AC-CORE-039
 
-Given фикстура daas-core/tests/load/seed.sql, seed 2000, 2000 сервисов в 10 тенантах
-When k6 50 VU 5 минут бьёт GET списка, GET passport, GET graph и POST search
+Given фикстура daas-core/tests/load/seed.sql, seed 2000, 2000 сервисов в 10 тенантах, у каждого сервиса 2 интеграции, всего 4000 рёбер
+When k6 на хосте, не в контейнере, 50 VU 5 минут бьёт http://127.0.0.1:8080, think time 1 с, доля запросов 40 процентов список, 30 паспорт, 20 граф, 10 поиск
 Then p95 списка, паспорта и search меньше 500 мс, p95 graph меньше 2000 мс, доля ответов не 2xx меньше 1 процента
 
 ### AC-CORE-040
@@ -315,8 +315,8 @@ Given sse-события двух тенантов
 When GET /events?tenant_id= одного
 Then в потоке только его события и события с пустым tenant
 Given событие старше DAAS_SSE_RETENTION_HOURS и state=published
-When прошёл часовой цикл очистки
-Then строки больше нет
+When тест вызывает SweepPublishedOnce
+Then строки больше нет. Тот же use case крутится раз в DAAS_SSE_CLEAN_INTERVAL_SEC, по умолчанию 3600. Тест час не ждёт
 
 ### AC-CORE-047
 
@@ -332,9 +332,9 @@ Then статус failed, код JOB_STALE, в outbox routing_key dlq.job
 
 ### AC-CORE-049
 
-Given цепочка сервисов
-When GET /api/v1/services/{id}/impact?depth=3
-Then ответ 200, схема Impact, depth не больше 3
+Given сервисы A, B, C, D и рёбра A-B, B-C, C-D
+When GET /api/v1/services/{A}/impact?depth=3
+Then ответ 200, items ровно B distance 1, C distance 2, D distance 3
 
 ### AC-CORE-050
 
@@ -436,3 +436,11 @@ When второй POST того же окна шлёт новый gzip и тот
 Then diff_gzip равен байтам второго gzip, у README.md одна строка job_file и status=deleted
 Given второй POST превысил порог файлов
 Then force_full_reanalysis=true и diff_gzip NULL
+
+### AC-CORE-064
+
+Given у inventory интеграция broker direction=out и fingerprint stock.reserved, у billing интеграция broker direction=in с тем же fingerprint
+When resolve закончился
+Then ребро идёт от inventory к billing
+Given у того же топика два consumer
+Then stub ambiguous=true и цель не выбрана случайно

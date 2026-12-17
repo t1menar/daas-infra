@@ -1,0 +1,45 @@
+{
+  "integrations": [
+    {
+      "kind": "broker",
+      "sync_mode": "async",
+      "method": "consume",
+      "endpoint": "stock.reserved",
+      "description_ru": "Читает резерв товара.",
+      "fingerprint": "stock.reserved",
+      "confidence_hint": "high",
+      "code_path": "internal/bus/consume.go",
+      "code_start": 1,
+      "code_end": 12,
+      "role": "consumer",
+      "broker_protocol": "rabbitmq"
+    },
+    {
+      "kind": "http",
+      "sync_mode": "sync",
+      "method": "POST",
+      "endpoint": "http://fraud-detector.internal:8080/v1/check",
+      "description_ru": "Проверяет платёж.",
+      "fingerprint": "fraud-detector.internal:8080",
+      "confidence_hint": "low",
+      "code_path": "internal/client/fraud.go",
+      "code_start": 1,
+      "code_end": 12
+    }
+  ],
+  "databases": [],
+  "brokers": [
+    {
+      "kind": "topic",
+      "name": "stock.reserved",
+      "description_ru": "Резерв товара."
+    }
+  ],
+  "fingerprints": [
+    {
+      "kind": "grpc_service",
+      "value": "billing.Billing"
+    }
+  ],
+  "key_env": []
+}

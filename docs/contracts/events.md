@@ -20,8 +20,8 @@
 | `job.diagnose` | `daas.jobs` | `DiagnoseJob` | core |
 | `job.index` | `daas.jobs` | `IndexJob` | analyzer вместе с job `kind=index` |
 | `job.resolve` | `daas.jobs` | `ResolveJob` | analyzer, если активного resolve нет |
-| `job.init` и остальные ключи команд, кроме `dlq.job` | `daas.retry` | тот же payload, что у исходной команды | core-reaper, `expiration_ms` по номеру попытки |
-| `dlq.job` | `daas.dlx` | `DlqEnvelope` | core-reaper или воркер на пятой неудаче |
+| `job.init` и остальные ключи команд, кроме `dlq.job` | `daas.retry` | тот же payload, что у исходной команды | analyzer после временной ошибки, либо core-reaper если процесс умер после ack |
+| `dlq.job` | `daas.dlx` | `DlqEnvelope` | analyzer при постоянной ошибке или пятой временной, либо core-reaper при JOB_STALE |
 
 Попытка 1 не ждёт. Пауза перед попыткой 2, 3, 4 и 5: 10000, 30000, 120000 и 600000 мс. После пятой неудачи в retry ничего не кладётся, пишется `dlq.job`. Других значений `expiration_ms` CHECK не принимает.
 
