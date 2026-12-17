@@ -158,10 +158,10 @@ AC: AC-MCP-011
 | T-AN-011 | [#34](https://github.com/t1menar/daas-infra/issues/34) | Шаг documentation | daas-analyzer | 8 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/12 | e63b431dd30bf37273ce38218358970f1647d10f |
 | T-FE-004 | [#35](https://github.com/t1menar/daas-infra/issues/35) | Холст графа ELK | daas-frontend | 8 | T2 | done | https://github.com/t1menar/daas-frontend/pull/5 | 9233e7cdb991f7c8adc38497feb642fc7ca2b417 |
 | T-CORE-018 | [#60](https://github.com/t1menar/daas-infra/issues/60) | Резолвер отпечатков | daas-core | 8 | T2 | done | https://github.com/t1menar/daas-core/pull/12 | 71cf2266c952869e666eed857f0444edf7f79a36 |
-| T-AN-012 | [#37](https://github.com/t1menar/daas-infra/issues/37) | Шаг chunks и запись Qdrant | daas-analyzer | 9 | T2 | open | | |
-| T-AN-013 | [#38](https://github.com/t1menar/daas-infra/issues/38) | Потребитель очереди init | daas-analyzer | 9 | T2 | open | | |
-| T-FE-006 | [#39](https://github.com/t1menar/daas-infra/issues/39) | Панель документации | daas-frontend | 9 | T3 | open | | |
-| T-FE-008 | [#40](https://github.com/t1menar/daas-infra/issues/40) | Проверка Mermaid | daas-frontend | 9 | T3 | open | | |
+| T-AN-012 | [#37](https://github.com/t1menar/daas-infra/issues/37) | Шаг chunks и запись Qdrant | daas-analyzer | 9 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/13 | 7eec8708a20debb8c39d76bf47509297cf84f51d |
+| T-AN-013 | [#38](https://github.com/t1menar/daas-infra/issues/38) | Потребитель очереди init | daas-analyzer | 9 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/14 | 22f0eae04585322e1c3ed8c00017e85e290e9f4c |
+| T-FE-006 | [#39](https://github.com/t1menar/daas-infra/issues/39) | Панель документации | daas-frontend | 9 | T3 | done | https://github.com/t1menar/daas-frontend/pull/6 | 20e6890d8873a8a05f30f155ffa67adacea0425e |
+| T-FE-008 | [#40](https://github.com/t1menar/daas-infra/issues/40) | Проверка Mermaid | daas-frontend | 9 | T3 | done | https://github.com/t1menar/daas-frontend/pull/7 | ef6ae0e6b91b5d816a27f32dcd086c371ad844ea |
 
 ### T-INFRA-001. Compose Postgres, Qdrant, RabbitMQ и Nginx
 
@@ -708,7 +708,7 @@ AC: AC-FRONTEND-009
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T-FE-005 | [#36](https://github.com/t1menar/daas-infra/issues/36) | Стили узлов и рёбер | daas-frontend | 14 | T3 | open | | |
 | T-CORE-019 | [#61](https://github.com/t1menar/daas-infra/issues/61) | Удаление сервиса в заглушку | daas-core | 15 | T2 | open | | |
-| T-CORE-020 | [#62](https://github.com/t1menar/daas-infra/issues/62) | Операции job в админке | daas-core | 15 | T3 | open | | |
+| T-CORE-020 | [#62](https://github.com/t1menar/daas-infra/issues/62) | Операции job в админке | daas-core | 15 | T3 | done | https://github.com/t1menar/daas-core/pull/13 | a716a9b214149cd1f4b223fe476920e3321c4eb0 |
 | T-CORE-021 | [#63](https://github.com/t1menar/daas-infra/issues/63) | DLQ | daas-core | 15 | T3 | open | | |
 | T-CORE-022 | [#64](https://github.com/t1menar/daas-infra/issues/64) | Правка ручного паспорта и связка заглушки | daas-core | 15 | T3 | open | | |
 | T-AN-021 | [#65](https://github.com/t1menar/daas-infra/issues/65) | Расчёт устаревания | daas-analyzer | 16 | T3 | open | | |
