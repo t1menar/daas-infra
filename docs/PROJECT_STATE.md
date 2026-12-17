@@ -23,7 +23,7 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 | Роль | Сейчас |
 | --- | --- |
 | Аналитик | спека утверждена, дальше только отдельный тег |
-| Разработчик | S0 (волны 0-1) и волны 2-8 (S1) завершены, закрыто 34 из 76 задач; стартует волна 9 (S1): сначала T-AN-012 (#37) и T-FE-006 (#39), затем T-AN-013 (#38) и T-FE-008 (#40) |
+| Разработчик | S0 (волны 0-1) и S1 (волны 2-9) завершены, закрыто 39 из 76 задач; стартует волна 10 (S2): T-CORE-013 (#41), T-CORE-014 (#42), T-CI-001 (#43) и T-AN-014 (#44) |
 | Тестировщик | не больше 2 агентов, проверяет AC после реализации |
 | Архитектор TwoAndEight | утвердил спеку, режим моделей grok-4.7-temporary |
 
@@ -42,7 +42,7 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 
 ## Срез
 
-Текущий срез: S0 CI, затем вертикальный MVP (S1, волны 2-9). Порядок: [delivery-plan.md](delivery-plan.md), [backlog.md](backlog.md#s1-вертикальный-mvp).
+Текущий срез: S2, обновления (волны 10-12). S0 (волны 0-1) и S1 (волны 2-9) закрыты. Порядок: [delivery-plan.md](delivery-plan.md), [backlog.md](backlog.md#s2-обновления-и-ci-runner).
 
 Первые issues для старта, в порядке зависимостей:
 
@@ -126,9 +126,30 @@ Issues бэклога: 76, номера #3-#78. Соответствие TASK-ID
 
 Двадцать четыре AC задач-владельцев в статусе `passed`: AC-ANALYZER-040, AC-ANALYZER-046, AC-ANALYZER-028, AC-ANALYZER-041, AC-CORE-062, AC-FRONTEND-004, AC-FRONTEND-005, AC-FRONTEND-008, AC-FRONTEND-030, AC-ANALYZER-004, AC-ANALYZER-005, AC-ANALYZER-006, AC-ANALYZER-029, AC-ANALYZER-035, AC-CORE-023, AC-CORE-025, AC-CORE-033, AC-CORE-034, AC-CORE-035, AC-CORE-037, AC-CORE-064, AC-CORE-065, AC-CORE-066, AC-CORE-067.
 
-Текущая активная волна: волна 9 этапа S1.
+Волна 9 этапа S1 завершена. Все 4 задачи смёржены, issues #37-#40 закрыты. Этап S1 закрыт: открытых задач S1 в backlog.yaml нет, закрыты 32 из 32. Вместе с S0 это 38 задач. С учётом T-CORE-020 закрыто 39 из 76 задач.
 
-- Старт: [#37](https://github.com/t1menar/daas-infra/issues/37) T-AN-012 и [#39](https://github.com/t1menar/daas-infra/issues/39) T-FE-006. Затем [#38](https://github.com/t1menar/daas-infra/issues/38) T-AN-013 и [#40](https://github.com/t1menar/daas-infra/issues/40) T-FE-008.
+| Задача | Issue | PR | Коммит мёрджа |
+| --- | --- | --- | --- |
+| T-AN-012 | [#37](https://github.com/t1menar/daas-infra/issues/37) | https://github.com/t1menar/daas-analyzer/pull/13 | `7eec8708a20debb8c39d76bf47509297cf84f51d` |
+| T-AN-013 | [#38](https://github.com/t1menar/daas-infra/issues/38) | https://github.com/t1menar/daas-analyzer/pull/14 | `22f0eae04585322e1c3ed8c00017e85e290e9f4c` |
+| T-FE-006 | [#39](https://github.com/t1menar/daas-infra/issues/39) | https://github.com/t1menar/daas-frontend/pull/6 | `20e6890d8873a8a05f30f155ffa67adacea0425e` |
+| T-FE-008 | [#40](https://github.com/t1menar/daas-infra/issues/40) | https://github.com/t1menar/daas-frontend/pull/7 | `ef6ae0e6b91b5d816a27f32dcd086c371ad844ea` |
+
+Двенадцать AC задач-владельцев в статусе `passed`: AC-ANALYZER-013, AC-ANALYZER-032, AC-ANALYZER-017, AC-ANALYZER-018, AC-ANALYZER-048, AC-ANALYZER-050, AC-ANALYZER-051, AC-FRONTEND-010, AC-FRONTEND-011, AC-FRONTEND-021, AC-FRONTEND-029, AC-FRONTEND-012.
+
+T-CORE-020 из волны 15 этапа S4 выполнен вне очереди по приоритету TwoAndEight. Issue #62 закрыт. В волне 15 открыты T-CORE-019, T-CORE-021 и T-CORE-022.
+
+| Задача | Issue | PR | Коммит мёрджа |
+| --- | --- | --- | --- |
+| T-CORE-020 | [#62](https://github.com/t1menar/daas-infra/issues/62) | https://github.com/t1menar/daas-core/pull/13 | `a716a9b214149cd1f4b223fe476920e3321c4eb0` |
+
+Четыре AC задачи-владельца в статусе `passed`: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-032.
+
+Инфраструктурный багфикс стенда, issue [#96](https://github.com/t1menar/daas-infra/issues/96), в backlog.yaml не входит. PR https://github.com/t1menar/daas-infra/pull/97, коммит мёрджа `5dda44b8788898aea156820dfefc470e249ee0c9`. Фикс стенда: права daas_migrator и пин RabbitMQ 4.4.2.
+
+Текущая активная волна: волна 10 этапа S2.
+
+- Старт: [#41](https://github.com/t1menar/daas-infra/issues/41) T-CORE-013, [#42](https://github.com/t1menar/daas-infra/issues/42) T-CORE-014, [#43](https://github.com/t1menar/daas-infra/issues/43) T-CI-001 и [#44](https://github.com/t1menar/daas-infra/issues/44) T-AN-014.
 
 ## Параллелизм
 

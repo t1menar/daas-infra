@@ -1,5 +1,5 @@
 # Матрица AC тега spec-v1.1. Нормативный файл для scripts/check_traceability.py.
-# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. У passed волн 7 и 8 в notes указаны PR, sha и тесты. Читать удобнее docs/testing/traceability.md.
+# Статусы: planned, пока файла теста нет; passed, когда задача-владелец смёржена и тесты AC зелёные. У passed волны 6 в notes указаны PR и sha. У passed волн 7, 8 и 9, а также у T-CORE-020, в notes указаны PR, sha и тесты. Читать удобнее docs/testing/traceability.md.
 # Тег spec-v1.1 ещё не поставлен. spec_commit записывается коммитом тега, когда тег появится.
 spec_tag: spec-v1.1
 ac_count: 208
@@ -283,7 +283,8 @@ items:
   test_path: tests/integration/core/test_ac_core_019.py
   data: 'три job: failed/4, failed/5, succeeded'
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/13, sha мёрджа a716a9b214149cd1f4b223fe476920e3321c4eb0. Тесты: internal/ops/job_db_test.go (TestDBACCore019Retry), internal/ops/job_service_test.go (TestRetryFailedAttemptFourBecomesQueuedFive, TestRetryAttemptFiveAndSucceededAreNotRetryable)."
 - ac_id: AC-CORE-020
   summary: Первый reanalyze возвращает 202, повтор при активном job даёт 409 CONFLICT
   source: docs/acceptance/core.md
@@ -297,7 +298,8 @@ items:
   test_path: tests/integration/core/test_ac_core_020.py
   data: сервис без активного reanalyze, затем с ним
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/13, sha мёрджа a716a9b214149cd1f4b223fe476920e3321c4eb0. Тесты: internal/ops/job_db_test.go (TestDBACCore020Reanalyze), internal/ops/job_service_test.go (TestReanalyzeServiceAndConflict, TestReanalyzeFromJobUsesItsService)."
 - ac_id: AC-CORE-021
   summary: Первый diagnose возвращает 202, повтор при активном job даёт 409 CONFLICT
   source: docs/acceptance/core.md
@@ -311,7 +313,8 @@ items:
   test_path: tests/integration/core/test_ac_core_021.py
   data: сервис без активного diagnose, затем с ним
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/13, sha мёрджа a716a9b214149cd1f4b223fe476920e3321c4eb0. Тесты: internal/ops/job_db_test.go (TestDBACCore021Diagnose), internal/ops/job_service_test.go (TestDiagnoseConflictIsPerKind)."
 - ac_id: AC-CORE-022
   summary: DLQ retry возвращает сообщение в daas.jobs, discard ничего не публикует, повторный discard даёт 409
   source: docs/acceptance/core.md
@@ -469,7 +472,8 @@ items:
   test_path: tests/integration/core/test_ac_core_032.py
   data: job update в batching с двумя job_commit и отдельный running
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-core/pull/13, sha мёрджа a716a9b214149cd1f4b223fe476920e3321c4eb0. Тесты: internal/ops/job_db_test.go (TestDBACCore032Cancel), internal/ops/job_service_test.go (TestCancelDropsCommitsOnlyForBatchingAndQueued)."
 - ac_id: AC-CORE-033
   summary: 'Свой алиас pay-api побеждает одноимённый чужой: цель checkout, не billing, узла ambiguous нет'
   source: docs/acceptance/core.md
@@ -1162,7 +1166,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_013.py
   data: один и тот же ключ, два расчёта
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/13, sha мёрджа 7eec8708a20debb8c39d76bf47509297cf84f51d. Тесты: tests/test_chunks.py::test_ac_analyzer_013_uuid_ignores_text, tests/test_chunks.py::test_ac_analyzer_013_code_id_ignores_text, tests/test_chunks_db.py::test_ac_analyzer_013_and_index_message_roundtrip."
 - ac_id: AC-ANALYZER-014
   summary: Совпавший count переключает алиас docs_active; расхождение оставляет старый алиас и даёт INDEX_COUNT_MISMATCH
   source: docs/acceptance/analyzer.md
@@ -1218,7 +1223,8 @@ items:
   test_path: tests/e2e/api/analyzer/test_ac_analyzer_017.py
   data: DAAS_LLM_PROVIDER=bridge
   llm_mode: bridge
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/14, sha мёрджа 22f0eae04585322e1c3ed8c00017e85e290e9f4c. Тесты: tests/test_init_consumer.py::test_ac_analyzer_017_bridge_waiting_llm_is_acked_before_step_succeeds, tests/test_init_consumer_db.py::test_ac_analyzer_017_db_bridge_ack_before_waiting_llm."
 - ac_id: AC-ANALYZER-018
   summary: 'Отдельный прогон reaper не делается: поведение закрывает AC-CORE-055, analyzer не содержит reaper и не пишет heartbeat
     вне running и waiting_llm'
@@ -1233,8 +1239,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_018.py
   data: код analyzer, пара к тесту AC-CORE-055
   llm_mode: none
-  status: planned
-  notes: Исполняемый повтор reaper описан в AC-CORE-055. Сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm.
+  status: passed
+  notes: "Исполняемый повтор reaper описан в AC-CORE-055. Сторожевой тест проверяет, что в analyzer нет своего reaper, и что heartbeat не пишется, когда job уже не в running и не в waiting_llm. Реализовано в https://github.com/t1menar/daas-analyzer/pull/14, sha мёрджа 22f0eae04585322e1c3ed8c00017e85e290e9f4c. Тесты: tests/test_init_consumer.py::test_ac_analyzer_018_heartbeat_stops_outside_running_and_waiting, tests/test_init_consumer.py::test_ac_analyzer_018_package_has_no_reaper, tests/test_init_consumer_db.py::test_ac_analyzer_018_db_heartbeat_ignores_terminal_status."
 - ac_id: AC-ANALYZER-019
   summary: Диагност сохраняет diagnose_report из примера и не меняет body_md разделов
   source: docs/acceptance/analyzer.md
@@ -1432,7 +1438,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_032.py
   data: алиас сменился во время сверки
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/13, sha мёрджа 7eec8708a20debb8c39d76bf47509297cf84f51d. Тесты: tests/test_qdrant.py::test_ac_analyzer_032_alias_move_drops_build_collection, tests/test_chunks_db.py::test_ac_analyzer_032_alias_move_fails_job."
 - ac_id: AC-ANALYZER-033
   summary: Старт без таблицы schema_migrations завершается ненулевым кодом и логом MIGRATIONS_MISSING
   source: docs/acceptance/analyzer.md
@@ -1634,7 +1641,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_048.py
   data: сообщение уже ack, attempt 1
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/14, sha мёрджа 22f0eae04585322e1c3ed8c00017e85e290e9f4c. Тесты: tests/test_init_consumer.py::test_ac_analyzer_048_git_timeout_retries_and_auth_goes_to_dlq, tests/test_init_consumer_db.py::test_ac_analyzer_048_db_git_timeout_and_auth."
 - ac_id: AC-ANALYZER-049
   summary: Повтор integrations удаляет узел old db, оставляет checkout db и перевязывает ребро базы
   source: docs/acceptance/analyzer.md
@@ -1663,7 +1671,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_050.py
   data: эмбеддинг длины 768 и отдельное исключение, attempt 1
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/14, sha мёрджа 22f0eae04585322e1c3ed8c00017e85e290e9f4c. Тесты: tests/test_init_consumer.py::test_ac_analyzer_050_dim_mismatch_fails_and_unhandled_retries, tests/test_init_consumer_db.py::test_ac_analyzer_050_db_dim_and_unhandled."
 - ac_id: AC-ANALYZER-051
   summary: Ответ core 500 TOKEN_DECRYPT_FAILED не начинает clone и не берёт env-токен; ответ 404 сразу failed
   source: docs/acceptance/analyzer.md
@@ -1677,7 +1686,8 @@ items:
   test_path: tests/integration/analyzer/test_ac_analyzer_051.py
   data: тенант с токеном, DAAS_GIT_DEPLOY_TOKEN тоже задан
   llm_mode: none
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-analyzer/pull/14, sha мёрджа 22f0eae04585322e1c3ed8c00017e85e290e9f4c. Тесты: tests/test_init_consumer.py::test_ac_analyzer_051_core_500_and_404_do_not_clone_or_use_deploy_token, tests/test_init_consumer_db.py::test_ac_analyzer_051_db_core_errors_do_not_clone."
 - ac_id: AC-ANALYZER-052
   summary: Четыре невалидных ответа ANALYSIS и четыре FALLBACK роняют шаг кодом LLM_SCHEMA
   source: docs/acceptance/analyzer.md
@@ -1843,7 +1853,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-010.spec.ts
   data: клик по узлу сервиса
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/6, sha мёрджа 20e6890d8873a8a05f30f155ffa67adacea0425e. Тесты: src/components/docs-panel.test.tsx, src/screens/service-panel.test.tsx, e2e/docs-panel.pw.ts."
 - ac_id: AC-FRONTEND-011
   summary: Markdown показывает заголовок-якорь, таблицу, callout NOTE и блок кода
   source: docs/acceptance/frontend.md
@@ -1857,7 +1868,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-011.spec.ts
   data: раздел с заголовком, таблицей, цитатой NOTE и кодом
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/6, sha мёрджа 20e6890d8873a8a05f30f155ffa67adacea0425e. Тесты: src/lib/markdown.test.tsx, src/components/docs-panel.test.tsx, e2e/docs-panel.pw.ts."
 - ac_id: AC-FRONTEND-012
   summary: 'Битый mermaid не роняет панель: видны исходный блок, текст ошибки parse и абзац после него'
   source: docs/acceptance/frontend.md
@@ -1871,7 +1883,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-012.spec.ts
   data: раздел с ошибочным блоком mermaid и абзацем следом
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/7, sha мёрджа ef6ae0e6b91b5d816a27f32dcd086c371ad844ea. Тесты: src/lib/mermaid.test.ts, src/lib/markdown-mermaid.test.tsx, src/components/docs-panel.test.tsx, e2e/docs-panel.pw.ts."
 - ac_id: AC-FRONTEND-013
   summary: Чужой узел billing получает класс foreign-tenant и имя своего тенанта
   source: docs/acceptance/frontend.md
@@ -1997,7 +2010,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-021.spec.ts
   data: экран графа
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/6, sha мёрджа 20e6890d8873a8a05f30f155ffa67adacea0425e. Тесты: src/components/docs-panel.test.tsx, src/screens/service-panel.test.tsx, e2e/docs-panel.pw.ts."
 - ac_id: AC-FRONTEND-022
   summary: Неоднозначная заглушка показывает текст «неоднозначно» и обоих кандидатов и не выбирает цель ребра
   source: docs/acceptance/frontend.md
@@ -2110,7 +2124,8 @@ items:
   test_path: tests/e2e/ui/frontend/ac-frontend-029.spec.ts
   data: протухший Last-Event-ID
   llm_mode: mock
-  status: planned
+  status: passed
+  notes: "Реализовано в https://github.com/t1menar/daas-frontend/pull/6, sha мёрджа 20e6890d8873a8a05f30f155ffa67adacea0425e. Тесты: src/lib/events.test.ts, src/screens/service-panel.test.tsx, e2e/docs-panel.pw.ts."
 - ac_id: AC-FRONTEND-030
   summary: У ребра bidirectional на линии две стрелки
   source: docs/acceptance/frontend.md

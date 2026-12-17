@@ -1145,9 +1145,9 @@ tasks:
   body: 'План границ или детерминированная нарезка, upsert точек. Объём задачи не
     урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
     разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/13"
+  sha: "7eec8708a20debb8c39d76bf47509297cf84f51d"
   issue: 37
 - id: T-AN-013
   title: Потребитель очереди init
@@ -1180,9 +1180,9 @@ tasks:
   body: 'Ack после чекпоинта, heartbeat, отмена job уважается. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/14"
+  sha: "22f0eae04585322e1c3ed8c00017e85e290e9f4c"
   issue: 38
 - id: T-FE-006
   title: Панель документации
@@ -1214,9 +1214,9 @@ tasks:
   body: 'Таб документации рендерит markdown и не даёт его редактировать. Объём задачи
     не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/6"
+  sha: "20e6890d8873a8a05f30f155ffa67adacea0425e"
   issue: 39
 - id: T-FE-008
   title: Проверка Mermaid
@@ -1245,9 +1245,9 @@ tasks:
   body: 'Битая диаграмма показывает ошибку и не роняет панель. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-frontend/pull/7"
+  sha: "ef6ae0e6b91b5d816a27f32dcd086c371ad844ea"
   issue: 40
 - id: T-CORE-013
   title: CI-эндпоинты sha и приём обновления
@@ -1980,9 +1980,9 @@ tasks:
   body: 'Retry, reanalyze, diagnose и cancel по допустимым статусам. Объём задачи
     не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/13"
+  sha: "a716a9b214149cd1f4b223fe476920e3321c4eb0"
   issue: 62
 - id: T-CORE-021
   title: DLQ
