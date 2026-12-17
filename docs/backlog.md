@@ -138,10 +138,10 @@ AC: AC-MCP-011
 | T-CORE-002 | [#14](https://github.com/t1menar/daas-infra/issues/14) | Миграции PostgreSQL | daas-core | 3 | T3 | done | https://github.com/t1menar/daas-core/pull/3 | ed8f4622974c2a6e4e5e0805b5d24524c65c47a7 |
 | T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | Конверт ошибок | daas-core | 3 | T3 | done | https://github.com/t1menar/daas-core/pull/4 | 6afe70c7b8c3e410101c8979227df1c9d9d9e1cd |
 | T-AN-003 | [#16](https://github.com/t1menar/daas-infra/issues/16) | Детерминированные эмбеддинги | daas-analyzer | 3 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/3 | a7e2263e3f31ab5c89cefa8eb86ec8a91f206f7c |
-| T-CORE-004 | [#17](https://github.com/t1menar/daas-infra/issues/17) | API тенантов | daas-core | 4 | T3 | open | | |
-| T-CORE-003 | [#18](https://github.com/t1menar/daas-infra/issues/18) | Шифрование deploy-токена | daas-core | 4 | T2 | open | | |
-| T-AN-002 | [#19](https://github.com/t1menar/daas-infra/issues/19) | Клиент LLM, ретраи и fallback | daas-analyzer | 4 | T2 | open | | |
-| T-AN-004 | [#20](https://github.com/t1menar/daas-infra/issues/20) | Git clone, ветка и archived | daas-analyzer | 4 | T3 | open | | |
+| T-CORE-004 | [#17](https://github.com/t1menar/daas-infra/issues/17) | API тенантов | daas-core | 4 | T3 | done | https://github.com/t1menar/daas-core/pull/6 | d9c9407621cb35954f417da13455c38e07b8c95f |
+| T-CORE-003 | [#18](https://github.com/t1menar/daas-infra/issues/18) | Шифрование deploy-токена | daas-core | 4 | T2 | done | https://github.com/t1menar/daas-core/pull/5 | 2a521da8a7cab9283b8228b42a8ba7124fac31bf |
+| T-AN-002 | [#19](https://github.com/t1menar/daas-infra/issues/19) | Клиент LLM, ретраи и fallback | daas-analyzer | 4 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/4 | 29969559ca1a9dc179c1ff7e4b406bcf2c5ff4e1 |
+| T-AN-004 | [#20](https://github.com/t1menar/daas-infra/issues/20) | Git clone, ветка и archived | daas-analyzer | 4 | T3 | done | https://github.com/t1menar/daas-analyzer/pull/5 | aaa0e7d549c37b5d4235a63fcfaaae731224bd84 |
 | T-CORE-005 | [#21](https://github.com/t1menar/daas-infra/issues/21) | Создание сервиса и job init | daas-core | 5 | T3 | open | | |
 | T-CORE-011 | [#22](https://github.com/t1menar/daas-infra/issues/22) | Диспетчер outbox | daas-core | 5 | T2 | open | | |
 | T-AN-005 | [#23](https://github.com/t1menar/daas-infra/issues/23) | Tree-sitter экстракторы | daas-analyzer | 5 | T2 | open | | |

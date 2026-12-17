@@ -472,9 +472,9 @@ tasks:
   body: 'Создание и список тенантов, конфликт имени, секрет не возвращается. Объём
     задачи не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/6"
+  sha: "d9c9407621cb35954f417da13455c38e07b8c95f"
   issue: 17
 - id: T-CORE-003
   title: Шифрование deploy-токена
@@ -508,9 +508,9 @@ tasks:
   body: 'AES-256-GCM, префикс версии, AAD равен id тенанта. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/5"
+  sha: "2a521da8a7cab9283b8228b42a8ba7124fac31bf"
   issue: 18
 - id: T-AN-002
   title: Клиент LLM, ретраи и fallback
@@ -549,9 +549,9 @@ tasks:
   body: 'Три транспорта, затем FALLBACK, 401 без смены модели, ключ нормализуется.
     Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
     оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/4"
+  sha: "29969559ca1a9dc179c1ff7e4b406bcf2c5ff4e1"
   issue: 19
 - id: T-AN-004
   title: Git clone, ветка и archived
@@ -587,9 +587,9 @@ tasks:
   body: 'ls-remote, default branch, API archived, daas-meta.json для file. Объём задачи
     не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/5"
+  sha: "aaa0e7d549c37b5d4235a63fcfaaae731224bd84"
   issue: 20
 - id: T-CORE-005
   title: Создание сервиса и job init
