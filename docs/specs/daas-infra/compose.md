@@ -8,17 +8,19 @@
 | --- | --- |
 | postgres | `postgres:16` |
 | qdrant | `qdrant/qdrant:v1.12.5` |
-| rabbitmq | `rabbitmq:4-management` |
+| rabbitmq | `rabbitmq:4.4.2-management@sha256:55a4d0c7057da93a9888eaba861745a673c863b6fd161e2bb01f0de4802c1df5` |
 | nginx | `nginx:1.27-alpine` |
 
-Postgres init-скрипт `deploy/postgres-init.sh` создаёт роли `daas_migrator`, `daas_core`, `daas_analyzer` с паролями из env `DAAS_ROLE_PASSWORD` (один пароль на три роли на локальном стенде, плейсхолдер `change-me`). Скрипт не хранит пароль в репозитории: читает окружение контейнера.
+Postgres init-скрипт `deploy/postgres-init.sh` создаёт роли `daas_migrator`, `daas_core`, `daas_analyzer` с паролями из env `DAAS_ROLE_PASSWORD` (один пароль на три роли на локальном стенде, плейсхолдер `change-me`). Скрипт не хранит пароль в репозитории: читает окружение контейнера. Скрипт делает `daas_migrator` владельцем схемы `public` и выдаёт этой роли `USAGE` и `CREATE` на схеме и `CREATE` на базе из `POSTGRES_DB`. В PostgreSQL 16 у `PUBLIC` нет `CREATE` на схеме `public`, без этих прав старт core не создаёт `schema_migrations`. Повторный запуск скрипта безопасен: роль создаётся только если её ещё нет, смена владельца и `GRANT` повторяются без ошибки.
 
 Healthcheck, команды ровно такие, интервал 5 с, timeout 3 с, retries 20:
 
 - postgres: `pg_isready -U daas -d daas`
 - qdrant: bash в образе `qdrant/qdrant:v1.12.5` делает HTTP GET `http://127.0.0.1:6333/readyz` и считает успехом строку `200 OK`. TCP без HTTP не используется.
-- rabbitmq: `rabbitmq-diagnostics -q ping`
+- rabbitmq: `rabbitmq-diagnostics -q check_running`
 - nginx: `wget -q -O - http://127.0.0.1/healthz` в образе `nginx:1.27-alpine`
+
+Образ RabbitMQ закреплён на `4.4.2-management`. Digest выше - это multi-arch OCI index (`linux/amd64` и `linux/arm64`), не манифест одной платформы. Плавающий тег `rabbitmq:4-management` приводил к `4.4.0`, который зависает на импорте definitions на строке `Importing concurrently 1 users...` (rabbitmq-server 17914). `check_running` остаётся красным, пока брокер не дочитал definitions. `ping` это зависание не видит. Лимит памяти rabbitmq остаётся `384m`.
 
 Команда qdrant:
 
