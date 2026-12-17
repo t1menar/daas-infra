@@ -134,10 +134,10 @@ AC: AC-MCP-011
 | T-CORE-001 | [#10](https://github.com/t1menar/daas-infra/issues/10) | Каркас core | daas-core | 2 | T4 | done | https://github.com/t1menar/daas-core/pull/2 | 95a9aa581a95ff3e3528d59a38dff783fa8d9282 |
 | T-AN-001 | [#11](https://github.com/t1menar/daas-infra/issues/11) | Каркас analyzer | daas-analyzer | 2 | T4 | done | https://github.com/t1menar/daas-analyzer/pull/2 | 51079519f556ada1ddbe46b1e6d93b4c52fc435f |
 | T-FE-001 | [#12](https://github.com/t1menar/daas-infra/issues/12) | Каркас frontend | daas-frontend | 2 | T4 | done | https://github.com/t1menar/daas-frontend/pull/2 | 45b4c3f5a1dd8652800e056f63b0838b4e68957f |
-| T-INFRA-002 | [#13](https://github.com/t1menar/daas-infra/issues/13) | Профиль test и llm-mock | daas-infra | 3 | T3 | open | | |
-| T-CORE-002 | [#14](https://github.com/t1menar/daas-infra/issues/14) | Миграции PostgreSQL | daas-core | 3 | T3 | open | | |
-| T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | Конверт ошибок | daas-core | 3 | T3 | open | | |
-| T-AN-003 | [#16](https://github.com/t1menar/daas-infra/issues/16) | Детерминированные эмбеддинги | daas-analyzer | 3 | T2 | open | | |
+| T-INFRA-002 | [#13](https://github.com/t1menar/daas-infra/issues/13) | Профиль test и llm-mock | daas-infra | 3 | T3 | done | https://github.com/t1menar/daas-infra/pull/89 | 7d9d905721db46b335baaa8d2779d2250e1b8b4f |
+| T-CORE-002 | [#14](https://github.com/t1menar/daas-infra/issues/14) | Миграции PostgreSQL | daas-core | 3 | T3 | done | https://github.com/t1menar/daas-core/pull/3 | ed8f4622974c2a6e4e5e0805b5d24524c65c47a7 |
+| T-CORE-010 | [#15](https://github.com/t1menar/daas-infra/issues/15) | Конверт ошибок | daas-core | 3 | T3 | done | https://github.com/t1menar/daas-core/pull/4 | 6afe70c7b8c3e410101c8979227df1c9d9d9e1cd |
+| T-AN-003 | [#16](https://github.com/t1menar/daas-infra/issues/16) | Детерминированные эмбеддинги | daas-analyzer | 3 | T2 | done | https://github.com/t1menar/daas-analyzer/pull/3 | a7e2263e3f31ab5c89cefa8eb86ec8a91f206f7c |
 | T-CORE-004 | [#17](https://github.com/t1menar/daas-infra/issues/17) | API тенантов | daas-core | 4 | T3 | open | | |
 | T-CORE-003 | [#18](https://github.com/t1menar/daas-infra/issues/18) | Шифрование deploy-токена | daas-core | 4 | T2 | open | | |
 | T-AN-002 | [#19](https://github.com/t1menar/daas-infra/issues/19) | Клиент LLM, ретраи и fallback | daas-analyzer | 4 | T2 | open | | |

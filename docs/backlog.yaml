@@ -343,9 +343,9 @@ tasks:
   body: 'Мок отдаёт фикстуры по имени схемы, режимы ошибок и детерминированный вектор
     1024. Объём задачи не урезать. model_tier это класс работы: фактическую модель
     берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-infra/pull/89"
+  sha: "7d9d905721db46b335baaa8d2779d2250e1b8b4f"
   issue: 13
 - id: T-CORE-002
   title: Миграции PostgreSQL
@@ -375,9 +375,9 @@ tasks:
   body: 'golang-migrate применяет DDL спеки, тест сравнивает файлы после снятия BEGIN
     и COMMIT. Объём задачи не урезать. model_tier это класс работы: фактическую модель
     берёт оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/3"
+  sha: "ed8f4622974c2a6e4e5e0805b5d24524c65c47a7"
   issue: 14
 - id: T-CORE-010
   title: Конверт ошибок
@@ -407,9 +407,9 @@ tasks:
   body: 'Любая ошибка HTTP имеет код, русское сообщение и details. Объём задачи не
     урезать. model_tier это класс работы: фактическую модель берёт оркестратор по
     разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/4"
+  sha: "6afe70c7b8c3e410101c8979227df1c9d9d9e1cd"
   issue: 15
 - id: T-AN-003
   title: Детерминированные эмбеддинги
@@ -438,9 +438,9 @@ tasks:
   body: 'Функция dense и sparse совпадает с моком и не ходит в сеть. Объём задачи
     не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/3"
+  sha: "a7e2263e3f31ab5c89cefa8eb86ec8a91f206f7c"
   issue: 16
 - id: T-CORE-004
   title: API тенантов
