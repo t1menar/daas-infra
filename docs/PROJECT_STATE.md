@@ -49,4 +49,6 @@
 
 ## PR и issues
 
-PR спеки заполняется ссылкой после открытия. Issues задач не создаются до утверждения спеки.
+PR спеки: https://github.com/t1menar/daas-infra/pull/1
+
+Issues задач не создаются до утверждения спеки. Метки GitHub этим PR не созданы: токен не имеет права на labels. Команды лежат в [tracker.md](tracker.md).
