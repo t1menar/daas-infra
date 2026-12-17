@@ -623,10 +623,10 @@ tasks:
   - этот PR не меняет backlog и PROJECT_STATE
   body: 'POST сервиса пишет manual-поля, job queued и outbox job.init. Список по 100.
     Объём задачи не урезать. model_tier это класс работы: фактическую модель берёт
-    оркестратор по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+    оркестратор     по разделу 14 engineering-standards.'
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/7"
+  sha: "70f90a8adb14c149fc3535fd2b721a4c78213297"
   issue: 21
 - id: T-CORE-011
   title: Диспетчер outbox
@@ -656,9 +656,9 @@ tasks:
   body: 'Единственный публикатор читает pending и помечает published. Объём задачи
     не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-core/pull/8"
+  sha: "85a610263ba2c0e6659865ffbb10feb08af026a4"
   issue: 22
 - id: T-AN-005
   title: Tree-sitter экстракторы
@@ -687,9 +687,9 @@ tasks:
   body: 'Шесть языков отдают символы, прочие файлы идут как unparsed. Объём задачи
     не урезать. model_tier это класс работы: фактическую модель берёт оркестратор
     по разделу 14 engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/6"
+  sha: "e505af396abfbc5cded83b1a60b172dc2a1ade17"
   issue: 23
 - id: T-AN-006
   title: Чекпоинты шагов
@@ -719,9 +719,9 @@ tasks:
   body: 'Успешный шаг с тем же input_hash не вызывает модель. Объём задачи не урезать.
     model_tier это класс работы: фактическую модель берёт оркестратор по разделу 14
     engineering-standards.'
-  status: open
-  pr: ''
-  sha: ''
+  status: done
+  pr: "https://github.com/t1menar/daas-analyzer/pull/7"
+  sha: "ba67bebaf3f328fb5a014ee4e8e2dfa4a3e7725a"
   issue: 24
 - id: T-AN-007
   title: Шаг project_map
