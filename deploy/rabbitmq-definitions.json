@@ -1,0 +1,188 @@
+{
+  "vhosts": [
+    {"name": "/"}
+  ],
+  "users": [
+    {
+      "name": "__RABBITMQ_DEFAULT_USER__",
+      "password": "__RABBITMQ_DEFAULT_PASS__",
+      "tags": "administrator"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "__RABBITMQ_DEFAULT_USER__",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "daas.jobs",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "daas.retry",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "daas.dlx",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "q.init",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.update",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.reanalyze",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.diagnose",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.index",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.resolve",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.retry",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "daas.jobs"
+      }
+    },
+    {
+      "name": "q.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "daas.jobs",
+      "vhost": "/",
+      "destination": "q.init",
+      "destination_type": "queue",
+      "routing_key": "job.init",
+      "arguments": {}
+    },
+    {
+      "source": "daas.jobs",
+      "vhost": "/",
+      "destination": "q.update",
+      "destination_type": "queue",
+      "routing_key": "job.update",
+      "arguments": {}
+    },
+    {
+      "source": "daas.jobs",
+      "vhost": "/",
+      "destination": "q.reanalyze",
+      "destination_type": "queue",
+      "routing_key": "job.reanalyze",
+      "arguments": {}
+    },
+    {
+      "source": "daas.jobs",
+      "vhost": "/",
+      "destination": "q.diagnose",
+      "destination_type": "queue",
+      "routing_key": "job.diagnose",
+      "arguments": {}
+    },
+    {
+      "source": "daas.jobs",
+      "vhost": "/",
+      "destination": "q.index",
+      "destination_type": "queue",
+      "routing_key": "job.index",
+      "arguments": {}
+    },
+    {
+      "source": "daas.jobs",
+      "vhost": "/",
+      "destination": "q.resolve",
+      "destination_type": "queue",
+      "routing_key": "job.resolve",
+      "arguments": {}
+    },
+    {
+      "source": "daas.retry",
+      "vhost": "/",
+      "destination": "q.retry",
+      "destination_type": "queue",
+      "routing_key": "job.#",
+      "arguments": {}
+    },
+    {
+      "source": "daas.dlx",
+      "vhost": "/",
+      "destination": "q.dlq",
+      "destination_type": "queue",
+      "routing_key": "dlq.job",
+      "arguments": {}
+    }
+  ],
+  "policies": [
+    {
+      "vhost": "/",
+      "name": "daas-jobs-consumer-timeout",
+      "pattern": "^q\\.(init|update|reanalyze|diagnose|index|resolve)$",
+      "apply-to": "queues",
+      "definition": {
+        "consumer-timeout": 1800000
+      },
+      "priority": 0
+    }
+  ]
+}
