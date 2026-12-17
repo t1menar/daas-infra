@@ -51,7 +51,7 @@ Workflow `.github/workflows/docs.yml`:
 7. `python3 scripts/check_fixture_refs.py` сверяет пути фикстур с файлами `demo-services`. `scripts/init-demo-repos.sh` во временном каталоге даёт те же sha, что `docs/specs/demo-services/init-shas.txt`.
 8. `python3 scripts/check_traceability.py` (проверка трассировки AC к задачам и тегу спеки; тег берётся из git).
 
-Шаг CI сначала спрашивает origin, есть ли тег `spec-v1.1`: `git ls-remote --exit-code --tags origin refs/tags/spec-v1.1`. Код 2 значит, что тега на origin нет: fetch не делается, скрипт сверяет рабочее дерево и печатает предупреждение. Код 0 значит, что тег есть, и шаг выполняет `git fetch origin tag spec-v1.1` без `--depth 1`. Другой код ls-remote и ошибка fetch роняют шаг. Сбой получения тега нельзя принимать за его отсутствие.
+Шаг CI сначала спрашивает origin, есть ли тег `spec-v1.1`: `git ls-remote --exit-code --tags origin refs/tags/spec-v1.1`. Код 2 значит, что тега на origin нет: fetch не делается, скрипт сверяет рабочее дерево и печатает предупреждение. Код 0 значит, что тег есть, и шаг выполняет `git fetch --force origin +refs/tags/spec-v1.1:refs/tags/spec-v1.1`. Force нужен, потому что checkout по пушу тега уже содержит `spec-v1.1`, и обычный fetch отказывается его перезаписать. Другой код ls-remote и ошибка fetch роняют шаг. Сбой получения тега нельзя принимать за его отсутствие.
 
 Предупреждения `check_traceability.py`, код выхода 0:
 

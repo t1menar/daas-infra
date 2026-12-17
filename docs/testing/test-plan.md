@@ -324,7 +324,7 @@ pytest tests/load/e2e/test_ac_e2e_009.py
 
 Переменные mass-прогона: `DAAS_LLM_PROVIDER=mock`, `DAAS_PROFILE=test`, `COMPOSE_PROJECT_NAME=daas`. Для AC-E2E-014: `DAAS_LLM_PROVIDER=real` и `DAAS_LLM_API_KEY` в окружении процесса. Команда запуска ключ в аргументах не содержит.
 
-CI сейчас. В job `contracts` файла `.github/workflows/docs.yml` шаг после установки зависимостей спрашивает origin о теге `spec-v1.1`. Если тег есть, шаг делает `git fetch origin tag spec-v1.1` и запускает `python3 scripts/check_traceability.py`. Отсутствие тега этот шаг не роняет. Ошибка ls-remote или fetch роняет шаг. Отдельный job не заводится: пустой `tests/` ронял бы pytest кодом «тестов нет».
+CI сейчас. В job `contracts` файла `.github/workflows/docs.yml` шаг после установки зависимостей спрашивает origin о теге `spec-v1.1`. Если тег есть, шаг делает `git fetch --force origin +refs/tags/spec-v1.1:refs/tags/spec-v1.1` и запускает `python3 scripts/check_traceability.py`. Force перезаписывает локальный тег, который checkout уже положил при пуше тега. Отсутствие тега этот шаг не роняет. Ошибка ls-remote или fetch роняет шаг. Отдельный job не заводится: пустой `tests/` ронял бы pytest кодом «тестов нет».
 
 CI, когда появится код тестов (это описание, не текущий workflow):
 

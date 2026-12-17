@@ -86,3 +86,4 @@
 | 2026-12-17 | spec-v1.1 | Real-LLM прогон для релиза только AC-E2E-014 на checkout | Остальные критерии идут без живой модели | нет | [acceptance/e2e.md](acceptance/e2e.md) |
 | 2026-12-17 | spec-v1.1 | Сквозной прогон с живым ботом через bridge не обязателен | Достаточно AC-INFRA-007, AC-INFRA-008, AC-INFRA-009, AC-INFRA-010 и AC-ANALYZER-017 | нет | [testing/test-plan.md](testing/test-plan.md) |
 | 2026-12-17 | spec-v1.1 | AC-INFRA-001 закрывается только на arm64, для amd64 обязательна только сборка образов | Прогон ubuntu-latest не заменяет чистый Docker на arm64 | нет | [acceptance/infra.md](acceptance/infra.md) |
+| 2026-12-17 | spec-v1.1 | Fetch тега spec-v1.1 в CI перезаписывает локальный тег и не падает с would clobber existing tag | Checkout по пушу тега уже содержит этот тег, обычный fetch его не обновляет | нет | [ci.md](ci.md) |
