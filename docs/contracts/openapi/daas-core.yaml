@@ -1,0 +1,1857 @@
+openapi: 3.1.0
+info:
+  title: DaaS Core API
+  version: 1.0.0
+  description: |
+    HTTP API daas-core. Авторизации нет.
+    Базовый URL снаружи: {DAAS_PUBLIC_BASE_URL}/api, пути ниже уже включают /api/v1.
+    Ошибки всегда в схеме Error. Коды перечислены в описании ErrorCode.
+servers:
+  - url: http://localhost:8080
+    description: Nginx локального compose
+security: []
+tags:
+  - name: org
+  - name: tenants
+  - name: services
+  - name: docs
+  - name: graph
+  - name: search
+  - name: ci
+  - name: ops
+  - name: events
+  - name: health
+paths:
+  /healthz:
+    get:
+      tags: [health]
+      operationId: healthz
+      summary: Процесс жив
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: ok
+  /readyz:
+    get:
+      tags: [health]
+      operationId: readyz
+      summary: Postgres, RabbitMQ и Qdrant доступны
+      responses:
+        "200":
+          description: Готов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: ok
+        "503":
+          description: Зависимость недоступна
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NOT_READY
+                  message: Postgres недоступен
+                  details: {}
+  /api/v1/org:
+    get:
+      tags: [org]
+      operationId: getOrg
+      summary: Единственная организация
+      responses:
+        "200":
+          description: Организация
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Organization"
+              example:
+                id: 00000000-0000-4000-8000-000000000001
+                slug: default
+                name: Default
+  /api/v1/tenants:
+    get:
+      tags: [tenants]
+      operationId: listTenants
+      summary: Список тенантов
+      responses:
+        "200":
+          description: Список
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Tenant"
+              example:
+                items:
+                  - id: 00000000-0000-4000-8000-000000000010
+                    name: shop
+                    deploy_token_set: false
+    post:
+      tags: [tenants]
+      operationId: createTenant
+      summary: Создать тенант
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantCreate"
+            example:
+              name: shop
+              deploy_token: ""
+      responses:
+        "201":
+          description: Создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+              example:
+                id: 00000000-0000-4000-8000-000000000010
+                name: shop
+                deploy_token_set: false
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "400":
+          $ref: "#/components/responses/Validation"
+  /api/v1/tenants/{tenantId}:
+    get:
+      tags: [tenants]
+      operationId: getTenant
+      summary: Тенант
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Тенант
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/tenants/{tenantId}/services:
+    get:
+      tags: [services]
+      operationId: listServices
+      summary: Сервисы тенанта
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Список
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Service"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [services]
+      operationId: createService
+      summary: Добавить сервис и поставить инициализацию
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceCreate"
+            example:
+              name: checkout
+              repo_url: https://github.com/example/checkout
+              repo_path: ""
+              target_branch: ""
+              team: shop
+              description: Оформление заказа
+              aliases: [checkout-svc]
+              log_groups: []
+              links: []
+              key_env: []
+      responses:
+        "202":
+          description: Сервис создан, job поставлен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceAccepted"
+              example:
+                service_id: 00000000-0000-4000-8000-0000000000a1
+                job_id: 00000000-0000-4000-8000-0000000000b1
+                target_branch: ""
+                target_branch_source: default
+                status: queued
+        "400":
+          $ref: "#/components/responses/Validation"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/services/{serviceId}:
+    get:
+      tags: [services]
+      operationId: getService
+      summary: Карточка сервиса
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "200":
+          description: Сервис
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/passport:
+    get:
+      tags: [services]
+      operationId: getPassport
+      summary: Паспорт сервиса
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "200":
+          description: Паспорт
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Passport"
+              example:
+                service_id: 00000000-0000-4000-8000-0000000000a1
+                name: checkout
+                aliases: [checkout-svc]
+                tenant_id: 00000000-0000-4000-8000-000000000010
+                tenant_name: shop
+                team: shop
+                description: Оформление заказа
+                stack:
+                  - name: go
+                    version: "1.23"
+                repo_url: https://github.com/example/checkout
+                target_branch: main
+                target_branch_source: default
+                repo_path: ""
+                databases:
+                  - engine: postgresql
+                    name: checkout
+                    description: Заказы
+                brokers: []
+                log_groups: []
+                key_env: []
+                links:
+                  - title: Репозиторий
+                    url: https://github.com/example/checkout
+                    kind: repo
+                    source: auto
+                staleness: fresh
+                staleness_reason: null
+                last_documented_sha: null
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/sections:
+    get:
+      tags: [docs]
+      operationId: listSections
+      summary: Оглавление документации
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "200":
+          description: Разделы без тела, с title и slug
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SectionHead"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/sections/{slug}:
+    get:
+      tags: [docs]
+      operationId: getSection
+      summary: Раздел документации
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+        - $ref: "#/components/parameters/Slug"
+      responses:
+        "200":
+          description: Раздел
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Section"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/sections/{slug}/versions:
+    get:
+      tags: [docs]
+      operationId: listSectionVersions
+      summary: История раздела
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+        - $ref: "#/components/parameters/Slug"
+      responses:
+        "200":
+          description: Версии от новых к старым
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SectionVersion"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/api-operations:
+    get:
+      tags: [docs]
+      operationId: listApiOperations
+      summary: Операции API сервиса
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "200":
+          description: Операции
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ApiOperation"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/integrations:
+    get:
+      tags: [graph]
+      operationId: listServiceIntegrations
+      summary: Интеграции сервиса
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "200":
+          description: Активные интеграции, где сервис источник или цель
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Integration"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/services/{serviceId}/impact:
+    get:
+      tags: [graph]
+      operationId: impactAnalysis
+      summary: Обход соседей сервиса
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+        - name: depth
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 3
+      responses:
+        "200":
+          description: Соседи
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Impact"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/graph:
+    get:
+      tags: [graph]
+      operationId: getGraph
+      summary: Граф всех сервисов
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Если задан, узлы других тенантов остаются в ответе и помечаются foreign=true
+      responses:
+        "200":
+          description: Узлы и рёбра
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Graph"
+  /api/v1/graph/pairs/{sourceServiceId}/{targetNodeId}/integrations:
+    get:
+      tags: [graph]
+      operationId: listPairIntegrations
+      summary: Интеграции одной линии графа
+      parameters:
+        - name: sourceServiceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: targetNodeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Список
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ui_state, items]
+                properties:
+                  ui_state:
+                    $ref: "#/components/schemas/UiState"
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Integration"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/search:
+    post:
+      tags: [search]
+      operationId: search
+      summary: Точный и гибридный поиск
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchRequest"
+            example:
+              query: checkout
+              tenant_id: 00000000-0000-4000-8000-000000000010
+              service_ids: []
+              kinds: [doc, code]
+              limit: 20
+      responses:
+        "200":
+          description: Выдача
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+              example:
+                items:
+                  - match_type: exact
+                    score: 1
+                    service_id: 00000000-0000-4000-8000-0000000000a1
+                    service_name: checkout
+                    kind: doc
+                    title: checkout
+                    snippet: checkout
+                    section_slug: null
+                    path: null
+        "400":
+          $ref: "#/components/responses/Validation"
+  /api/v1/ci/services/{serviceId}/last-documented-sha:
+    get:
+      tags: [ci]
+      operationId: lastDocumentedSha
+      summary: Последний задокументированный sha
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "200":
+          description: SHA или null, если документации ещё не было
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentedSha"
+              example:
+                service_id: 00000000-0000-4000-8000-0000000000a1
+                sha: null
+                documented_at: null
+                target_branch: main
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Ветка ещё не резолвлена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: SERVICE_NOT_READY
+                  message: Целевая ветка ещё не определена
+                  details: {}
+  /api/v1/ci/services/{serviceId}/updates:
+    post:
+      tags: [ci]
+      operationId: acceptUpdate
+      summary: Принять обновление коммита
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateRequest"
+            example:
+              sha: 0123456789abcdef0123456789abcdef01234567
+              base_sha: abcdefabcdefabcdefabcdefabcdefabcdefabcd
+              branch: main
+              committed_at: "2026-12-17T00:00:00Z"
+              files:
+                - path: internal/api/orders.go
+                  status: modified
+              diff_gzip_base64: H4sIAAAAAAAAA0vOzyvOz0nVy8lPTlVwzy0pSi0pTUnVAwBG0g4PDgAAAA==
+      responses:
+        "202":
+          description: Принято в батч или повтор уже известного sha
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateAccepted"
+              example:
+                job_id: 00000000-0000-4000-8000-0000000000b2
+                status: batching
+                idempotent_replay: false
+                force_full_reanalysis: false
+        "400":
+          $ref: "#/components/responses/Validation"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Сервис не готов или ветка не целевая
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: BRANCH_MISMATCH
+                  message: Коммит не в целевой ветке
+                  details:
+                    target_branch: main
+                    branch: develop
+        "413":
+          description: Сжатый diff больше жёсткого предела
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: DIFF_TOO_LARGE
+                  message: Сжатый diff больше предела
+                  details: {}
+  /api/v1/events:
+    get:
+      tags: [events]
+      operationId: streamEvents
+      summary: Поток SSE
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: service_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: Last-Event-ID
+          in: header
+          required: false
+          schema:
+            type: string
+          description: Последний полученный outbox.id
+      responses:
+        "200":
+          description: |
+            text/event-stream. Кадр: id, event, data (JSON).
+            Типы event: job.queued, job.started, job.step.completed,
+            job.waiting_llm, job.succeeded, job.failed, doc.section.updated,
+            graph.changed, index.completed, resolver.stub.replaced.
+            heartbeat без id каждые 15 с. Первая строка retry: 3000.
+          content:
+            text/event-stream:
+              schema:
+                type: string
+              example: |
+                retry: 3000
+                id: 1042
+                event: job.started
+                data: {"event_id":1042,"event_type":"job.started","occurred_at":"2026-12-17T00:00:00Z","tenant_id":"00000000-0000-4000-8000-000000000010","service_id":"00000000-0000-4000-8000-0000000000a1","payload":{"job_id":"00000000-0000-4000-8000-0000000000b1","kind":"init"}}
+        "409":
+          description: Last-Event-ID старше хранения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: EVENT_ID_EXPIRED
+                  message: Событие уже удалено, нужен полный refetch
+                  details: {}
+  /api/v1/ops/jobs:
+    get:
+      tags: [ops]
+      operationId: listJobs
+      summary: Список job
+      parameters:
+        - name: service_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/JobStatus"
+      responses:
+        "200":
+          description: Список
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Job"
+  /api/v1/ops/jobs/{jobId}:
+    get:
+      tags: [ops]
+      operationId: getJob
+      summary: Job и шаги
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "200":
+          description: Job
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/ops/jobs/{jobId}/retry:
+    post:
+      tags: [ops]
+      operationId: retryJob
+      summary: Повторить failed job
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "202":
+          description: Снова queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Статус не failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: JOB_NOT_RETRYABLE
+                  message: Повторить можно только failed job
+                  details: {}
+  /api/v1/ops/jobs/{jobId}/reanalyze:
+    post:
+      tags: [ops]
+      operationId: reanalyzeFromJob
+      summary: Полный реанализ сервиса этого job
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "202":
+          description: Создан job reanalyze
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceAccepted"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/ops/services/{serviceId}/reanalyze:
+    post:
+      tags: [ops]
+      operationId: reanalyzeService
+      summary: Полный реанализ сервиса
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "202":
+          description: Создан job reanalyze
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceAccepted"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/ops/jobs/{jobId}/diagnose:
+    post:
+      tags: [ops]
+      operationId: diagnoseJob
+      summary: Передать сервис агенту-диагносту
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "202":
+          description: Создан job diagnose
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceAccepted"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/ops/jobs/{jobId}/cancel:
+    post:
+      tags: [ops]
+      operationId: cancelJob
+      summary: Отменить batching или queued job
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "200":
+          description: Отменён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Уже выполняется или завершён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: JOB_NOT_CANCELLABLE
+                  message: Отменить можно только batching или queued
+                  details: {}
+  /api/v1/ops/dlq:
+    get:
+      tags: [ops]
+      operationId: listDlq
+      summary: Открытые сообщения DLQ
+      responses:
+        "200":
+          description: Список
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DlqMessage"
+  /api/v1/ops/dlq/{dlqId}/retry:
+    post:
+      tags: [ops]
+      operationId: retryDlq
+      summary: Опубликовать сообщение снова
+      parameters:
+        - $ref: "#/components/parameters/DlqId"
+      responses:
+        "202":
+          description: Статус стал retried
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DlqMessage"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/ops/dlq/{dlqId}/discard:
+    post:
+      tags: [ops]
+      operationId: discardDlq
+      summary: Списать сообщение без публикации
+      parameters:
+        - $ref: "#/components/parameters/DlqId"
+      responses:
+        "200":
+          description: Статус discarded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DlqMessage"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/ops/stubs:
+    get:
+      tags: [ops]
+      operationId: listStubs
+      summary: Заглушки графа
+      responses:
+        "200":
+          description: Узлы kind=stub
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/GraphNode"
+  /api/v1/ops/stubs/{nodeId}/link:
+    post:
+      tags: [ops]
+      operationId: linkStub
+      summary: Связать заглушку с сервисом
+      parameters:
+        - name: nodeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [service_id]
+              properties:
+                service_id:
+                  type: string
+                  format: uuid
+              additionalProperties: false
+            example:
+              service_id: 00000000-0000-4000-8000-0000000000a2
+      responses:
+        "200":
+          description: Интеграции перенаправлены, заглушка удалена если больше не используется
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [linked]
+                properties:
+                  linked:
+                    type: integer
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/ops/services/{serviceId}:
+    patch:
+      tags: [ops]
+      operationId: patchService
+      summary: Ручные поля паспорта и целевая ветка
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServicePatch"
+      responses:
+        "200":
+          description: Обновлённый паспорт
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Passport"
+        "400":
+          $ref: "#/components/responses/Validation"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [ops]
+      operationId: deleteService
+      summary: Удалить сервис и поставить заглушки целям
+      parameters:
+        - $ref: "#/components/parameters/ServiceId"
+      responses:
+        "204":
+          description: Удалён
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/ops/tenants/{tenantId}:
+    patch:
+      tags: [ops]
+      operationId: patchTenant
+      summary: Имя тенанта и deploy-токен
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantPatch"
+      responses:
+        "200":
+          description: Тенант без секрета
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [ops]
+      operationId: deleteTenant
+      summary: Удалить тенант и его сервисы
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "204":
+          description: Удалён
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    TenantId:
+      name: tenantId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ServiceId:
+      name: serviceId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    JobId:
+      name: jobId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    DlqId:
+      name: dlqId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Slug:
+      name: slug
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: "^[a-z0-9][a-z0-9-]{0,80}$"
+  responses:
+    Validation:
+      description: Ошибка полей
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: VALIDATION_ERROR
+              message: Поле name обязательно
+              details:
+                field: name
+    NotFound:
+      description: Нет сущности
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: SERVICE_NOT_FOUND
+              message: Сервис не найден
+              details: {}
+    Conflict:
+      description: Конфликт состояния
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: CONFLICT
+              message: Имя уже занято
+              details: {}
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+      additionalProperties: false
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code:
+              $ref: "#/components/schemas/ErrorCode"
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+          additionalProperties: false
+      additionalProperties: false
+    ErrorCode:
+      type: string
+      description: |
+        VALIDATION_ERROR 400, TENANT_NOT_FOUND 404, SERVICE_NOT_FOUND 404,
+        SECTION_NOT_FOUND 404, JOB_NOT_FOUND 404, STUB_NOT_FOUND 404,
+        DLQ_NOT_FOUND 404, CONFLICT 409, EVENT_ID_EXPIRED 409,
+        SERVICE_NOT_READY 409, BRANCH_MISMATCH 409, JOB_NOT_RETRYABLE 409,
+        JOB_NOT_CANCELLABLE 409, DIFF_TOO_LARGE 413, NOT_READY 503, INTERNAL 500.
+      enum:
+        - VALIDATION_ERROR
+        - TENANT_NOT_FOUND
+        - SERVICE_NOT_FOUND
+        - SECTION_NOT_FOUND
+        - JOB_NOT_FOUND
+        - STUB_NOT_FOUND
+        - DLQ_NOT_FOUND
+        - CONFLICT
+        - EVENT_ID_EXPIRED
+        - SERVICE_NOT_READY
+        - BRANCH_MISMATCH
+        - JOB_NOT_RETRYABLE
+        - JOB_NOT_CANCELLABLE
+        - DIFF_TOO_LARGE
+        - NOT_READY
+        - INTERNAL
+    Organization:
+      type: object
+      required: [id, slug, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        name:
+          type: string
+      additionalProperties: false
+    Tenant:
+      type: object
+      required: [id, name, deploy_token_set]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        deploy_token_set:
+          type: boolean
+      additionalProperties: false
+    TenantCreate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        deploy_token:
+          type: string
+          description: Пустая строка значит токена нет. В ответе не возвращается.
+      additionalProperties: false
+    TenantPatch:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        deploy_token:
+          type: string
+        clear_deploy_token:
+          type: boolean
+      additionalProperties: false
+    ServiceCreate:
+      type: object
+      required: [name, repo_url]
+      properties:
+        name:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{0,62}$"
+        repo_url:
+          type: string
+          pattern: "^https://"
+        repo_path:
+          type: string
+          default: ""
+        target_branch:
+          type: string
+          default: ""
+        team:
+          type: string
+          default: ""
+        description:
+          type: string
+          default: ""
+        aliases:
+          type: array
+          items:
+            type: string
+        log_groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogGroupInput"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/LinkInput"
+        key_env:
+          type: array
+          items:
+            $ref: "#/components/schemas/KeyEnvInput"
+      additionalProperties: false
+    ServicePatch:
+      type: object
+      properties:
+        team:
+          type: string
+        description:
+          type: string
+        aliases:
+          type: array
+          items:
+            type: string
+        target_branch:
+          type: string
+          minLength: 1
+        log_groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogGroupInput"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/LinkInput"
+        key_env:
+          type: array
+          items:
+            $ref: "#/components/schemas/KeyEnvInput"
+      additionalProperties: false
+    LogGroupInput:
+      type: object
+      required: [system, selector]
+      properties:
+        system:
+          type: string
+          enum: [logback, loki, elk, manual]
+        selector:
+          type: string
+          minLength: 1
+        description:
+          type: string
+      additionalProperties: false
+    LinkInput:
+      type: object
+      required: [title, url, kind]
+      properties:
+        title:
+          type: string
+        url:
+          type: string
+          pattern: "^https?://"
+        kind:
+          type: string
+          enum: [swagger, grafana, kibana, readme, repo, other]
+      additionalProperties: false
+    KeyEnvInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          pattern: "^[A-Z][A-Z0-9_]{0,63}$"
+        description:
+          type: string
+      additionalProperties: false
+    Service:
+      type: object
+      required: [id, tenant_id, name, repo_url, target_branch, target_branch_source, staleness]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        repo_url:
+          type: string
+        repo_path:
+          type: string
+        target_branch:
+          type: string
+        target_branch_source:
+          type: string
+          enum: [explicit, default]
+        staleness:
+          type: string
+          enum: [fresh, stale]
+        last_documented_sha:
+          type: [string, "null"]
+        latest_job_status:
+          type: [string, "null"]
+      additionalProperties: false
+    ServiceAccepted:
+      type: object
+      required: [service_id, job_id, status]
+      properties:
+        service_id:
+          type: string
+          format: uuid
+        job_id:
+          type: string
+          format: uuid
+        target_branch:
+          type: string
+        target_branch_source:
+          type: string
+          enum: [explicit, default]
+        status:
+          $ref: "#/components/schemas/JobStatus"
+      additionalProperties: false
+    Passport:
+      type: object
+      required: [service_id, name, aliases, tenant_id, tenant_name, team, description, stack, repo_url, target_branch, target_branch_source, repo_path, databases, brokers, log_groups, key_env, links, staleness]
+      properties:
+        service_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        aliases:
+          type: array
+          items:
+            type: string
+        tenant_id:
+          type: string
+          format: uuid
+        tenant_name:
+          type: string
+        team:
+          type: string
+        description:
+          type: string
+        stack:
+          type: array
+          items:
+            type: object
+            required: [name, version]
+            properties:
+              name:
+                type: string
+              version:
+                type: string
+            additionalProperties: false
+        repo_url:
+          type: string
+        target_branch:
+          type: string
+        target_branch_source:
+          type: string
+          enum: [explicit, default]
+        repo_path:
+          type: string
+        databases:
+          type: array
+          items:
+            type: object
+            required: [engine, name, description]
+            properties:
+              engine:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+            additionalProperties: false
+        brokers:
+          type: array
+          items:
+            type: object
+            required: [kind, name, description]
+            properties:
+              kind:
+                type: string
+                enum: [queue, topic]
+              name:
+                type: string
+              description:
+                type: string
+            additionalProperties: false
+        log_groups:
+          type: array
+          items:
+            type: object
+            required: [system, selector, description, source]
+            properties:
+              system:
+                type: string
+                enum: [logback, loki, elk, manual]
+              selector:
+                type: string
+              description:
+                type: string
+              source:
+                type: string
+                enum: [manual, auto]
+            additionalProperties: false
+        key_env:
+          type: array
+          items:
+            type: object
+            required: [name, description, source]
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+              source:
+                type: string
+                enum: [manual, auto]
+            additionalProperties: false
+        links:
+          type: array
+          items:
+            type: object
+            required: [title, url, kind, source]
+            properties:
+              title:
+                type: string
+              url:
+                type: string
+              kind:
+                type: string
+              source:
+                type: string
+                enum: [manual, auto]
+            additionalProperties: false
+        staleness:
+          type: string
+          enum: [fresh, stale]
+        staleness_reason:
+          type: [string, "null"]
+        last_documented_sha:
+          type: [string, "null"]
+      additionalProperties: false
+    SectionHead:
+      type: object
+      required: [slug, title, position]
+      properties:
+        slug:
+          type: string
+        title:
+          type: string
+        parent_slug:
+          type: [string, "null"]
+        position:
+          type: integer
+      additionalProperties: false
+    Section:
+      type: object
+      required: [slug, title, body_md, body_hash, source_refs]
+      properties:
+        slug:
+          type: string
+        title:
+          type: string
+        parent_slug:
+          type: [string, "null"]
+        position:
+          type: integer
+        body_md:
+          type: string
+        body_hash:
+          type: string
+        commit_sha:
+          type: [string, "null"]
+        source_refs:
+          type: array
+          items:
+            $ref: "#/components/schemas/SourceRef"
+      additionalProperties: false
+    SectionVersion:
+      type: object
+      required: [id, slug, title, body_md, commit_sha, source, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        title:
+          type: string
+        body_md:
+          type: string
+        commit_sha:
+          type: [string, "null"]
+        source:
+          type: string
+          enum: [init, update, reanalyze, diagnose]
+        created_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    SourceRef:
+      type: object
+      required: [path, start_line, end_line]
+      properties:
+        path:
+          type: string
+        start_line:
+          type: integer
+        end_line:
+          type: integer
+      additionalProperties: false
+    ApiOperation:
+      type: object
+      required: [kind, method, path_or_name, summary]
+      properties:
+        kind:
+          type: string
+          enum: [openapi, proto, asyncapi]
+        method:
+          type: string
+        path_or_name:
+          type: string
+        summary:
+          type: string
+        code_path:
+          type: [string, "null"]
+      additionalProperties: false
+    Integration:
+      type: object
+      required: [id, kind, sync_mode, method, endpoint, description_ru, confidence, ui_state, direction]
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum: [http, grpc, broker, db]
+        sync_mode:
+          type: string
+          enum: [sync, async]
+        direction:
+          type: string
+          enum: [out, in]
+        method:
+          type: string
+        endpoint:
+          type: string
+        description_ru:
+          type: string
+        contract_kind:
+          type: [string, "null"]
+        contract_ref:
+          type: [string, "null"]
+        code_path:
+          type: [string, "null"]
+        code_start:
+          type: [integer, "null"]
+        code_end:
+          type: [integer, "null"]
+        confidence:
+          type: string
+          enum: [high, medium, low]
+        ui_state:
+          $ref: "#/components/schemas/UiState"
+        peer_confirmed:
+          type: boolean
+      additionalProperties: false
+    UiState:
+      type: string
+      enum: [confirmed, assumed]
+    Graph:
+      type: object
+      required: [nodes, edges]
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphNode"
+        edges:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphEdge"
+      additionalProperties: false
+    GraphNode:
+      type: object
+      required: [id, kind, label, foreign, stale]
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum: [service, database, broker, stub]
+        label:
+          type: string
+        service_id:
+          type: [string, "null"]
+        tenant_id:
+          type: [string, "null"]
+        tenant_name:
+          type: [string, "null"]
+        parent_id:
+          type: [string, "null"]
+          description: Для database - id узла сервиса-владельца
+        stub_key:
+          type: [string, "null"]
+        foreign:
+          type: boolean
+        stale:
+          type: boolean
+      additionalProperties: false
+    GraphEdge:
+      type: object
+      required: [id, source, target, ui_state, bidirectional, badge]
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+          format: uuid
+        target:
+          type: string
+          format: uuid
+        ui_state:
+          $ref: "#/components/schemas/UiState"
+        bidirectional:
+          type: boolean
+        badge:
+          type: object
+          required: [http, grpc, broker, db]
+          properties:
+            http:
+              type: integer
+            grpc:
+              type: integer
+            broker:
+              type: integer
+            db:
+              type: integer
+          additionalProperties: false
+      additionalProperties: false
+    SearchRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+          maxLength: 500
+        tenant_id:
+          type: string
+          format: uuid
+        service_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        kinds:
+          type: array
+          items:
+            type: string
+            enum: [doc, code]
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      additionalProperties: false
+    SearchHit:
+      type: object
+      required: [match_type, score, service_id, service_name, kind, title, snippet]
+      properties:
+        match_type:
+          type: string
+          enum: [exact, hybrid]
+        score:
+          type: number
+        service_id:
+          type: string
+          format: uuid
+        service_name:
+          type: string
+        kind:
+          type: string
+          enum: [doc, code]
+        title:
+          type: string
+        snippet:
+          type: string
+        section_slug:
+          type: [string, "null"]
+        path:
+          type: [string, "null"]
+      additionalProperties: false
+    SearchResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SearchHit"
+      additionalProperties: false
+    DocumentedSha:
+      type: object
+      required: [service_id, sha, documented_at, target_branch]
+      properties:
+        service_id:
+          type: string
+          format: uuid
+        sha:
+          type: [string, "null"]
+        documented_at:
+          type: [string, "null"]
+          format: date-time
+        target_branch:
+          type: string
+      additionalProperties: false
+    UpdateFile:
+      type: object
+      required: [path, status]
+      properties:
+        path:
+          type: string
+        status:
+          type: string
+          enum: [added, modified, deleted, renamed]
+        old_path:
+          type: string
+      additionalProperties: false
+    UpdateRequest:
+      type: object
+      required: [sha, branch, files]
+      properties:
+        sha:
+          type: string
+          pattern: "^[0-9a-f]{40}$"
+        base_sha:
+          type: string
+          pattern: "^[0-9a-f]{40}$"
+        branch:
+          type: string
+          minLength: 1
+        committed_at:
+          type: string
+          format: date-time
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/UpdateFile"
+        diff_gzip_base64:
+          type: string
+          description: gzip diff, затем base64. Можно не присылать, тогда анализатор считает diff сам по git.
+      additionalProperties: false
+    UpdateAccepted:
+      type: object
+      required: [job_id, status, idempotent_replay, force_full_reanalysis]
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/JobStatus"
+        idempotent_replay:
+          type: boolean
+        force_full_reanalysis:
+          type: boolean
+      additionalProperties: false
+    JobStatus:
+      type: string
+      enum: [batching, queued, running, waiting_llm, succeeded, failed, cancelled]
+    Job:
+      type: object
+      required: [id, service_id, kind, status, attempt, force_full_reanalysis, steps]
+      properties:
+        id:
+          type: string
+          format: uuid
+        service_id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum: [init, update, index, resolve, reanalyze, diagnose]
+        status:
+          $ref: "#/components/schemas/JobStatus"
+        base_sha:
+          type: [string, "null"]
+        head_sha:
+          type: [string, "null"]
+        attempt:
+          type: integer
+        force_full_reanalysis:
+          type: boolean
+        error_code:
+          type: [string, "null"]
+        error_message:
+          type: [string, "null"]
+        token_usage:
+          type: integer
+        diagnose_report:
+          type: [object, "null"]
+          description: Отчёт схемы diagnostic для job diagnose, иначе null
+          additionalProperties: true
+        steps:
+          type: array
+          items:
+            type: object
+            required: [step_code, status]
+            properties:
+              step_code:
+                type: string
+                enum: [project_map, modules, api, integrations, documentation, chunks]
+              status:
+                type: string
+                enum: [pending, running, succeeded, failed, skipped]
+              error_code:
+                type: [string, "null"]
+            additionalProperties: false
+      additionalProperties: false
+    DlqMessage:
+      type: object
+      required: [id, queue_name, routing_key, error_message, attempts, status, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        queue_name:
+          type: string
+        routing_key:
+          type: string
+        error_message:
+          type: string
+        attempts:
+          type: integer
+        job_id:
+          type: [string, "null"]
+        status:
+          type: string
+          enum: [open, retried, discarded]
+        created_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    Impact:
+      type: object
+      required: [origin_service_id, depth, truncated, items]
+      properties:
+        origin_service_id:
+          type: string
+          format: uuid
+        depth:
+          type: integer
+        truncated:
+          type: boolean
+        items:
+          type: array
+          items:
+            type: object
+            required: [direction, kind, confidence, ui_state, distance]
+            properties:
+              service_id:
+                type: [string, "null"]
+              stub_key:
+                type: [string, "null"]
+              direction:
+                type: string
+                enum: [in, out]
+              kind:
+                type: string
+                enum: [http, grpc, broker, db]
+              confidence:
+                type: string
+                enum: [high, medium, low]
+              ui_state:
+                $ref: "#/components/schemas/UiState"
+              distance:
+                type: integer
+            additionalProperties: false
+      additionalProperties: false

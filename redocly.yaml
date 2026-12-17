@@ -1,0 +1,12 @@
+extends:
+  - recommended
+rules:
+  # Спека внутренняя, отдельной лицензии в info нет.
+  info-license: off
+  # Имена тегов уже читаются из name.
+  tag-description: off
+  # Локальный compose - это и есть сервер. Health и списки без тела ошибки не считают сбоем контракта.
+  no-server-example.com: off
+  operation-4xx-response: off
+  # Пустой security задан в корне: авторизации нет.
+  security-defined: error

@@ -1,0 +1,311 @@
+openapi: 3.1.0
+info:
+  title: llm-bridge
+  version: 1.0.0
+  description: |
+    OpenAI-совместимый вход и ручки бота.
+    Файловый транспорт описан в docs/specs/llm-bridge/protocol.md.
+servers:
+  - url: http://llm-bridge:8091
+security: []
+tags:
+  - name: openai
+  - name: bridge
+paths:
+  /healthz:
+    get:
+      tags: [bridge]
+      operationId: bridgeHealth
+      summary: Процесс жив
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                additionalProperties: false
+  /v1/chat/completions:
+    post:
+      tags: [openai]
+      operationId: chatCompletions
+      summary: Поставить запрос боту и дождаться ответа
+      parameters:
+        - name: X-Daas-Model-Role
+          in: header
+          required: true
+          schema:
+            type: string
+            enum: [ANALYSIS, FAST, FALLBACK, EMBEDDING]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: Ответ модели
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+        "422":
+          description: Ответ бота не прошёл схему, клиент analyzer повторяет по своему контуру
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgeError"
+        "504":
+          description: Дедлайн
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgeError"
+              example:
+                error:
+                  code: BRIDGE_DEADLINE
+                  message: Дедлайн моста истёк
+                  details: {}
+  /v1/embeddings:
+    post:
+      tags: [openai]
+      operationId: embeddings
+      summary: Посчитать вектор без очереди бота
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model, input]
+              properties:
+                model:
+                  type: string
+                input:
+                  type: string
+              additionalProperties: false
+      responses:
+        "200":
+          description: Вектор 1024
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmbeddingResponse"
+  /bridge/pending:
+    get:
+      tags: [bridge]
+      operationId: listPending
+      summary: Запросы без ответа и без просрочки
+      responses:
+        "200":
+          description: Список
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/BridgeRequest"
+                additionalProperties: false
+  /bridge/answer/{id}:
+    post:
+      tags: [bridge]
+      operationId: postAnswer
+      summary: Ответ бота
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content:
+                  type: string
+                  description: JSON-строка по схеме запроса
+              additionalProperties: false
+      responses:
+        "200":
+          description: Принято
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, idempotent_replay]
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  idempotent_replay:
+                    type: boolean
+                additionalProperties: false
+        "404":
+          description: Нет такого запроса
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgeError"
+        "409":
+          description: Конфликт или просрочка
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgeError"
+              example:
+                error:
+                  code: BRIDGE_ANSWER_CONFLICT
+                  message: Ответ с другим content уже принят
+                  details: {}
+        "422":
+          description: Схема не пройдена, inbox сохранён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgeError"
+              example:
+                error:
+                  code: BRIDGE_SCHEMA
+                  message: Ответ не соответствует схеме
+                  details:
+                    schema_name: project_map
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required: [model, messages]
+      properties:
+        model:
+          type: string
+        messages:
+          type: array
+          items:
+            type: object
+            required: [role, content]
+            properties:
+              role:
+                type: string
+              content:
+                type: string
+            additionalProperties: false
+        temperature:
+          type: number
+        response_format:
+          type: object
+          additionalProperties: true
+      additionalProperties: false
+    ChatResponse:
+      type: object
+      required: [id, object, choices]
+      properties:
+        id:
+          type: string
+        object:
+          type: string
+          enum: [chat.completion]
+        choices:
+          type: array
+          items:
+            type: object
+            required: [index, message, finish_reason]
+            properties:
+              index:
+                type: integer
+              message:
+                type: object
+                required: [role, content]
+                properties:
+                  role:
+                    type: string
+                  content:
+                    type: string
+                additionalProperties: false
+              finish_reason:
+                type: string
+            additionalProperties: false
+      additionalProperties: true
+    EmbeddingResponse:
+      type: object
+      required: [object, data]
+      properties:
+        object:
+          type: string
+        data:
+          type: array
+          items:
+            type: object
+            required: [object, index, embedding]
+            properties:
+              object:
+                type: string
+              index:
+                type: integer
+              embedding:
+                type: array
+                items:
+                  type: number
+                minItems: 1024
+                maxItems: 1024
+            additionalProperties: false
+      additionalProperties: true
+    BridgeRequest:
+      type: object
+      required: [id, role, model, messages, schema_name, deadline, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        role:
+          type: string
+        model:
+          type: string
+        messages:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        response_format:
+          type: object
+          additionalProperties: true
+        schema_name:
+          type: string
+        deadline:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    BridgeError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code:
+              type: string
+              enum: [BRIDGE_SCHEMA, BRIDGE_DEADLINE, BRIDGE_ANSWER_CONFLICT, BRIDGE_NOT_FOUND]
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+          additionalProperties: false
+      additionalProperties: false

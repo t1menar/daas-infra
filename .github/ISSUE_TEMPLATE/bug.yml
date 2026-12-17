@@ -1,0 +1,24 @@
+---
+name: Дефект
+description: Поведение не совпало со спекой
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: ac
+    attributes:
+      label: AC-ID
+    validations:
+      required: true
+  - type: textarea
+    id: given
+    attributes:
+      label: Given / When / Then
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Версия спеки
+    validations:
+      required: true

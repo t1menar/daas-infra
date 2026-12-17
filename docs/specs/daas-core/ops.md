@@ -1,0 +1,40 @@
+# Ops, DLQ и reaper
+
+Допустимые мутации перечислены в [../../adr/0023-admin-mutations.md](../../adr/0023-admin-mutations.md) и закрыты OpenAPI. Других пишущих ручек нет.
+
+## Retry job
+
+Только `failed`. В транзакции: `status=queued`, `attempt+1`, очистить `error_code`, outbox того же kind, что у job. Если `attempt` уже 5, `JOB_NOT_RETRYABLE`.
+
+## Reanalyze
+
+Новый job `reanalyze` в `queued` и outbox `job.reanalyze`. Если активный reanalyze уже есть, `CONFLICT`.
+
+## Diagnose
+
+Новый job `diagnose`. Активный дубль - `CONFLICT`.
+
+## Cancel
+
+Только `batching` и `queued`. Статус `cancelled`. Строки `job_commit` этого job удаляются, чтобы те же sha можно было прислать снова. Опубликованное сообщение воркер игнорирует, если статус уже `cancelled`: проверяет в начале обработки.
+
+## DLQ
+
+Воркер core читает `q.dlq`, пишет `dlq_message` со статусом `open`, подтверждает брокер. Повторная доставка того же payload не создаёт вторую строку: ключ идемпотентности - sha256 канонического JSON payload, хранится в `consumer_inbox` потребителя `dlq-ingest`.
+
+`retry` публикует исходное сообщение в `daas.jobs` с routing key из строки и ставит статус `retried`. `discard` только меняет статус, в брокер не пишет. Повторный retry или discard не из `open` - `CONFLICT`.
+
+## Reaper
+
+Раз в `DAAS_JOB_REAPER_INTERVAL_SEC`. Job `running` или `waiting_llm` с `heartbeat_at` старше `DAAS_JOB_STALE_AFTER_SEC`:
+
+- `attempt < 5`: статус `queued`, `attempt+1`, новый outbox;
+- иначе `failed`, код `JOB_STALE`, строка `dlq_message`.
+
+Правило ack до долгой работы: [../../adr/0028-rabbit-ack-and-reaper.md](../../adr/0028-rabbit-ack-and-reaper.md).
+
+## Устаревание
+
+Колонку `staleness` пишет analyzer, не ops. Core только отдаёт её в паспорте и в узле графа (`stale=true` при `staleness=stale`).
+
+AC: AC-CORE-019, AC-CORE-020, AC-CORE-021, AC-CORE-022, AC-CORE-026, AC-CORE-027.

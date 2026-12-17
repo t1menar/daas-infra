@@ -1,0 +1,17 @@
+{
+  "name": "checkout",
+  "description_ru": "Сервис оформляет заказ и вызывает инвентарь.",
+  "languages": [
+    "go"
+  ],
+  "stack": [
+    {
+      "name": "go",
+      "version": "1.23"
+    }
+  ],
+  "entrypoints": [
+    "cmd/checkout/main.go"
+  ],
+  "unparsed_files": []
+}

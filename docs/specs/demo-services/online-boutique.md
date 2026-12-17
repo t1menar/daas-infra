@@ -1,0 +1,26 @@
+# Google Online Boutique
+
+Репозиторий: `https://github.com/GoogleCloudPlatform/microservices-demo`.
+
+Пин: тег `v0.10.7`, коммит `5b608cb1dfe317d05e4f1bb8c99b7618452fde87`. E2E клонирует этот коммит. Смена пина делается только PR аналитика.
+
+Регистрируются 10 сервисов, `loadgenerator` не регистрируется.
+
+| Сервис | Язык | Исходящие вызовы, которые e2e обязан найти |
+| --- | --- | --- |
+| frontend | Go | gRPC к cart, productcatalog, currency, recommendation, ad, checkout, shipping |
+| checkoutservice | Go | gRPC к cart, productcatalog, currency, shipping, payment, email |
+| recommendationservice | Python | gRPC к productcatalog |
+| cartservice | C# | Redis, узел БД `redis` |
+| productcatalogservice | Go | нет исходящих |
+| currencyservice | Node.js | нет исходящих |
+| paymentservice | Node.js | нет исходящих |
+| shippingservice | Go | нет исходящих |
+| emailservice | Python | нет исходящих |
+| adservice | Java | нет исходящих |
+
+C# нет в списке tree-sitter. Связь cart -> redis и входящие gRPC подтверждаются proto `./protos` и env `REDIS_ADDR`, не парсером C#. Уверенность таких рёбер не ниже `medium`.
+
+Все десять сервисов заводятся в один тенант `boutique`. Профиль compose `boutique` не поднимает сами процессы Boutique: анализатор только клонирует публичный репозиторий. Этого достаточно для графа.
+
+AC: AC-E2E-006.

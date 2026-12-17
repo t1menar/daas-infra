@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://daas.local/schemas/diagnostic.json",
+  "title": "diagnostic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary_ru",
+    "findings"
+  ],
+  "properties": {
+    "summary_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "message_ru"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "section_slug": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message_ru": {
+            "type": "string"
+          },
+          "suggested_fix_ru": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

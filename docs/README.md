@@ -1,0 +1,24 @@
+# Документация DaaS
+
+Навигация по комплекту спеки. Язык документов русский, идентификаторы английские.
+
+| Раздел | Зачем |
+| --- | --- |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | фаза, режим моделей, срез |
+| [process.md](process.md) | кто пишет спеку, как передавать работу |
+| [engineering-standards.md](engineering-standards.md) | слои, DoD, модели, лимит агентов |
+| [decisions-log.md](decisions-log.md) | журнал решений |
+| [delivery-plan.md](delivery-plan.md) | срезы от MVP до демо |
+| [backlog.md](backlog.md) | задачи, волны, model_tier |
+| [glossary.md](glossary.md) | термины |
+| [ci.md](ci.md) | GitHub Actions и spec.lock |
+| [specs/system-spec.md](specs/system-spec.md) | контекст и потоки |
+| [contracts/openapi/daas-core.yaml](contracts/openapi/daas-core.yaml) | HTTP core |
+| [contracts/asyncapi/daas-rabbitmq.yaml](contracts/asyncapi/daas-rabbitmq.yaml) | очереди |
+| [contracts/llm/README.md](contracts/llm/README.md) | схемы ответов модели |
+| [contracts/mcp-tools.md](contracts/mcp-tools.md) | инструменты MCP |
+| [data/postgres.md](data/postgres.md) | таблицы |
+| [data/qdrant.md](data/qdrant.md) | индекс |
+| [config/env.md](config/env.md) | переменные окружения |
+| [acceptance/e2e.md](acceptance/e2e.md) | сквозные критерии |
+| [tracker.md](tracker.md) | метки и issues |
