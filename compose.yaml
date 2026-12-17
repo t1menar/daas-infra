@@ -52,7 +52,9 @@ services:
     restart: unless-stopped
 
   rabbitmq:
-    image: rabbitmq:4-management
+    # 4.4.0 зависает на импорте definitions (rabbitmq-server 17914).
+    # Digest - multi-arch OCI index: linux/amd64 и linux/arm64.
+    image: rabbitmq:4.4.2-management@sha256:55a4d0c7057da93a9888eaba861745a673c863b6fd161e2bb01f0de4802c1df5
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-daas}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-change-me}
@@ -70,7 +72,7 @@ services:
     entrypoint: ["/bin/sh", "/usr/local/bin/daas-rabbitmq-entrypoint.sh"]
     command: ["rabbitmq-server"]
     healthcheck:
-      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_running"]
       interval: 5s
       timeout: 3s
       retries: 20

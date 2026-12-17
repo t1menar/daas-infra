@@ -35,7 +35,7 @@ HEALTH = {
         'bash -c \'exec 3<>/dev/tcp/127.0.0.1/6333 && printf "GET /readyz HTTP/1.1\\r\\n'
         'Host: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n" >&3 && grep -q "200 OK" <&3\''
     ),
-    "rabbitmq": "rabbitmq-diagnostics -q ping",
+    "rabbitmq": "rabbitmq-diagnostics -q check_running",
     "nginx": "wget -q -O - http://127.0.0.1/healthz",
 }
 JOB_QUEUES = ("q.init", "q.update", "q.reanalyze", "q.diagnose", "q.index", "q.resolve")
@@ -114,7 +114,10 @@ def check_services(doc: dict, errors: list[str]) -> None:
     images = {
         "postgres": "postgres:16",
         "qdrant": "qdrant/qdrant:v1.12.5",
-        "rabbitmq": "rabbitmq:4-management",
+        "rabbitmq": (
+            "rabbitmq:4.4.2-management"
+            "@sha256:55a4d0c7057da93a9888eaba861745a673c863b6fd161e2bb01f0de4802c1df5"
+        ),
         "nginx": "nginx:1.27-alpine",
     }
     for name, image in images.items():
@@ -273,6 +276,13 @@ def check_postgres_script(errors: list[str]) -> None:
             fail(errors, f"postgres-init.sh не создаёт {role}")
     if "DAAS_ROLE_PASSWORD" not in text:
         fail(errors, "postgres-init.sh должен читать DAAS_ROLE_PASSWORD")
+    if "ALTER SCHEMA public OWNER TO daas_migrator;" not in text:
+        fail(errors, "postgres-init.sh не передаёт схему public роли daas_migrator")
+    if "GRANT USAGE, CREATE ON SCHEMA public TO daas_migrator;" not in text:
+        fail(errors, "postgres-init.sh не выдаёт USAGE, CREATE на схеме public")
+    grant_db = "format('GRANT CREATE ON DATABASE %I TO daas_migrator', :'db_name')"
+    if grant_db not in text or '-v db_name="$POSTGRES_DB"' not in text:
+        fail(errors, "postgres-init.sh не выдаёт CREATE на базе из POSTGRES_DB")
 
 
 def main() -> int:

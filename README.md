@@ -21,7 +21,7 @@ Documentation as a Service: локальный compose, моки, демо-се�
 
 Критерий [AC-INFRA-004](docs/acceptance/infra.md) закрывает проверка `.env`: в дереве репозитория нет файлов `.env`, кроме корневого `.env.example`, ключ `DAAS_LLM_API_KEY` пустой, пароли равны `change-me`. Критерий [AC-INFRA-020](docs/acceptance/infra.md) закрывает [scripts/check_fixture_refs.py](scripts/check_fixture_refs.py): путь есть в каталоге ключа, `end_line` не больше числа строк, JSON проходит схему.
 
-Стенд Compose поднимает Postgres 16, Qdrant v1.12.5, RabbitMQ 4 и Nginx 1.27. Спека: [docs/specs/daas-infra/compose.md](docs/specs/daas-infra/compose.md). Контракт очередей: [docs/contracts/asyncapi/daas-rabbitmq.yaml](docs/contracts/asyncapi/daas-rabbitmq.yaml).
+Стенд Compose поднимает Postgres 16, Qdrant v1.12.5, RabbitMQ 4.4.2 и Nginx 1.27. Спека: [docs/specs/daas-infra/compose.md](docs/specs/daas-infra/compose.md). Контракт очередей: [docs/contracts/asyncapi/daas-rabbitmq.yaml](docs/contracts/asyncapi/daas-rabbitmq.yaml).
 
 ## Запуск
 
