@@ -41,6 +41,7 @@ CREATE TYPE dlq_status AS ENUM ('open', 'retried', 'discarded');
 CREATE TYPE outbox_state AS ENUM ('pending', 'published', 'failed');
 CREATE TYPE chunk_kind AS ENUM ('doc', 'code');
 CREATE TYPE embedding_source AS ENUM ('bge_m3', 'det_v1');
+CREATE TYPE fingerprint_kind AS ENUM ('http_host', 'grpc_service', 'topic', 'db');
 
 CREATE TABLE organization (
   id uuid PRIMARY KEY,
@@ -97,6 +98,29 @@ CREATE TABLE service (
   CONSTRAINT service_repo_path_chk CHECK (repo_path !~ '^\./' AND repo_path !~ '\.\.'),
   CONSTRAINT service_sha_chk CHECK (
     last_documented_sha IS NULL OR last_documented_sha ~ '^[0-9a-f]{40}$'
+  ),
+  CONSTRAINT service_branch_source_chk CHECK (
+    (
+      target_branch_source = 'explicit'
+      AND char_length(target_branch) BETWEEN 1 AND 250
+      AND target_branch ~ '^[A-Za-z0-9._/-]+$'
+      AND target_branch !~ '\.\.'
+    )
+    OR (
+      target_branch_source = 'default'
+      AND (
+        target_branch = ''
+        OR (
+          char_length(target_branch) BETWEEN 1 AND 250
+          AND target_branch ~ '^[A-Za-z0-9._/-]+$'
+          AND target_branch !~ '\.\.'
+        )
+      )
+    )
+  ),
+  CONSTRAINT service_staleness_chk CHECK (
+    (staleness = 'fresh' AND staleness_reason IS NULL)
+    OR (staleness = 'stale' AND staleness_reason IN ('archived', 'no_commits'))
   )
 );
 
@@ -181,12 +205,9 @@ CREATE TABLE service_key_env (
 CREATE TABLE fingerprint (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   service_id uuid NOT NULL REFERENCES service (id) ON DELETE CASCADE,
-  kind text NOT NULL,
+  kind fingerprint_kind NOT NULL,
   value text NOT NULL,
-  UNIQUE (service_id, kind, value),
-  CONSTRAINT fingerprint_kind_chk CHECK (
-    kind IN ('http_host', 'grpc_service', 'topic', 'db')
-  )
+  UNIQUE (service_id, kind, value)
 );
 
 CREATE INDEX fingerprint_lookup_idx ON fingerprint (kind, value);
@@ -209,6 +230,10 @@ CREATE TABLE doc_section (
 );
 
 CREATE INDEX doc_section_parent_idx ON doc_section (service_id, parent_slug);
+
+CREATE TRIGGER doc_section_set_updated_at
+BEFORE UPDATE ON doc_section
+FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
 CREATE TABLE doc_section_version (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -258,7 +283,11 @@ CREATE TABLE api_operation (
   code_path text,
   code_start integer,
   code_end integer,
-  UNIQUE (service_id, kind, method, path_or_name)
+  UNIQUE (service_id, kind, method, path_or_name),
+  CONSTRAINT api_operation_lines_chk CHECK (
+    (code_start IS NULL AND code_end IS NULL)
+    OR (code_start >= 1 AND code_end >= code_start)
+  )
 );
 
 CREATE TABLE graph_node (
@@ -275,6 +304,10 @@ CREATE TABLE graph_node (
     (kind = 'service' AND service_id IS NOT NULL)
     OR (kind = 'stub' AND service_id IS NULL AND stub_key IS NOT NULL)
     OR (kind IN ('database', 'broker') AND owner_service_id IS NOT NULL)
+  ),
+  CONSTRAINT graph_node_tenant_chk CHECK (
+    (kind = 'stub' AND tenant_id IS NULL)
+    OR (kind <> 'stub' AND tenant_id IS NOT NULL)
   )
 );
 
@@ -308,7 +341,15 @@ CREATE TABLE integration (
   commit_sha text,
   active boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT integration_lines_chk CHECK (
+    (code_start IS NULL AND code_end IS NULL)
+    OR (code_start >= 1 AND code_end >= code_start)
+  ),
+  CONSTRAINT integration_contract_chk CHECK (
+    (contract_kind IS NULL AND contract_ref IS NULL)
+    OR (contract_kind IS NOT NULL AND contract_ref IS NOT NULL AND contract_ref <> '')
+  )
 );
 
 CREATE TRIGGER integration_set_updated_at
@@ -336,7 +377,23 @@ CREATE TABLE doc_chunk (
   active boolean NOT NULL DEFAULT true,
   UNIQUE (service_id, kind, stable_key),
   CONSTRAINT doc_chunk_hash_chk CHECK (content_hash ~ '^[0-9a-f]{64}$'),
-  CONSTRAINT doc_chunk_text_len_chk CHECK (char_length(text) <= 4000)
+  CONSTRAINT doc_chunk_text_len_chk CHECK (char_length(text) <= 4000),
+  CONSTRAINT doc_chunk_shape_chk CHECK (
+    (
+      kind = 'doc'
+      AND section_id IS NOT NULL
+      AND path = ''
+      AND start_line IS NULL
+      AND end_line IS NULL
+    )
+    OR (
+      kind = 'code'
+      AND section_id IS NULL
+      AND path <> ''
+      AND start_line >= 1
+      AND end_line >= start_line
+    )
+  )
 );
 
 CREATE INDEX doc_chunk_service_active_idx ON doc_chunk (service_id) WHERE active;
@@ -349,13 +406,17 @@ CREATE TABLE job (
   base_sha text,
   head_sha text,
   force_full_reanalysis boolean NOT NULL DEFAULT false,
+  rerun_requested boolean NOT NULL DEFAULT false,
+  diff_gzip bytea,
   triage triage_class,
   error_code text,
   error_message text,
   attempt integer NOT NULL DEFAULT 1,
   heartbeat_at timestamptz,
+  last_input_at timestamptz,
   llm_request_id uuid,
   token_usage integer NOT NULL DEFAULT 0,
+  diagnose_report jsonb,
   created_at timestamptz NOT NULL DEFAULT now(),
   started_at timestamptz,
   finished_at timestamptz,
@@ -363,10 +424,17 @@ CREATE TABLE job (
   CONSTRAINT job_sha_chk CHECK (
     (head_sha IS NULL OR head_sha ~ '^[0-9a-f]{40}$')
     AND (base_sha IS NULL OR base_sha ~ '^[0-9a-f]{40}$')
+  ),
+  CONSTRAINT job_diff_gzip_chk CHECK (
+    diff_gzip IS NULL OR octet_length(diff_gzip) <= 1048576
   )
 );
 
 CREATE INDEX job_service_status_idx ON job (service_id, status, created_at DESC);
+
+CREATE INDEX job_batching_window_idx
+  ON job (last_input_at)
+  WHERE kind = 'update' AND status = 'batching';
 
 CREATE UNIQUE INDEX job_one_active_kind
   ON job (service_id, kind)
@@ -397,7 +465,8 @@ CREATE TABLE job_file (
   job_id uuid NOT NULL REFERENCES job (id) ON DELETE CASCADE,
   path text NOT NULL,
   status file_change_status NOT NULL,
-  old_path text
+  old_path text,
+  UNIQUE (job_id, path)
 );
 
 CREATE TABLE job_step (
@@ -418,27 +487,63 @@ CREATE TABLE job_step (
 
 CREATE TABLE outbox (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  event_type text NOT NULL,
+  exchange text,
+  routing_key text,
+  sse_event text,
+  expiration_ms integer,
   aggregate_type text NOT NULL,
   aggregate_id uuid NOT NULL,
   payload jsonb NOT NULL,
   tenant_id uuid,
   service_id uuid,
-  sse boolean NOT NULL DEFAULT false,
   state outbox_state NOT NULL DEFAULT 'pending',
   attempts integer NOT NULL DEFAULT 0,
   available_at timestamptz NOT NULL DEFAULT now(),
   created_at timestamptz NOT NULL DEFAULT now(),
-  published_at timestamptz
+  published_at timestamptz,
+  CONSTRAINT outbox_shape_chk CHECK (
+    (
+      routing_key IS NOT NULL
+      AND sse_event IS NULL
+      AND exchange IN ('daas.jobs', 'daas.retry', 'daas.dlx')
+    )
+    OR (
+      routing_key IS NULL
+      AND sse_event IS NOT NULL
+      AND exchange IS NULL
+      AND expiration_ms IS NULL
+      AND state = 'published'
+    )
+  ),
+  CONSTRAINT outbox_routing_key_chk CHECK (
+    routing_key IS NULL OR routing_key IN (
+      'job.init', 'job.update', 'job.reanalyze', 'job.diagnose',
+      'job.index', 'job.resolve', 'dlq.job'
+    )
+  ),
+  CONSTRAINT outbox_sse_event_chk CHECK (
+    sse_event IS NULL OR sse_event IN (
+      'job.queued', 'job.started', 'job.step.completed', 'job.waiting_llm',
+      'job.succeeded', 'job.failed', 'doc.section.updated', 'graph.changed',
+      'index.completed', 'resolver.stub.replaced'
+    )
+  ),
+  CONSTRAINT outbox_expiration_chk CHECK (
+    (exchange = 'daas.retry' AND expiration_ms IN (10000, 30000, 120000, 600000) AND routing_key <> 'dlq.job')
+    OR (exchange = 'daas.dlx' AND routing_key = 'dlq.job' AND expiration_ms IS NULL)
+    OR (exchange = 'daas.jobs' AND expiration_ms IS NULL AND routing_key <> 'dlq.job')
+    OR (exchange IS NULL AND expiration_ms IS NULL)
+  ),
+  CONSTRAINT outbox_attempts_chk CHECK (attempts >= 0 AND attempts <= 5)
 );
 
 CREATE INDEX outbox_pending_idx
   ON outbox (available_at, id)
-  WHERE state = 'pending';
+  WHERE state = 'pending' AND routing_key IS NOT NULL;
 
 CREATE INDEX outbox_sse_idx
   ON outbox (id)
-  WHERE sse;
+  WHERE sse_event IS NOT NULL;
 
 CREATE TABLE consumer_inbox (
   consumer text NOT NULL,
@@ -471,6 +576,9 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $$
 BEGIN
+  IF current_user = 'daas_analyzer' AND TG_OP = 'INSERT' AND NEW.source IS DISTINCT FROM 'auto' THEN
+    RAISE EXCEPTION 'analyzer inserts only auto rows' USING ERRCODE = '42501';
+  END IF;
   IF current_user = 'daas_analyzer' AND TG_OP = 'DELETE' AND OLD.source = 'manual' THEN
     RAISE EXCEPTION 'analyzer cannot delete manual row' USING ERRCODE = '42501';
   END IF;
@@ -485,16 +593,48 @@ END;
 $$;
 
 CREATE TRIGGER service_link_protect_manual
-BEFORE UPDATE OR DELETE ON service_link
+BEFORE INSERT OR UPDATE OR DELETE ON service_link
 FOR EACH ROW EXECUTE FUNCTION reject_analyzer_manual_edit();
 
 CREATE TRIGGER service_log_group_protect_manual
-BEFORE UPDATE OR DELETE ON service_log_group
+BEFORE INSERT OR UPDATE OR DELETE ON service_log_group
 FOR EACH ROW EXECUTE FUNCTION reject_analyzer_manual_edit();
 
 CREATE TRIGGER service_key_env_protect_manual
-BEFORE UPDATE OR DELETE ON service_key_env
+BEFORE INSERT OR UPDATE OR DELETE ON service_key_env
 FOR EACH ROW EXECUTE FUNCTION reject_analyzer_manual_edit();
+
+CREATE OR REPLACE FUNCTION reject_analyzer_job_insert()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF current_user = 'daas_analyzer' AND NEW.kind NOT IN ('index', 'resolve') THEN
+    RAISE EXCEPTION 'analyzer inserts only index and resolve jobs' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER job_analyzer_insert
+BEFORE INSERT ON job
+FOR EACH ROW EXECUTE FUNCTION reject_analyzer_job_insert();
+
+CREATE OR REPLACE FUNCTION notify_outbox()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NEW.routing_key IS NOT NULL THEN
+    PERFORM pg_notify('outbox', NEW.id::text);
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER outbox_notify
+AFTER INSERT ON outbox
+FOR EACH ROW EXECUTE FUNCTION notify_outbox();
 
 CREATE OR REPLACE FUNCTION reject_analyzer_tenant_secrets()
 RETURNS trigger
@@ -523,5 +663,41 @@ VALUES (
   'default',
   'Default'
 );
+
+-- Роли создаёт compose до миграции. GRANT ниже выполняется, когда роли уже есть.
+-- CI создаёт роли без пароля перед этим файлом. CREATE ROLE внутрь транзакции не кладётся.
+
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO daas_core, daas_analyzer;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO daas_core;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO daas_core;
+
+GRANT SELECT ON
+  organization, tenant, service, service_alias, service_stack, service_database,
+  service_broker_resource, service_log_group, service_link, service_key_env,
+  fingerprint, doc_section, doc_section_version, source_ref, api_contract,
+  api_operation, graph_node, integration, doc_chunk, job, job_commit, job_file,
+  job_step, outbox, consumer_inbox
+TO daas_analyzer;
+
+GRANT INSERT, UPDATE, DELETE ON
+  service_stack, service_database, service_broker_resource, service_log_group,
+  service_link, service_key_env, fingerprint, doc_section, doc_section_version,
+  source_ref, api_contract, api_operation, graph_node, integration, doc_chunk,
+  job_step
+TO daas_analyzer;
+
+GRANT INSERT ON job, outbox, consumer_inbox TO daas_analyzer;
+
+GRANT UPDATE (
+  target_branch, archived, archived_known, last_commit_at, last_documented_sha,
+  last_documented_at, staleness, staleness_reason, description, updated_at
+) ON service TO daas_analyzer;
+
+GRANT UPDATE (
+  status, heartbeat_at, error_code, error_message, token_usage, triage,
+  llm_request_id, started_at, finished_at, diagnose_report, rerun_requested
+) ON job TO daas_analyzer;
 
 COMMIT;

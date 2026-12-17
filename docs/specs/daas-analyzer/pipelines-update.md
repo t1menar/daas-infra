@@ -35,9 +35,7 @@
 
 Неуспех - повтор схемы по [../../adr/0018-llm-retry-timeout-fallback.md](../../adr/0018-llm-retry-timeout-fallback.md).
 
-Успех - одна транзакция из [../../data/postgres.md](../../data/postgres.md): версии `source=update`, замена source_ref, новый sha, чанки только затронутых разделов, outbox index и SSE.
-
-Разделы вне списка не читаются и не пишутся.
+Успех - одна транзакция из [../../data/postgres.md](../../data/postgres.md): версии `source=update`, замена source_ref, новый sha, чанки только затронутых разделов, job `kind=index` и брокер `job.index`, SSE `doc.section.updated`. Разделы вне списка не читаются и не пишутся.
 
 ## Сбой
 

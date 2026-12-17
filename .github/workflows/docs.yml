@@ -43,6 +43,8 @@ jobs:
       - name: PostgreSQL DDL
         env:
           PGPASSWORD: change-me
-        run: psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -f docs/data/postgres-ddl.sql
+        run: |
+          psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -c "CREATE ROLE daas_migrator LOGIN; CREATE ROLE daas_core LOGIN; CREATE ROLE daas_analyzer LOGIN;"
+          psql -h localhost -U daas -d daas -v ON_ERROR_STOP=1 -f docs/data/postgres-ddl.sql
       - name: Docs, schemas, links, mermaid
         run: python3 scripts/check_docs.py

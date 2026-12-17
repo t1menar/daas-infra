@@ -45,7 +45,7 @@ data: {"event_id":1042,"event_type":"job.started","occurred_at":"2026-12-17T00:0
 | `resolver.stub.replaced` | заглушка заменена сервисом |
 | `heartbeat` | каждые 15 с, без строки `id` |
 
-`Last-Event-ID` - целое id. Core отдаёт события с `sse=true` и `id` больше указанного, затем держит соединение. Хранение 24 часа (`DAAS_SSE_RETENTION_HOURS`). Если id меньше минимального сохранённого sse-id, ответ 409 `EVENT_ID_EXPIRED`. Клиент делает полный refetch графа и продолжает без заголовка.
+`Last-Event-ID` - целое id. Core отдаёт строки с непустым `sse_event` и `id` больше указанного, затем держит соединение. Хранение 24 часа (`DAAS_SSE_RETENTION_HOURS`). Если id меньше минимального сохранённого sse-id, ответ 409 `EVENT_ID_EXPIRED`. Клиент делает полный refetch графа и продолжает без заголовка.
 
 Heartbeat не двигает Last-Event-ID.
 

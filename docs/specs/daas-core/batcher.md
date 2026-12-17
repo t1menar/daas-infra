@@ -20,17 +20,16 @@
 4. Распаковать gzip в потоке с лимитом `DAAS_UPDATE_DIFF_MAX_UNCOMPRESSED_BYTES`. Превышение лимита не рвёт запрос: `force_full_reanalysis=true`, diff в базу не кладётся.
 5. Если распакованный размер больше `DAAS_UPDATE_DIFF_MAX_BYTES` или число файлов больше `DAAS_UPDATE_DIFF_MAX_FILES`, `force_full_reanalysis=true`.
 6. Выбор job в транзакции с блокировкой сервиса:
-   - есть job `update` в `batching`: дописать sha, сдвинуть `head_sha`, сбросить `last_input_at` (колонка не в DDL: использовать `job.heartbeat_at` как время последнего sha в статусе batching);
-   - иначе создать новый job `batching`.
-7. Ответ 202, `status=batching`, если это не replay.
-
-Поле времени последнего sha для окна хранится в `job.heartbeat_at`, пока статус `batching`. Отдельная колонка не вводится.
+   - есть job `update` в `batching`: дописать sha, сдвинуть `head_sha`, поставить `last_input_at=now()`;
+   - иначе создать новый job `batching` с `last_input_at=now()`.
+7. Если `force_full_reanalysis=false`, записать в `diff_gzip` байты gzip после base64-декода, без распаковки. Иначе оставить `diff_gzip` пустым. Поле `committed_at` валидируется как дата и в базу не пишется: дату коммита ставит analyzer из git.
+8. Ответ 202, `status=batching`, если это не replay.
 
 ## Закрытие окна
 
 Цикл раз в 1 с:
 
-- `heartbeat_at` старше `DAAS_UPDATE_BATCH_WINDOW_SEC`, или
+- `last_input_at` старше `DAAS_UPDATE_BATCH_WINDOW_SEC`, или
 - `created_at` старше `DAAS_UPDATE_BATCH_MAX_WAIT_SEC`, или
 - число `job_commit` достигло `DAAS_UPDATE_BATCH_MAX_COMMITS` ещё в момент POST (окно закрывается в той же транзакции POST).
 

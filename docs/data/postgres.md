@@ -4,7 +4,7 @@ PostgreSQL 16 - источник истины DaaS. Qdrant перестраив�
 
 DDL: [postgres-ddl.sql](postgres-ddl.sql). Миграции в `daas-core` копируют этот файл один в один в `migrations/000001_init.up.sql`. Решение: [ADR-0016](../adr/0016-golang-migrate.md).
 
-Роли создаёт compose, не DDL:
+Роли создаёт compose до миграции, не этот файл: `CREATE ROLE` нельзя выполнить внутри транзакции golang-migrate. `GRANT` лежит в конце [postgres-ddl.sql](postgres-ddl.sql). CI перед файлом создаёт три роли без пароля.
 
 | Роль | Кто | Права |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ DDL: [postgres-ddl.sql](postgres-ddl.sql). Миграции в `daas-core` ко�
 | `daas_core` | daas-core | DML всех таблиц |
 | `daas_analyzer` | daas-analyzer | DML документов, интеграций, чанков, шагов и статусов job; без права менять ручные поля паспорта и deploy-токен |
 
-Триггеры `reject_analyzer_manual_edit` и `reject_analyzer_tenant_secrets` отклоняют такие правки даже при ошибке в коде анализатора (`42501`).
+Триггеры `reject_analyzer_manual_edit`, `reject_analyzer_tenant_secrets` и `reject_analyzer_job_insert` отклоняют такие правки даже при ошибке в коде анализатора (`42501`). Анализатор вставляет job только видов `index` и `resolve`. Ручную строку паспорта он не вставляет: `source` обязан быть `auto`.
 
 ## Организация и тенант
 
@@ -47,7 +47,7 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 | `service_log_group` | группа логов, `source` = `manual` или `auto` |
 | `service_link` | ссылка, `source` и `kind` |
 | `service_key_env` | имя переменной и описание, без значения |
-| `fingerprint` | `http_host`, `grpc_service`, `topic`, `db` |
+| `fingerprint` | enum `fingerprint_kind`: `http_host`, `grpc_service`, `topic`, `db` |
 
 Ручные строки (`source=manual`) создаются формой «добавить сервис» и правкой в админке. Анализатор пишет только `source=auto` и не обновляет ручные. См. [ADR-0022](../adr/0022-manual-passport-fields.md) и [ADR-0031](../adr/0031-no-secret-env-values.md).
 
@@ -88,6 +88,11 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 
 `doc_chunk.id` - детерминированный UUIDv5, алгоритм в [ADR-0015](../adr/0015-chunk-id-format.md). `stable_key` не включает хеш текста: смена текста обновляет ту же точку. `embedding_source`: `bge_m3` или `det_v1`. Смешивать источники в одной коллекции Qdrant нельзя.
 
+Форма строки проверяется `doc_chunk_shape_chk`:
+
+- `kind=doc`: `section_id` задан, `path` пустой, строк нет;
+- `kind=code`: `section_id` пустой, `path` не пустой, `end_line >= start_line >= 1`.
+
 ## Jobs, идемпотентность, шаги
 
 `job.kind`: `init`, `update`, `index`, `resolve`, `reanalyze`, `diagnose`.
@@ -102,9 +107,16 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 
 `batching` может существовать одновременно с активным `update`: это следующее окно, пока текущее обновление не завершено.
 
+Колонки job, которых нет в статусе:
+
+- `last_input_at` - время последнего принятого sha, только пока `update` в `batching`. `heartbeat_at` для этого не используется: его пишет воркер у `running` и `waiting_llm`.
+- `diff_gzip` - сырой gzip diff, не больше 1 048 576 байт. Пишется, только если `force_full_reanalysis=false`. Иначе NULL, анализатор считает diff через git.
+- `diagnose_report` - JSON схемы `diagnostic` у успешного job `diagnose`, иначе NULL. В `job_step` отчёт не кладётся.
+- `rerun_requested` - для `resolve`: если активный resolve уже есть, вторая строка не создаётся, флаг ставится в true. Резолвер перед `succeeded` сбрасывает флаг и проходит список ещё раз.
+
 `job_commit` первичный ключ `(service_id, sha)`. Повторный приём того же sha находит прежний job и возвращает его. Это идемпотентность `(service, sha)`.
 
-`job_file` - статусы файлов, которые прислал CI: `added`, `modified`, `deleted`, `renamed`.
+`job_file` - статусы файлов, которые прислал CI: `added`, `modified`, `deleted`, `renamed`. Пара `(job_id, path)` уникальна. Diff целиком в эту таблицу не пишется.
 
 `job_step` - чекпоинт шага инициализации. Уникальность `(job_id, step_code)`. Пока `status=succeeded` и `input_hash` совпал, анализатор не вызывает LLM повторно.
 
@@ -112,9 +124,13 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 
 ## Outbox, inbox, DLQ
 
-`outbox` пишут core и analyzer в той же транзакции, что и изменение данных. Диспетчер core публикует строки `state=pending` в RabbitMQ и ставит `published`. См. [ADR-0010](../adr/0010-outbox-ownership.md).
+`outbox` пишут core и analyzer в той же транзакции, что и изменение данных. Одна строка - либо брокер, либо SSE, не оба сразу. Каталог payload: [../contracts/events.md](../contracts/events.md). См. [ADR-0010](../adr/0010-outbox-ownership.md) и [ADR-0040](../adr/0040-job-and-outbox-columns.md).
 
-Поля SSE: `sse=true`, идентификатор события для `Last-Event-ID` равен `outbox.id`.
+Брокерная строка: `routing_key` задан, `sse_event` пуст, `exchange` равен `daas.jobs`, `daas.retry` или `daas.dlx`, `state=pending`. После INSERT триггер шлёт `NOTIFY outbox`. Диспетчер публикует и ставит `published`.
+
+SSE-строка: `sse_event` задан, `routing_key` и `exchange` пусты, `state=published` уже при INSERT. В брокер она не идёт. `Last-Event-ID` равен `outbox.id`.
+
+Повтор доставки job: `exchange=daas.retry`, `routing_key` равен исходному ключу (`job.init` и остальные, не `dlq.job`), `expiration_ms` одно из 10000, 30000, 120000, 600000, 1800000, payload - исходное сообщение без конверта. Очередь `q.retry` dead-letter-ит его в `daas.jobs` с тем же ключом.
 
 `consumer_inbox` - идемпотентность потребителя, ключ `(consumer, message_id)`.
 
@@ -149,7 +165,8 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 | queued | failed | core, если публикация outbox исчерпала попытки |
 | failed | queued | core, ручной retry, `attempt+1` |
 | batching или queued | cancelled | core, операция cancel |
-| running или waiting_llm | cancelled | core помечает отмену; воркер проверяет флаг и останавливается |
+
+Перехода из `running` или `waiting_llm` в `cancelled` нет. Это [ADR-0023](../adr/0023-admin-mutations.md). Воркер в начале обработки всё равно выходит, если статус уже `cancelled`: гонка с cancel из `queued`.
 
 Других переходов нет.
 
@@ -162,7 +179,7 @@ CRUD организаций нет. См. [ADR-0027](../adr/0027-single-organiza
 3. замена `source_ref` затронутых разделов;
 4. обновление `last_documented_sha`, только если новый sha является head job;
 5. upsert `doc_chunk` изменённых чанков и `active=false` у пропавших;
-6. вставка outbox `index.upsert` и `index.delete` с id чанков;
-7. вставка outbox `sse` события `doc.section.updated`.
+6. вставка job `kind=index` и брокерной строки `routing_key=job.index` с массивами upsert и delete;
+7. вставка SSE-строки `doc.section.updated`.
 
 Коммит один. Диспетчер публикует outbox после коммита. Если транзакция откатилась, в RabbitMQ ничего не уходит.

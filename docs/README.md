@@ -15,6 +15,7 @@
 | [specs/system-spec.md](specs/system-spec.md) | контекст и потоки |
 | [contracts/openapi/daas-core.yaml](contracts/openapi/daas-core.yaml) | HTTP core |
 | [contracts/asyncapi/daas-rabbitmq.yaml](contracts/asyncapi/daas-rabbitmq.yaml) | очереди |
+| [contracts/events.md](contracts/events.md) | строки outbox и SSE |
 | [contracts/llm/README.md](contracts/llm/README.md) | схемы ответов модели |
 | [contracts/mcp-tools.md](contracts/mcp-tools.md) | инструменты MCP |
 | [data/postgres.md](data/postgres.md) | таблицы |

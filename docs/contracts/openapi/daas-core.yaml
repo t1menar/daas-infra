@@ -151,19 +151,28 @@ paths:
       summary: Сервисы тенанта
       parameters:
         - $ref: "#/components/parameters/TenantId"
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 100
+        - name: cursor
+          in: query
+          required: false
+          description: id последнего сервиса предыдущей страницы. Порядок выдачи по id по возрастанию.
+          schema:
+            type: string
+            format: uuid
       responses:
         "200":
           description: Список
           content:
             application/json:
               schema:
-                type: object
-                required: [items]
-                properties:
-                  items:
-                    type: array
-                    items:
-                      $ref: "#/components/schemas/Service"
+                $ref: "#/components/schemas/ServicePage"
         "404":
           $ref: "#/components/responses/NotFound"
     post:
@@ -1272,8 +1281,23 @@ components:
           enum: [fresh, stale]
         last_documented_sha:
           type: [string, "null"]
+          pattern: "^[0-9a-f]{40}$"
         latest_job_status:
           type: [string, "null"]
+          enum: [batching, queued, running, waiting_llm, succeeded, failed, cancelled, null]
+      additionalProperties: false
+    ServicePage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Service"
+        next_cursor:
+          type: [string, "null"]
+          format: uuid
+          description: id последнего элемента страницы или null, если страница последняя
       additionalProperties: false
     ServiceAccepted:
       type: object
@@ -1405,6 +1429,7 @@ components:
                 type: string
               kind:
                 type: string
+                enum: [swagger, grafana, kibana, readme, repo, other]
               source:
                 type: string
                 enum: [manual, auto]
@@ -1414,6 +1439,7 @@ components:
           enum: [fresh, stale]
         staleness_reason:
           type: [string, "null"]
+          enum: [archived, no_commits, null]
         last_documented_sha:
           type: [string, "null"]
       additionalProperties: false
@@ -1432,7 +1458,7 @@ components:
       additionalProperties: false
     Section:
       type: object
-      required: [slug, title, body_md, body_hash, source_refs]
+      required: [slug, title, position, body_md, body_hash, source_refs]
       properties:
         slug:
           type: string
@@ -1501,6 +1527,10 @@ components:
           type: string
         code_path:
           type: [string, "null"]
+        code_start:
+          type: [integer, "null"]
+        code_end:
+          type: [integer, "null"]
       additionalProperties: false
     Integration:
       type: object
@@ -1526,6 +1556,7 @@ components:
           type: string
         contract_kind:
           type: [string, "null"]
+          enum: [openapi, proto, asyncapi, null]
         contract_ref:
           type: [string, "null"]
         code_path:

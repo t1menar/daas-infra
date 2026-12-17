@@ -15,9 +15,13 @@ servers:
       Обмен daas.retry, тип topic, durable.
       Обмен daas.dlx, тип topic, durable.
       Очереди durable, prefetch см. ADR-0028.
-      q.retry: у сообщения expiration 10000, 30000, 120000, 600000 или 1800000 мс
-      по номеру попытки. DLX очереди q.retry - daas.jobs.
-      После 5-й неудачи публикация в q.dlq, routing key dlq.{origin}.
+      Привязки daas.jobs: q.init job.init, q.update job.update, q.reanalyze job.reanalyze,
+      q.diagnose job.diagnose, q.index job.index, q.resolve job.resolve.
+      q.retry привязана к daas.retry ключом job.#, потребителя нет,
+      x-dead-letter-exchange daas.jobs.
+      q.dlq привязана к daas.dlx ключом dlq.job.
+      Повтор: обмен daas.retry, исходный routing key, expiration 10000, 30000, 120000 или 600000.
+      После 5-й неудачи обмен daas.dlx, routing key dlq.job.
 channels:
   jobInit:
     address: job.init
@@ -56,8 +60,12 @@ channels:
       resolveJob:
         $ref: "#/components/messages/ResolveJob"
   jobRetry:
-    address: job.retry
-    description: Техническое сообщение паузы перед повторной доставкой.
+    address: retry
+    description: |
+      Адрес канала не является routing key.
+      Публикация идёт в обмен daas.retry с исходным ключом job.init, job.update,
+      job.reanalyze, job.diagnose, job.index или job.resolve.
+      Тело равно исходной схеме. AMQP expiration одно из 10000, 30000, 120000, 600000.
     messages:
       retryEnvelope:
         $ref: "#/components/messages/RetryEnvelope"
@@ -234,7 +242,7 @@ components:
     UpdateJob:
       type: object
       additionalProperties: false
-      required: [job_id, service_id, tenant_id, kind, attempt, head_sha, commit_shas, force_full_reanalysis, trace_id]
+      required: [job_id, service_id, tenant_id, kind, attempt, base_sha, head_sha, commit_shas, force_full_reanalysis, trace_id]
       properties:
         job_id:
           type: string
@@ -283,6 +291,8 @@ components:
           const: reanalyze
         attempt:
           type: integer
+          minimum: 1
+          maximum: 5
         trace_id:
           type: string
     DiagnoseJob:
@@ -303,6 +313,8 @@ components:
           const: diagnose
         attempt:
           type: integer
+          minimum: 1
+          maximum: 5
         trace_id:
           type: string
     IndexChunk:
@@ -318,7 +330,7 @@ components:
     IndexJob:
       type: object
       additionalProperties: false
-      required: [job_id, service_id, embedding_source, upserts, deletes, trace_id]
+      required: [job_id, service_id, embedding_source, full_rebuild, upserts, deletes, trace_id]
       properties:
         job_id:
           type: string
@@ -345,7 +357,7 @@ components:
     ResolveJob:
       type: object
       additionalProperties: false
-      required: [job_id, service_id, trace_id]
+      required: [job_id, service_id, attempt, trace_id]
       properties:
         job_id:
           type: string
@@ -353,22 +365,23 @@ components:
         service_id:
           type: string
           format: uuid
-        trace_id:
-          type: string
-    RetryEnvelope:
-      type: object
-      additionalProperties: false
-      required: [origin_routing_key, attempt, message]
-      properties:
-        origin_routing_key:
-          type: string
-          enum: [job.init, job.update, job.reanalyze, job.diagnose, job.index, job.resolve]
         attempt:
           type: integer
           minimum: 1
           maximum: 5
-        message:
-          type: object
+        trace_id:
+          type: string
+    RetryCommand:
+      description: Тело повтора. Отдельного конверта нет, это одна из команд.
+      oneOf:
+        - $ref: "#/components/schemas/InitJob"
+        - $ref: "#/components/schemas/UpdateJob"
+        - $ref: "#/components/schemas/ReanalyzeJob"
+        - $ref: "#/components/schemas/DiagnoseJob"
+        - $ref: "#/components/schemas/IndexJob"
+        - $ref: "#/components/schemas/ResolveJob"
+    RetryEnvelope:
+      $ref: "#/components/schemas/RetryCommand"
     DlqEnvelope:
       type: object
       additionalProperties: false
@@ -376,9 +389,10 @@ components:
       properties:
         origin_routing_key:
           type: string
+          enum: [job.init, job.update, job.reanalyze, job.diagnose, job.index, job.resolve]
         attempt:
           type: integer
         error_message:
           type: string
         message:
-          type: object
+          $ref: "#/components/schemas/RetryCommand"

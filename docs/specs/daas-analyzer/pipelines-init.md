@@ -39,9 +39,9 @@
 - `api` пишет `api_operation` и сырой текст контракта в `api_contract`, если файл распарсился;
 - `integrations` пишет fingerprints, databases, brokers, key_env auto и integrations. `confidence` берётся из `confidence_hint` ответа. Резолвер затем применяет таблицу [ADR-0030](../../adr/0030-confidence-ui-mapping.md) и не поднимает `low` до `high` только из-за того, что цель нашлась;
 - `documentation` пишет разделы и версии `source=init`, проверяет кириллицу и файлы, см. [errors.md](errors.md);
-- `chunks` режет текст по [../../adr/0032-chunk-step-offsets.md](../../adr/0032-chunk-step-offsets.md) и пишет `doc_chunk` плюс outbox `job.index`.
+- `chunks` режет текст по [../../adr/0032-chunk-step-offsets.md](../../adr/0032-chunk-step-offsets.md), пишет `doc_chunk`, job `kind=index` и брокерную строку `job.index`.
 
-В конце успешного шестого шага: `last_documented_sha` = HEAD, job `succeeded`, outbox `job.resolve` и SSE `job.succeeded`.
+В конце успешного шестого шага, в той же транзакции: `last_documented_sha` = HEAD, job init `succeeded`, SSE `job.succeeded`, и job `kind=resolve` со строкой `job.resolve`, если активного resolve нет. Если активный resolve есть, ему ставится `rerun_requested=true`.
 
 Полный реанализ использует этот же пайплайн. Версии разделов получают `source=reanalyze`. Старые разделы, которых нет в новом ответе, удаляются вместе с чанками.
 

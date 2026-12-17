@@ -19,7 +19,7 @@ Use case лежат в `internal/identity` и `internal/catalog`. Контрак
 2. `repo_url` обязан начинаться с `https://`. `repo_path` не содержит `..`.
 3. Алиас не совпадает с именем или алиасом другого сервиса. Иначе `CONFLICT`.
 4. Пустой `target_branch` сохраняется пустым, `target_branch_source=default`. Непустой сохраняется как есть, source `explicit`.
-5. В одной транзакции: сервис, manual-строки ссылок, логов и env, job `init` со статусом `queued`, outbox `job.init` с `sse=true` и событием `job.queued`.
+5. В одной транзакции: сервис, manual-строки ссылок, логов и env, job `init` со статусом `queued`, брокерная строка `job.init` и отдельная SSE-строка `job.queued`. Форма строк: [../../contracts/events.md](../../contracts/events.md).
 6. Ответ 202, схема `ServiceAccepted`.
 
 Ручные массивы пишутся с `source=manual`. Пустой массив не создаёт строк.

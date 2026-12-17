@@ -4,7 +4,7 @@
 
 ## Retry job
 
-Только `failed`. В транзакции: `status=queued`, `attempt+1`, очистить `error_code`, outbox того же kind, что у job. Если `attempt` уже 5, `JOB_NOT_RETRYABLE`.
+Только `failed`. В транзакции: `status=queued`, `attempt+1`, очистить `error_code`, outbox `exchange=daas.jobs` и `routing_key` вида `job.{kind}`. Пауза `daas.retry` здесь не ставится. Если `attempt` уже 5, `JOB_NOT_RETRYABLE`.
 
 ## Reanalyze
 
@@ -20,7 +20,7 @@
 
 ## DLQ
 
-Воркер core читает `q.dlq`, пишет `dlq_message` со статусом `open`, подтверждает брокер. Повторная доставка того же payload не создаёт вторую строку: ключ идемпотентности - sha256 канонического JSON payload, хранится в `consumer_inbox` потребителя `dlq-ingest`.
+Воркер core читает `q.dlq`, пишет `dlq_message` со статусом `open`, подтверждает брокер. Повторная доставка того же payload не создаёт вторую строку. Ключ идемпотентности - hex SHA-256 канонического JSON payload, хранится в `consumer_inbox.message_id` потребителя `dlq-ingest`. Канонический JSON: UTF-8, ключи объектов отсортированы на всех уровнях, порядок массивов сохранён, разделители `,` и `:` без пробелов.
 
 `retry` публикует исходное сообщение в `daas.jobs` с routing key из строки и ставит статус `retried`. `discard` только меняет статус, в брокер не пишет. Повторный retry или discard не из `open` - `CONFLICT`.
 
@@ -28,8 +28,8 @@
 
 Раз в `DAAS_JOB_REAPER_INTERVAL_SEC`. Job `running` или `waiting_llm` с `heartbeat_at` старше `DAAS_JOB_STALE_AFTER_SEC`:
 
-- `attempt < 5`: статус `queued`, `attempt+1`, новый outbox;
-- иначе `failed`, код `JOB_STALE`, строка `dlq_message`.
+- `attempt < 5`: статус `queued`, `attempt+1`, outbox в `daas.retry` с исходным routing key и паузой из [ADR-0005](../../adr/0005-rabbitmq-broker.md);
+- иначе `failed`, код `JOB_STALE`, outbox `dlq.job`. Строку `dlq_message` создаёт потребитель `q.dlq`, не этот цикл.
 
 Правило ack до долгой работы: [../../adr/0028-rabbit-ack-and-reaper.md](../../adr/0028-rabbit-ack-and-reaper.md).
 
